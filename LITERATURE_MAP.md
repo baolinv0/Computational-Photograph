@@ -65,6 +65,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 | T06 Agent、动作与闭环控制 | 在既定执行器下，如何找到有效动作并控制失败与成本？ | 固定链；单步直接模型；等预算候选选择；自适应工具；原图重试/就地编辑；学习动作后果 | 执行器能做到、搜索找得到、评价选得对须分开 |
 | X01 效率与训练部署（横向层） | 哪些能力在训练期获取，哪些计算必须在部署期保留？ | 蒸馏/量化；低分辨率控制+高分辨率执行；少步/多阶段；缓存；端云分工 | 训练成本、模型时延、完整产品成本分别算 |
 
+### T02↔T06｜视觉示范中哪些变化应被迁移？（2026-11-29 历史 backfill）
+[选择性视觉类比迁移专题](surveys/selective-visual-analogy-transfer.md)：既有 RelationAdapter、VisualCloze、LoRWeB 用示范表达关系或动态适配；[SIA](papers/arxiv-2611.33894.md) 把完整示范与用户选定目标拆开，用 token 门控 ExLoRA 抑制禁用编辑。固定 AnaLoRA，Table2 Supp 1.93→7.81→7.85（无抑制/ExLoRA/再加CSV），保留准确率9.07→7.95→8.01；文本基线召回更高但视觉形式准确度较低（Appendix C）。判断：用户选择正确不等于执行器能忽略冲突参考；数据/适配收益仍需等预算隔离。GO-E / Boundary refinement，旧文非新增；与 AutoRef 的外层参考组织和 MAGPIE 的空间控制互补而非继承。在线示范三图+选择mask→适配执行；离线完整/子集监督。真实恢复、连续摄影属性及自动差异分解仍未验证，不替换既有路线。
+
 ### T06↔T02｜多轮属性需要新载体：2026-11-23 历史 backfill，非新增通知
 
 **补全旧地图的一处缺口**：多轮稳定不只是“防止未编辑区漂移”（[MT Forcing](papers/arxiv-2610.25404.md)、[TailSteer](papers/arxiv-2611.06741.md)）和“回忆旧图片/历史指令”（ReSpec/SEAM）；当同一个物体先要蓝色、后要金属材质时，**旧蓝色是应保留的目标，而旧玻璃像素是已作废的载体**。已于 2026-11-19 首传的 [TRACE](papers/arxiv-2611.25648.md) 用活跃目标绑定→当前 carrier 资格检查→历史 Oklab 颜色参数在当前 ROI 执行→必要时重新取得材质 carrier→完整请求验收，将 T06 的可执行目标状态与 T02 的局部颜色算子建立 Bridge。原文窄任务相对历史图片复制有效：target-blind pair 8B 21/112（历史像素）→26/112（历史chroma）→41/112（完整 TRACE），但通用 EdiVal 的 Core→TRACE 第三轮 IF 30.77%→31.12%，新来源子集 Klein complete-request 60/125 低于 Core 63/125。故 **PROBE / Boundary refinement**：只支持某些颜色+材质同区冲突，不推导普适编辑与真实 IR 保真。强基线是相同 proposal、相同 mask、相同额外生成/Judge 预算下的直接历史色彩参数/像素恢复；不能把控制器、额外图像生成和操作算子总收益混算。在线冻结编辑器+属性局部算子/需要时的修正生成；离线没有新训练。现有恢复执行路线暂不替换；详见 [多轮编辑 living survey](surveys/multi-turn-editing-preservation.md)。
@@ -467,6 +470,8 @@ Topic ID / 稳定问题：
 - Private project implementation/experiment status was not asserted; this run updated public literature only.
 
 ## 变更记录
+
+- 2026-11-29：SIA 历史补齐，T02/T06 选择性视觉类比新增专题；非新通知。
 
 - 2026-11-26：新增 MAGPIE、HazeFlux 两项v1原文证据；新增多参考可执行空间控制独立专题并更新高效生成恢复专题。详见 [当日日更记录](archive/PAPER_WATCH_2026-11-26_daily.md)。
 
