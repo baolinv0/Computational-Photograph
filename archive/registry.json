@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-28",
+  "updated_on": "2026-11-29",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.",
@@ -5807,6 +5807,61 @@
       "sync": {
         "github": "verified_written",
         "github_content_commit": "125e2214c442f90dac8e0ddd0a2b5ba7a84707bd",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent"
+      }
+    },
+    {
+      "id": "arxiv-2611.33894",
+      "title": "SIA: Selective Image Analogy",
+      "authors": "Amirhossein Alimohammadi; Kian Izadpanah; Bardiya Kariminia; Yiorgos Chrysanthou; Ali Mahdavi-Amiri",
+      "aliases": [
+        "SIA"
+      ],
+      "kind": "paper",
+      "topic": "Agent",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T06",
+        "T05",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "target",
+        "data",
+        "execution"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "New route"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2611.33894v1",
+      "earliest_public_verified": "2026-11-25",
+      "earliest_source": "dated arXiv v1; earlier project page crawl is a lead, exact earliest public date unresolved",
+      "arxiv_v1_first_submitted": "2026-11-25",
+      "source_version": "v1",
+      "first_covered": "2026-11-27",
+      "checked_on": "2026-11-29",
+      "verification_scope": "v1_selected_methods_tables1_2_appendix_A_C_E",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.33894.md",
+      "canonical_survey": "surveys/selective-visual-analogy-transfer.md",
+      "decision_key": "selective_visual_analogy_user_edit_subset_executor_suppression",
+      "decision_boundary": "ExLoRA dominates suppression; small user study; text-only higher semantic recall but lower visual form accuracy; equal-information and equal-training ablations incomplete",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-11-29",
+          "new_alert": false,
+          "brief": "archive/PAPER_WATCH_2026-11-29_daily.md",
+          "note": "Previously discovered and logged as backlog, not a new paper alert."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "2044740afecb978324d5e2706c969a6427ad857e",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent"
       }
