@@ -111,6 +111,9 @@
 ## 2026-11-28 已覆盖证据接入
 - [T04 伪影与Reward](artifact-grounded-reward-and-verification.md)：PreserveReward 周报历史整理，分开直接标签监督、双视野蒸馏、授权保真与RL后模型评分；不重复通知。
 
+## 2026-11-30 历史证据补齐
+- [T04 评价与候选验证](artifact-grounded-reward-and-verification.md)：Observer Model v1/v2 差分，Deep-Ranking 同向支持、协方差解释边界；不重复通知。
+
 ## 维护原则
 
 1. **已有则插入，缺少独立分支才创建。** 查同问题和同义词，不仅查文件名。
