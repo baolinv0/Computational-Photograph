@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-29",
+  "updated_on": "2026-11-30",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.",
@@ -198,28 +198,49 @@
       "source": "https://arxiv.org/abs/2609.38487",
       "earliest_public_verified": "2026-09-29",
       "earliest_source": "indexed_arxiv_metadata",
-      "source_version": null,
+      "source_version": "v2",
       "first_covered": "2026-10-01",
-      "checked_on": "2026-10-03",
-      "verification_scope": "indexed_primary_abstract_checked",
+      "checked_on": "2026-11-30",
+      "verification_scope": "arxiv_v1_v2_primary_text_methods_tables_1_3_and_v2_appendix_D_E_section_6_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2609.38487.md",
       "decision_key": "task-dependent-perceptual-quality-subspace",
-      "decision_boundary": "Task-dependent low dimensionality is not a universal two-axis IQA conclusion.",
+      "decision_boundary": "Task-dependent low dimensionality is not a universal two-axis IQA conclusion; learned covariance is model internal noise, not direct human uncertainty; reference comparison is not instruction validation.",
       "events": [
         {
           "type": "backfill",
           "date": "2026-10-03",
           "brief": "2026-10-01",
           "new_alert": false
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-11-30",
+          "new_alert": false,
+          "note": "v2 (2026-11-25) adds Deep-Ranking Appendix D, consistent with prior NIGHTS result; main tables unchanged; section 6 clarifies covariance interpretation. No material decision change. Canonical card and existing T04 survey/map/index updated and read back."
         }
       ],
       "sync": {
-        "github": "written",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA",
-        "notion": "hub_indexed"
-      }
+        "notion": "hub_indexed",
+        "github_content_commit": "21bef60f5af93a13e097bc10960fe14c9c14d709"
+      },
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T03",
+        "T06"
+      ],
+      "system_roles": [
+        "evaluation",
+        "perceptual modeling"
+      ],
+      "verdict": "GO-E",
+      "map_change": [
+        "Supporting evidence"
+      ]
     },
     {
       "id": "arxiv-2609.38265",
@@ -5867,7 +5888,7 @@
       }
     }
   ],
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-30",
   "records": [
     {
       "id": "arxiv-2611.24805",
