@@ -19,6 +19,12 @@
 | 物理/ROI/事实保持的外部验证 | 源图和候选+颜色/边界/时序/结构观测→多维证据 | 对真实成像保真必要，不可无条件压缩为一个偏好分数 |
 | 原图重试+独立Judge | 原始任务+候选池→接受、回滚、停 | 能提高选择性，无法在候选池完全失败时创造成功 |
 
+## 评价路线边界：感知子空间与候选决策（2026-11-30 历史补齐）
+
+[Multidimensional Observer Model](../papers/arxiv-2609.38487.md)（9-29 v1、11-25 v2、10-01 已覆盖）是**参考三元组感知比较**的路线，不是指令事实验收。其冻结 CORnet-S → 学习均值/协方差 → 随机采样距离 → 选择概率，与直接标量、结构化 rubric、物理事实检测互补。作者同编码器拟合 BAPPS/PieAPP/NIGHTS 的饱和维数分别 3/9/96；v2 Appendix D 新增 Deep-Ranking 为 96，IT 单层 accuracy .821，与 NIGHTS 一致的趋势，但仍为同作者拟合证据。v2 §6 限定协方差为模型噪声，不是直接的人类不确定性。对比 LPIPS/PieAPP 的参考距离、DreamSim 的语义距离、Bradley–Terry 的偏好概率；主表 NIGHTS 上 DreamSim .957 高于 observer .859。强简单对照应同 encoder/标注预算下固定距离、BT 与 observer；未独立重核这些前序全文。
+
+**方案区别**：离线三元组人类选择拟合感知比较器；在线有真实参考时比较两候选，输出选择概率。Agent 还需独立验收指令、源事实保持以及候选可达性；无真实参考时不能直接套用本模型。既有 Judge 与多维验证合同不变，不将协方差当拒绝置信度。Supporting evidence，非新论文或实质改判。
+
 ## 新旧证据
 VideoScore (2024)、VideoAlign/VideoScore2 (2025) 与 VisionReward (2026) 是该任务对照基线；[ArtiVidRM](../papers/arxiv-2611.07301.md)（2026-11-05 v1，PROBE，Boundary refinement / Supporting evidence）增加“从多个inspector收集伪影，经视频证据核查，训练时对缺陷召回和分数偏好共同监督”的具体可实施链。结构化checklist思想已在图像编辑/评测工作出现，本次不能称其第一次提出“解释后评分”。
 
