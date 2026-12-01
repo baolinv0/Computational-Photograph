@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-30",
+  "updated_on": "2026-12-01",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.",
@@ -5886,9 +5886,117 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent"
       }
+    },
+    {
+      "id": "arxiv-2611.35700",
+      "title": "RawMoment: Recovering the Sharp Moment via Generative RAW-to-RGB Deblurring",
+      "authors": "Sicheng Yang; Song Fei; Tian Ye; Jianan Sun; Bin Chen; Yu Wang; Lei Zhu",
+      "aliases": [
+        "RawMoment"
+      ],
+      "topic": "ISP",
+      "main_theme": "T05",
+      "secondary_themes": [
+        "T03",
+        "T01",
+        "X01"
+      ],
+      "system_roles": [
+        "data",
+        "execution",
+        "training"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "surveys/imaging-training-data-synthesis.md",
+      "decision_key": "real_video_motion_synthetic_sensor_pair_cross_camera_joint_deblur_isp",
+      "decision_boundary": "RealBlur LPIPS better but PSNR lower; Magic8 Pro unpaired; data and backbone effects not fully isolated; no mobile deployment",
+      "kind": "paper",
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2611.35700v1",
+      "earliest_public_verified": "2026-11-26",
+      "earliest_source": "arxiv_v1; earlier public sources not exhausted; official announcement 2026-11-30",
+      "arxiv_v1_first_submitted": "2026-11-26",
+      "source_version": "v1",
+      "first_covered": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "verification_scope": "selected_methods_tables_and_limitations_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.35700.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-01",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-01_daily.md",
+          "note": "New official 11-30 listing; source verified; selected sections, no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "5cb956a627fe415d1702f925dd0b04564ac83c96",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP"
+      }
+    },
+    {
+      "id": "arxiv-2611.35658",
+      "title": "R²LR: Reliable Reward Learning for High-Fidelity Reference-Based Image Editing",
+      "authors": "Xijie Huang; Donghao Luo; Chao Wen; Chengming Xu; Peng Tang; Caoshuo Li; Xu Peng; Yongqi Yang; Xuyi Hu; Junyi He; Chengjie Wang; Yanwei Fu",
+      "aliases": [
+        "R2LR"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T05",
+        "T06",
+        "T02"
+      ],
+      "system_roles": [
+        "data",
+        "evaluation",
+        "training"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Counter-evidence"
+      ],
+      "canonical_survey": "surveys/artifact-grounded-reward-and-verification.md",
+      "decision_key": "separate_annotation_informativeness_from_calibration_recover_difficult_labels",
+      "decision_boundary": "EM explains main gain; all-four .213; small human study; cross-reference-count/generalization and equal-human-budget baseline open",
+      "kind": "paper",
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2611.35658v1",
+      "earliest_public_verified": "2026-11-26",
+      "earliest_source": "arxiv_v1; earlier public sources not exhausted; official announcement 2026-11-30",
+      "arxiv_v1_first_submitted": "2026-11-26",
+      "source_version": "v1",
+      "first_covered": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "verification_scope": "selected_methods_tables_and_limitations_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.35658.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-01",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-01_daily.md",
+          "note": "New official 11-30 listing; source verified; selected sections, no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "4904154e5abeff9beddeb6c0ac60e2c0510c26ab",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA"
+      }
     }
   ],
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-01",
   "records": [
     {
       "id": "arxiv-2611.24805",
