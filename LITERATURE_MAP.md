@@ -281,6 +281,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 **记忆**：可靠奖励首先要经得住被优化，稳定的分数并不代表稳定的真实图像质量。
 
+#### T04→T05/T06：标注可靠性不等于评分校准（2026-12-01）
+[R²LR](papers/arxiv-2611.35658.md) / GO-E / Boundary refinement + Counter-evidence：20k人工锚点校准自动评分；同8B、同pair数 EM贡献主要初始提升，普通few-shot可能降低区分度。与局部证据教师互补，不能证明多参考执行器可达性或修订成功。保留独立事实验收。[专题](surveys/artifact-grounded-reward-and-verification.md)。
+
 ### T05｜数据与 Pseudo-GT
 **2026-11-21 新增**[ApexFuse无唯一融合GT的生成目标路线](papers/arxiv-2611.25453.md)：真实多模态源→人机筛选生成Pseudo-GT→融合模型；源像素相似约束可能冲突，但不能随意放弃真实热目标/文字结构；[长线survey](surveys/imaging-training-data-synthesis.md)与AesDistill的生成审美目标并列，不宣称共同系统。
 
@@ -305,6 +308,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 **2026-11-12 T05 更新：** [UWNature v2](papers/arxiv-2511.14521.md) 在 v1 已有的两个 10K-pair 数据集、6 个架构和 3 个测试集基础上，增加更深入的 appearance/structure/depth reliability、人类感知、degradation–restoration reciprocity 与 real-world validation，并明确指出更高 spatial plausibility 不必然改善 restoration performance。该版本是 2025-11-18 首发论文的实质更新，不作为新论文计数；source-preserving pseudo-pair 仍是有效路线，但需同时测 intrinsic realism 与 downstream utility。
 
 专题深化：[成像训练数据合成 survey](surveys/imaging-training-data-synthesis.md)。覆盖逆 ISP、RAW/XYZ 生成和曝光监督的历史路线；MESS 与 RawGen 是综合建立的并行关联，不是已核实的直接继承。阅读时同时区分 UNICE 的融合目标与 MESS 保留原始 RGB 目标。
+
+#### T05→T03/T01：真实视频运动与合成RAW配对（2026-12-01）
+[RawMoment](papers/arxiv-2611.35700.md) / GO-E / Bridge：中心帧定义锐利GT、视频积分和显式传感模拟；实拍跨相机LPIPS改善但PSNR非全胜，Magic8 Pro无GT，不能称真实纹理恢复或部署。数据跨骨干收益与Qwen先验贡献应分离。[专题](surveys/imaging-training-data-synthesis.md)。
 
 ### T06｜Agent、动作与闭环控制
 
