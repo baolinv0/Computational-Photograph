@@ -25,6 +25,15 @@
 
 **方案区别**：离线三元组人类选择拟合感知比较器；在线有真实参考时比较两候选，输出选择概率。Agent 还需独立验收指令、源事实保持以及候选可达性；无真实参考时不能直接套用本模型。既有 Judge 与多维验证合同不变，不将协方差当拒绝置信度。Supporting evidence，非新论文或实质改判。
 
+## 2026-12-01｜标注噪声修复与证据获取是两条独立路径
+[R²LR](../papers/arxiv-2611.35658.md)（11-26 v1、11-30公告，GO-E）将自动标签分为信息通道和猜测通道，以人工锚点/EM区分可靠性和指令条件评分偏差。Dawid–Skene 1979是共同抽象的历史统计机制；EditReward 2025/ICLR26人工pair监督为原文明确引用的ranking loss前序。SpatialReward/PreserveReward/CheckDistill补充空间证据或结构监督，不解决同一全部问题。
+| 路线 | 主要控制 | 对应缺口 |
+|---|---|---|
+| EditReward | 人工偏好对直接训练 | 人力成本与覆盖 |
+| CheckDistill / PreserveReward | 清单/局部全局教师蒸馏 | 评分时可见证据和授权保持 |
+| R²LR | 20k人工锚点+300k自动评分，EM修复/有选择重标，250k pair训练8B | 标签偏差与猜测；无法恢复不可见事实 |
+同骨干Table2 tie-aware mean .544→.585(EM)→.587(无ICL)→.594(完整)，all-four .213，strict non-tie .772；普通two-shot反而降低8B strict .131→.061。新的判断：先校准训练标签，再决定是否改Judge视觉结构；不能将confidence当普适正确概率。离线监督修复→单次四维reward→可选下游RL；在线固定候选评分→独立硬失败验收。AutoRef修订可达性仍需固定池/预算实验。Backlog：等人工预算直接训练、单调校准及简单过滤，跨任务/多参考数量、人工评委一致性；20人各10案例研究非独立复现。原文 https://arxiv.org/html/2611.35658v1；前序 https://doi.org/10.2307/2346806 、https://arxiv.org/abs/2509.26346 、https://arxiv.org/abs/2602.07458 。
+
 ## 新旧证据
 VideoScore (2024)、VideoAlign/VideoScore2 (2025) 与 VisionReward (2026) 是该任务对照基线；[ArtiVidRM](../papers/arxiv-2611.07301.md)（2026-11-05 v1，PROBE，Boundary refinement / Supporting evidence）增加“从多个inspector收集伪影，经视频证据核查，训练时对缺陷召回和分数偏好共同监督”的具体可实施链。结构化checklist思想已在图像编辑/评测工作出现，本次不能称其第一次提出“解释后评分”。
 
