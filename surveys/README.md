@@ -114,6 +114,10 @@
 ## 2026-11-30 历史证据补齐
 - [T04 评价与候选验证](artifact-grounded-reward-and-verification.md)：Observer Model v1/v2 差分，Deep-Ranking 同向支持、协方差解释边界；不重复通知。
 
+## 2026-12-01 新证据
+- [成像训练数据合成](imaging-training-data-synthesis.md)：RawMoment，真实运动与合成传感器分离、跨相机感知证据与真实细节边界。
+- [评价与候选验证](artifact-grounded-reward-and-verification.md)：R²LR，标签可靠性与偏差分离，EM主收益、few-shot反例；不替代可达性诊断。
+
 ## 维护原则
 
 1. **已有则插入，缺少独立分支才创建。** 查同问题和同义词，不仅查文件名。
