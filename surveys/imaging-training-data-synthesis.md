@@ -300,3 +300,8 @@ The underwater literature provides three distinct supervision/evidence routes th
 13. Cui et al. **MESS: Multi-Exposure Sequence Synthesis for Generalizable Image Enhancement.** NeurIPS 2026 accepted（论文/作者标注）. [论文](https://arxiv.org/abs/2610.24680)；[代码](https://github.com/PolyU-VCLab/MESS)
 
 关联入口：[总图 T05](../LITERATURE_MAP.md#t05数据与-pseudo-gt) · [survey 索引](README.md) · [维护规则](../archive/PAPER_WATCH_V3.md#持续专题综述)
+
+## 2026-12-02｜按学习进展自适应合成监督：Dark-Zero
+[Dark-Zero](../papers/arxiv-2611.41583.md)（GO-E / Bridge+Boundary refinement；主T05，次T03/T01/X01/T06）。旧路线：固定物理参数分布随机退化、以真实视频/RAW拟合真实退化（RawMoment，互补而非同任务）、冻结生成先验（MR. Illuminate CVPR26，不需训练低照恢复器）。新路线根据当前恢复器的短期学习收益更新退化策略；直接改造 AdaptiveISP 2024 的顺序控制器，原摘要核验，作者明确引用。Learning to Simulate / learning-progress curriculum 亦是机制前序，尚需深读。
+
+离线：正常COCO RGB→逆sRGB→曝光/噪声/gamma/色增益四算子与顺序→合成低照→固定次数Solver更新→同对相对PSNR增益→PPO调策略。在线仅均值预处理+固定Solver一步；无在线Agent。Table3 DarkIR 三seed LOL full22.8392 vs uniform21.7617、frozen pretrained22.0461、absolute reward22.1020 dB；fixed与full LPIPS .1604/.1602几乎相同。**判断**：动态合成有条件增量，但PPO并非已证必要；同对训练后PSNR非独立真实验证收益，易奖励记忆/可学样本；逆sRGB非RAW、共享噪声随机变量不等价独立shot/read。400×600 FLOPs估计非端到端实测。强简单对照固定算子/预算，均匀 vs 分桶学习进展重采样，并用冻结真实验证集检查泛化。保留原物理数据合同和真实域评估，不自动扩张已有项目。原文 https://arxiv.org/html/2611.41583v1 ；前序 https://arxiv.org/abs/2410.22939 ；竞争 https://openaccess.thecvf.com/content/CVPR2026/html/Cho_MR._Illuminate_Zero-Shot_Low-Light_Image_Enhancement_with_Diffusion_Prior_CVPR_2026_paper.html 。
