@@ -196,6 +196,12 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T03｜可信恢复、生成式 SR 与高分辨率
 
+#### 2026-12-02｜T01/T03/X01：真实多参照覆盖与单步局部残差监督
+- [Dual-Camera Multi-Reference Smartphone SR](papers/arxiv-2611.41664.md)（GO-E，Bridge+Engineering maturity）：广角锚定几何/外观，顺序多长焦补实际观测；参考贡献mask与生成补缺分开，可靠像素绕开VAE。同步双摄定量不等于300MP全链保真，300MP约850s消费GPU。见[非配准导引](surveys/unaligned-guided-restoration.md)。旧“真实新增观测≠生成补全”判断保持，新增加局部参考收益监督及扫描成本。
+- [OTTER](papers/arxiv-2611.40957.md)（GO-E，New route+Boundary refinement）：局部恢复残差构造非参数 drift，在解码高频匹配并保留配对重建；无教师不等于无HQ或无冻结VAE。与FDIR统计监督并列，不是同一机制。见[高效恢复](surveys/efficient-generative-restoration.md)。训练成本、真实4K/手机端仍缺证。
+- 覆盖纠错：Mobile AI 4K SR [已有卡](papers/arxiv-2611.00963.md) 与 [TailSteer](papers/arxiv-2611.06741.md) 的 registry 首覆盖均为11-06，不能称从未发现；AnyStitch作者主页存在、作者索引却返回无11-19后论文，存在可证实的索引漏召回。见[本次台账](archive/PAPER_WATCH_2026-12-02_daily.md)。
+
+
 **2026-11-26：少步生成恢复的任务适配 vs 源图旁路。** [HazeFlux](papers/arxiv-2611.32632.md) 在4步FLUX上先用LoRA学去雾，再用decoder结构adapter传递源空间信息；作者Merge-HAZE PSNR 11.94→20.61→20.98；I-HAZE后阶段24.55→24.30。主要增益是任务适配，旁路的独立价值尚需同参数普通decoder和频率融合对照。连接 X01/T05；[高效生成恢复](surveys/efficient-generative-restoration.md)。无端侧部署证据，不改既有恢复方案。
 
 
