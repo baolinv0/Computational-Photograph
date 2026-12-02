@@ -52,4 +52,6 @@ GitHub为唯一技术正文；未写私人项目、Notion私有ID或未公开实
 - 所有图示复用v0.2已核验材料；没有升级MultiDiffusion、SeeSR等历史对象的阅读范围，没有产生新数值或运行模型。LDM按最早公开年2021标注。
 - registry对象身份、first_covered、核验范围和原有同步状态不变；无需新建论文卡或重复收藏。没有调用alphaXiv或修改任何自动任务设置。
 - 并发基线：main `6ff247648bf9eb7ac8f9c4890018925bbc36894f`；主survey blob `b3334ff6544339c59c0794c7022423c42a2aadd1`，本日志原blob `0434ac4b578566d8aeadfdf9f94239969803fb23`。本地修改仅限主survey、此日志及四个新图文件。
-- 本次GitHub同步状态：pending；待默认分支写入并实际读回后登记回执。此前v0.2成功回执保持不变。
+- 本次GitHub同步状态：synced。内容提交：[d02ea6a](https://github.com/baolinv0/Computational-Photograph/commit/d02ea6aa5a1ff88999593bf239488f0f97a67143)；默认main采用expected-SHA、非强制更新。
+- 六个文件已经实际读回：主survey、日志、两张PNG和两份SVG；UTF-8/base64内容逐一完全一致，六项blob SHA全部匹配。两图已渲染检查，技术关系复核完成。
+- 此回执在内容读回之后单独保存，再次读回确认。此前v0.2成功回执保持不变。此轮没有未完成的归档目的地；未解决的研究证据缺口继续沿用上节。
