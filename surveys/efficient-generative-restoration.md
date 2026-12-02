@@ -167,3 +167,15 @@ Table 4（作者结果）Merge-HAZE PSNR base 11.94 → LoRA 20.61 → decoder a
 - [Dual Flow / arXiv 2611.05843v1](https://arxiv.org/abs/2611.05843v1)
 - [DeLang-SR v1](https://arxiv.org/abs/2611.10485v1) · [canonical card](../papers/arxiv-2611.10485.md)
 - [T03 总图](../LITERATURE_MAP.md)
+
+## 2026-12-02｜训练期局部残差分布监督：OTTER
+[OTTER](../papers/arxiv-2611.40957.md)（GO-E，New route + Boundary refinement）将 Drifting（2026-02，原摘要已核）应用到配对恢复，解决每个条件仅一个 HQ 样本时的样本不足：取单图内相近恢复残差的正负样本，构造非参数 drift target，只在解码高频回归，保留 L1/LPIPS。
+
+| 路线 | 分布监督来自哪里 | 训练/在线分工 |
+|---|---|---|
+| DMD/VSD、教师轨迹 | 教师与辅助 score/trajectory | 训练昂贵、少步在线 |
+| FDIR（已有卡） | 冻结特征全局与patch统计 | 训练匹配统计、在线一步 |
+| OTTER | 单图 HQ 与学生相对 LQ 的局部残差 | 训练局部检索/漂移，在线一步 |
+| 普通配对重建/高频损失 | HQ 像素、特征、高频 | 最强低成本必要对照 |
+
+Table5 RealSR full25.94dB；去内部检索22.33、raw latent替代残差23.17、latent regression替代HPR21.74。最后一项同时改变回归空间与频段，不能归因到高频一项。作者33人×20+20案例人评支持但规模有限。一步训练 backbone forward不等于总成本，仍有冻结VAE、近邻、双解码和特征损失。**旧→新**：除教师、全局特征矩外，加入图内局部样本构造路线；不变：恢复真实性必须由配对与独立事实检验支持，不能由分布分数代替。离线 LQ/HQ/student→残差匹配→detach drift→HF/L1/LPIPS；在线 LQ→单次网络→RGB；无Agent。最小实验固定模型/训练预算，普通高频损失 vs 局部 drift，分重复纹理与独特结构。待验证同预算训练成本、原生4K和手机运行。原文 https://arxiv.org/html/2611.40957v1 ；Drifting https://arxiv.org/abs/2602.04770 。FDIR本轮仅复用原卡作为追索线索，未重读全文。
