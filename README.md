@@ -93,6 +93,8 @@
 
 ## 长期文献地图
 
+- [4K SR及高分辨率生成/编辑的技术演进](surveys/high-resolution-restoration-generation-editing.md)：六个阶段、当前五条空间路线、数据/评价/控制与完整成本；[文献证据索引](surveys/high-resolution-evidence-index.md)。2026-12-02用户专项历史综合，不是新论文通知。
+
 - [持续文献总图：问题、竞争路线与系统方案](LITERATURE_MAP.md)：六个稳定主题与横向效率层；先建立问题坐标，再定位新证据。初版为结构基线，不代表所有历史论文已重新核验。
 - [Paper Watch v3：主题更新与方案回忆规则](archive/PAPER_WATCH_V3.md)：旧地图 → 新证据 → 判断变化与不变部分 → 系统位置 → 决策。保留原有新颖性审查、去重和无更新静默规则。
 

@@ -3,7 +3,7 @@
 目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据边界](#证据边界) · [下一步](#下一步) · [References](#references)
 
 身份：`arxiv-2611.24212`｜Shengchuan Gao et al.｜arXiv v1 2026-11-18｜主题 Raw / Restoration / Editing  
-核验：2026-11-20；原文方法、表1–3与实验选段；模型入口可见；未独立复现。
+核验：2026-12-02（首次覆盖仍为2026-11-20）；原文方法、表1–3与实验选段；模型入口可见；未独立复现。
 
 ## 快速回忆
 
@@ -23,6 +23,14 @@ Stage I 用40k LSDIR与2k文字样本训练rank-64 SR LoRA；Stage II 从RTV平�
 ## 下一步
 
 固定seed/prompt/source，测跨s的OCR、face/identity、geometry、non-target leakage和频谱单调性；把γ外推单独标为创作增强，不与事实恢复同分数。
+
+## 2026-12-02：4K路线综合补充（supporting evidence）
+
+主主题T03，连接T02/T04/X01；系统位置为执行器的细节控制。见[4K技术演进主survey](../surveys/high-resolution-restoration-generation-editing.md)。本次重读v1方法、目标构造及结果表，维持GO-E，不作新研究通知。
+
+固定低清输入 `D(I)`，以 `I_s=(1-s)RTV(I)+sI` 形成从平滑到原HR的目标族；Stage II固定恢复适配，只学习细节条件。直接标量控制与可选双分支Detail-CFG成本不同。该连续控制接口与StableSR既有质量/保真控制是同问题上的比较，不能据此称首个可控SR；更丰富细节亦不等于原场景真值。
+
+本轮未核到专门完整4K端到端成本与真实4K配对验证。因此放在4K系统可借鉴的控制层，而不纳入原生4K效率排名。文字prompt可能供应正确字符，应与仅从退化像素恢复分开。既有Raw收藏和首次覆盖日期保持。
 
 ## References
 

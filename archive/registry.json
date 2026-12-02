@@ -3,7 +3,7 @@
   "updated_on": "2026-12-02",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -2499,8 +2499,10 @@
     },
     {
       "id": "arxiv-2611.04416",
-      "title": "FLASH: High-Resolution Image Editing with Sparse Halo Attention",
-      "aliases": [],
+      "title": "Efficient and Faithful High-Resolution Image Editing with Sparse Cross-Resolution Denoising",
+      "aliases": [
+        "FLASH"
+      ],
       "kind": "paper",
       "topic": "T02",
       "source": "https://arxiv.org/abs/2611.04416v1",
@@ -2508,8 +2510,8 @@
       "earliest_source": "arxiv_v1_paper_header",
       "source_version": "v1",
       "first_covered": "2026-11-06",
-      "checked_on": "2026-11-06",
-      "verification_scope": "selected_original_paper_methods_results_limitations_checked",
+      "checked_on": "2026-12-02",
+      "verification_scope": "v1_original_pdf_first_page_methods_tables1_3_appendices_selected_checked; no hardware model verified",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.04416.md",
       "decision_key": "frozen-lowres-anchor-sparse-halo-highres-editing",
@@ -2521,15 +2523,39 @@
           "new_alert": true,
           "brief": "2026-W45 weekly incremental radar",
           "note": "First selected in the weekly portfolio after source and duplicate checks."
+        },
+        {
+          "type": "correction",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "old_title": "FLASH: High-Resolution Image Editing with Sparse Halo Attention",
+          "note": "Correct exact title/authors/code URL against original PDF; split R1 attention/forward diagnostics from R3 end-to-end; remove unsupported hardware assertion; retain first_covered 2026-11-06."
         }
       ],
       "sync": {
-        "github": "verified_written:39ffb9ab41cd6ed101ad73a01a2dd113331f9dac",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
         "notion": "hub_indexed_verified",
-        "camerapaper": "not_applicable_unless_company_affiliation_verified"
-      }
+        "camerapaper": "not_applicable_unless_company_affiliation_verified",
+        "previous_github_receipt": "verified_written:39ffb9ab41cd6ed101ad73a01a2dd113331f9dac",
+        "alphaxiv_checked_on": "2026-12-02"
+      },
+      "previous_title": "FLASH: High-Resolution Image Editing with Sparse Halo Attention",
+      "authors": "Maosen Zhao; Xianfang Zeng; Pengtao Chen; Peng Ye; Gang Yu; Jiayuan Fan; Tao Chen",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "X01"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "official_code_url": "https://github.com/FDUPeter/FLASH"
     },
     {
       "id": "arxiv-2611.06042",
@@ -6208,9 +6234,439 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration"
       }
+    },
+    {
+      "id": "arxiv-2605.13457",
+      "title": "OP4KSR: One-Step Patch-Free 4K Super-Resolution with Periodic Artifact Suppression",
+      "authors": "Chengyan Deng; Pengbin Yu; Zhentao Chen; Wei Shen; Kai Zhang; Meng Li; Lunxi Yuan; Xue Zhou; Li Yu",
+      "teams": [
+        "UESTC",
+        "OPPO AI Center",
+        "Nanjing University"
+      ],
+      "aliases": [],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01",
+        "T05"
+      ],
+      "system_roles": [
+        "执行",
+        "训练",
+        "部署"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verdict": "GO-E",
+      "value_type": "整图一步 4K 的工程方案与高压缩周期伪影边界",
+      "source": "https://arxiv.org/abs/2605.13457",
+      "sources": [
+        "https://arxiv.org/abs/2605.13457",
+        "https://arxiv.org/html/2605.13457v1"
+      ],
+      "earliest_public_verified": "2026-05-13",
+      "earliest_source": "arxiv_v1_verified; earlier public evidence not exhausted",
+      "arxiv_v1_first_submitted": "2026-05-13",
+      "source_version": "arXiv 2605.13457v1",
+      "current_version_observed": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "已读 v1 HTML §3.1–3.3、§4、§6，核对表3–5及 arXiv 身份/版本；未独立运行代码，未核实后续代码发布。",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2605.13457.md",
+      "decision_key": "f16_patch_free_one_step_4k_periodic_artifact_control",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-02"
+      }
+    },
+    {
+      "id": "arxiv-2608.14543",
+      "title": "MagnifiQ: Patch-aware Text Guided Progressive Upscaling for High-Resolution Image Restoration",
+      "authors": "Mahesh Reddy; Yashesh Savani; Antoine Mercier; Hong Cai; Fatih Porikli; Guillaume Berger",
+      "teams": [
+        "Qualcomm AI Research"
+      ],
+      "aliases": [],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T02",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "执行",
+        "目标",
+        "评价",
+        "部署"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verdict": "PROBE",
+      "value_type": "渐进高分辨率恢复、局部语义条件与端到端成本边界",
+      "source": "https://arxiv.org/abs/2608.14543",
+      "sources": [
+        "https://arxiv.org/abs/2608.14543",
+        "https://arxiv.org/pdf/2608.14543"
+      ],
+      "earliest_public_verified": "2026-08-14",
+      "earliest_source": "arxiv_v1_verified; earlier public evidence not exhausted",
+      "arxiv_v1_first_submitted": "2026-08-14",
+      "source_version": "arXiv 2608.14543v1",
+      "current_version_observed": null,
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "通过 alphaXiv 原始 PDF 页面读取 v1 第1–4、9–12、16、18–20、22–23、33页；重点核对方法、表1、附录C.2/D.3/D.6。arXiv网页受限，未确认是否存在更新版；未独立复现。",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2608.14543.md",
+      "decision_key": "progressive_full_canvas_patch_text_guided_upscaling",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-02"
+      }
+    },
+    {
+      "id": "arxiv-2605.15682",
+      "title": "DreamSR: Towards Ultra-High-Resolution Image Super-Resolution via a Receptive-Field Enhanced Diffusion Transformer",
+      "authors": "Qingji Dong; Hang Dong; Mingqin Chen; Rui Zhang; Yitong Wang",
+      "teams": [
+        "ByteDance"
+      ],
+      "aliases": [],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T02",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "执行",
+        "目标",
+        "数据",
+        "训练"
+      ],
+      "map_change": [
+        "Supporting evidence",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verdict": "PROBE",
+      "value_type": "高分辨率分块时的局部/全局语义对齐与训练尺度匹配",
+      "source": "https://arxiv.org/abs/2605.15682",
+      "sources": [
+        "https://arxiv.org/abs/2605.15682",
+        "https://arxiv.org/html/2605.15682v1",
+        "https://github.com/jerrydong0219/DreamSR"
+      ],
+      "earliest_public_verified": "2026-05-15",
+      "earliest_source": "arxiv_v1_verified; earlier public evidence not exhausted",
+      "arxiv_v1_first_submitted": "2026-05-15",
+      "source_version": "arXiv 2605.15682v1",
+      "current_version_observed": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "已读 v1 HTML §3.1–3.3、§4.1–4.3、表1–5及身份版本页；未独立复现，未核验补充材料全部内容。",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2605.15682.md",
+      "decision_key": "global_local_semantic_coordination_in_tiled_high_resolution_sr",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-02"
+      }
+    },
+    {
+      "id": "arxiv-2605.24762",
+      "title": "4KLSDB: A Large-Scale Dataset for 4K Image Restoration and Generation",
+      "authors": "Zihao Zhu; Kuan-Ru Huang; Zhaoming Xu; Renjie Li; Bo Wu; Ruizheng Bai; Mingyang Wu; Sayak Paul; Zhengzhong Tu",
+      "teams": [
+        "Texas A&M University",
+        "Hugging Face"
+      ],
+      "aliases": [],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T05",
+      "secondary_themes": [
+        "T03",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "数据",
+        "训练",
+        "评价"
+      ],
+      "map_change": [
+        "Supporting evidence",
+        "Bridge"
+      ],
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verdict": "GO-E",
+      "value_type": "高分辨率源数据及跨恢复/生成任务的数据工程价值",
+      "source": "https://arxiv.org/abs/2605.24762",
+      "sources": [
+        "https://arxiv.org/abs/2605.24762",
+        "https://arxiv.org/html/2605.24762v1",
+        "https://4klsdb.github.io"
+      ],
+      "earliest_public_verified": "2026-05-23",
+      "earliest_source": "arxiv_v1_verified; earlier public evidence not exhausted",
+      "arxiv_v1_first_submitted": "2026-05-23",
+      "source_version": "arXiv 2605.24762v1",
+      "current_version_observed": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "已读 v1 数据构建、实验设置、相关结果及arXiv身份版本；未逐图审计原生分辨率、授权或真实退化，未独立训练复现。",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2605.24762.md",
+      "decision_key": "native_high_resolution_source_data_scale_curation",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-02"
+      }
+    },
+    {
+      "id": "arxiv-2610.17552",
+      "title": "FlashVSR+: Efficient Video Super-Resolution via Hybrid Attention and Reward-Yield Distribution Matching",
+      "authors": "Ruchang Yao; Shi Guo; Junhao Zhuang; Mingde Yao; Xin Cai; Jiahao Zhan; Bin Fu; Xinyuan Chen; Yu Qiao; Tianfan Xue",
+      "teams": [
+        "Shanghai AI Lab",
+        "CUHK",
+        "Tsinghua University",
+        "CPII under InnoHK"
+      ],
+      "aliases": [],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01",
+        "T04",
+        "T05"
+      ],
+      "system_roles": [
+        "执行",
+        "训练",
+        "评价",
+        "部署"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verdict": "GO-E",
+      "value_type": "消费级显卡空间不切块4K视频恢复及黑盒reward蒸馏",
+      "source": "https://arxiv.org/abs/2610.17552",
+      "sources": [
+        "https://arxiv.org/abs/2610.17552",
+        "https://arxiv.org/html/2610.17552v1",
+        "https://github.com/OpenImagingLab/FlashVSR_Plus",
+        "https://www.flashvsr.tech"
+      ],
+      "earliest_public_verified": "2026-10-13",
+      "earliest_source": "arxiv_v1_verified; earlier public evidence not exhausted",
+      "arxiv_v1_first_submitted": "2026-10-13",
+      "source_version": "arXiv 2610.17552v1",
+      "current_version_observed": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "已读 v1 方法、§4.1–4.5、图6–7、表3/5、附录B与相关PDF页；核对作者身份及CPU offload条件；未独立运行。",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2610.17552.md",
+      "decision_key": "hybrid_attention_reward_distillation_4k_video_memory_system",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-02"
+      }
+    },
+    {
+      "id": "model-kandinsky-imagesr-2-0",
+      "title": "Kandinsky Image Super Resolution 2.0",
+      "authors": "Kandinsky Lab",
+      "teams": [
+        "Kandinsky Lab"
+      ],
+      "aliases": [],
+      "kind": "model_release",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01",
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "执行",
+        "训练",
+        "部署"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Supporting evidence"
+      ],
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verdict": "GO-E",
+      "value_type": "开放模型、逐块一步恢复、完整推理链编译和显存优化",
+      "source": "https://kandinskylab.ai/en/models/image-super-resolution-2/",
+      "sources": [
+        "https://kandinskylab.ai/en/models/image-super-resolution-2/",
+        "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+        "https://github.com/kandinskylab/kandinsky-image-sr",
+        "https://github.com/kandinskylab/kandinsky-image-sr/blob/main/docs/optimizations.md"
+      ],
+      "earliest_public_verified": null,
+      "earliest_source": "official release exists; first-public date not verified",
+      "arxiv_v1_first_submitted": null,
+      "source_version": "官方技术页及2026-12-02模型卡/README；HF BF16 revision 44f95143faaac940723baba66e82ad01e8f0cba7",
+      "current_version_observed": "ImageSR 2.0；已包含x1及baked modulation的BF16 release",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "已读官方技术页、HF模型卡、GitHub README及docs/optimizations.md；未确认独立论文ID或最早公开日期；未运行权重，未进行独立画质比较。",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/model-kandinsky-imagesr-2-0.md",
+      "decision_key": "per_tile_one_step_sr_compiled_complete_inference_release",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "not_applicable_no_verified_paper_id"
+      }
+    },
+    {
+      "id": "arxiv-2611.32736",
+      "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
+      "authors": "Zihao Liu; Zekai Zhang; Shengming Yin; et al.; Chenfei Wu",
+      "aliases": [
+        "Qwen-HD",
+        "Qwen-Image-HD"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T02",
+        "X01",
+        "T05"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Bridge"
+      ],
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verdict": "GO-E",
+      "value_type": "文生图的分块历史上下文与4K计算；SR迁移为综合关联",
+      "source": "https://arxiv.org/abs/2611.32736v1",
+      "earliest_public_verified": "2026-11-24",
+      "earliest_source": "arxiv_v1_verified; earlier public evidence not exhausted",
+      "arxiv_v1_first_submitted": "2026-11-24",
+      "source_version": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "original_v1_selected_methods_ablations_tables2_4_and_runtime_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.32736.md",
+      "decision_key": "autoregressive_tiles_global_history_thumbnail_adjacent_boundaries_canvas_positions",
+      "decision_boundary": "T2I not verified faithful SR; token-per-call reduction not full latency; GPU model not verified",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "User-requested technical survey; separate Qwen-HD from DetailScale Qwen-Image-2.1-SR"
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-02",
+        "collection_reason": "4K generation as technical bridge for restoration"
+      }
     }
   ],
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "records": [
     {
       "id": "arxiv-2611.24805",
@@ -6412,7 +6868,7 @@
       "earliest_source": "arxiv_v1",
       "source_version": "v1",
       "first_covered": "2026-11-20",
-      "checked_on": "2026-11-20",
+      "checked_on": "2026-12-02",
       "verification_scope": "arxiv_v1_selected_method_results_and_ablation_sections_and_model_entry_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.24212.md",
@@ -6426,16 +6882,26 @@
           "earliest_public_date": "2026-11-18",
           "brief": "2026-W47 weekly brief",
           "note": "Continuous detail-control route selected; model link visible, no independent replication."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
+          "note": "Rechecked v1 detail-target mechanism, scalar control vs optional double-branch cost, and 4K evidence scope; retained first_covered 2026-11-20 and existing Raw bookmark."
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Raw",
         "notion": "hub_indexed",
         "github_content_commit": "25121c99f94eccc403cdb4b90c1157ccf8d55a24",
-        "notation": "2026-11-20 canonical card and weekly snapshot read back; alphaXiv primary-folder membership verified; Notion auto-maintenance section read back."
-      }
+        "notation": "2026-11-20 canonical card and weekly snapshot read back; alphaXiv primary-folder membership verified; Notion auto-maintenance section read back.",
+        "previous_github_receipt": "verified_written",
+        "alphaxiv_checked_on": "2026-12-02"
+      },
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md"
     },
     {
       "id": "arxiv-2611.24233",

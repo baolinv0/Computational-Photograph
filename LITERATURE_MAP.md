@@ -196,6 +196,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T03｜可信恢复、生成式 SR 与高分辨率
 
+**2026-12-02｜4K技术演进历史综合（backfill，非新通知）。** 新建稳定问题页[高分辨率恢复、生成与编辑](surveys/high-resolution-restoration-generation-editing.md)，并接入既有高效恢复与CameraPaper编辑专题。旧判断“高分辨率主要靠分块跑起来”→OP4KSR压缩整图、MagnifiQ渐进全图、Kandinsky逐块一步与Qwen-HD历史上下文→现在按表示、全局/局部信息、观测来源及总成本比较五条空间路线。DetailScale已有11-20卡片，本轮补细节控制边界；FLASH沿用11-06身份纠正题名/代码入口。**不变**：生成细节、偏好与事实真实度分开；编辑有高清源图不代表盲SR有同等信息。少量记忆锚点与完整[证据索引](surveys/high-resolution-evidence-index.md)分别维护，既有专题不被替代。
+
 #### 2026-12-02｜T01/T03/X01：真实多参照覆盖与单步局部残差监督
 - [Dual-Camera Multi-Reference Smartphone SR](papers/arxiv-2611.41664.md)（GO-E，Bridge+Engineering maturity）：广角锚定几何/外观，顺序多长焦补实际观测；参考贡献mask与生成补缺分开，可靠像素绕开VAE。同步双摄定量不等于300MP全链保真，300MP约850s消费GPU。见[非配准导引](surveys/unaligned-guided-restoration.md)。旧“真实新增观测≠生成补全”判断保持，新增加局部参考收益监督及扫描成本。
 - [OTTER](papers/arxiv-2611.40957.md)（GO-E，New route+Boundary refinement）：局部恢复残差构造非参数 drift，在解码高频匹配并保留配对重建；无教师不等于无HQ或无冻结VAE。与FDIR统计监督并列，不是同一机制。见[高效恢复](surveys/efficient-generative-restoration.md)。训练成本、真实4K/手机端仍缺证。
@@ -291,6 +293,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 [R²LR](papers/arxiv-2611.35658.md) / GO-E / Boundary refinement + Counter-evidence：20k人工锚点校准自动评分；同8B、同pair数 EM贡献主要初始提升，普通few-shot可能降低区分度。与局部证据教师互补，不能证明多参考执行器可达性或修订成功。保留独立事实验收。[专题](surveys/artifact-grounded-reward-and-verification.md)。
 
 ### T05｜数据与 Pseudo-GT
+
+**2026-12-02｜高分辨率图源补齐（Supporting evidence / Bridge，历史回填）。** [4KLSDB](papers/arxiv-2605.24762.md)新增的是规模、源分辨率与清洗组合；与DIV2K/DIV8K及2021 UHD benchmark比较，不能称首次4K数据。原生HQ、放大目标、合成LR、真实LR/HR配对及训练crop分开记录；VINS数据同样区分原生与放大来源。正文插入[高分辨率survey的数据/评价部分](surveys/high-resolution-restoration-generation-editing.md#数据与评价)，不重建PGT总综述。
 **2026-11-21 新增**[ApexFuse无唯一融合GT的生成目标路线](papers/arxiv-2611.25453.md)：真实多模态源→人机筛选生成Pseudo-GT→融合模型；源像素相似约束可能冲突，但不能随意放弃真实热目标/文字结构；[长线survey](surveys/imaging-training-data-synthesis.md)与AesDistill的生成审美目标并列，不宣称共同系统。
 
 
@@ -360,6 +364,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 [主 canonical survey：CameraPaper Agentic Image Restoration](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 的经验/条件规则路线已增补本轮证据，未新建冗余 survey。
 
 ### X01｜效率与训练部署
+
+**2026-12-02｜4K完整成本的边界补充（backfill / Engineering maturity）。** [主survey成本表](surveys/high-resolution-restoration-generation-editing.md#成果与成本)并列Mobile AI 720p→UHD的NPU模型测量、OP4KSR 1024²→4096²、Kandinsky编译与分块、FlashVSR+的CPU KV搬运和移动编辑全链。旧“少步即高效”的简化进一步收窄：caption、VAE、传输、候选和质量约束可能成为主项；不同硬件、4K画幅与计时范围不作统一速度排名。继续链接[高效生成恢复](surveys/efficient-generative-restoration.md)，无私人项目或未公开实测写入。
 
 **2026-11-22 历史补发现（非通知事件，No material map change）**：[Posterior Matching Distillation / 2611.26629](papers/arxiv-2611.26629.md) 在一般 text-to-image 领域以一组倾斜后验均值约束训练 1–N 步 stochastic student，与 DMD2 的生成分布匹配、LCM 的轨迹/端点蒸馏竞争；它没有图像退化观测 y 或 RAW 真实恢复的实例保真证据。作者 PMD-only 消融出现高多样性但严重 FID/对齐下降（FID 56.13），需联合 GAN 才平衡目标。**旧判断不变**：可在训练时更好覆盖模式 ≠ 在恢复中更真实；少 NFE ≠ 训练或端侧总成本下降。已进入 [高效生成恢复专题](surveys/efficient-generative-restoration.md)，WATCH，不占 11-22 新论文名额，不替代现有高效恢复路线。
 

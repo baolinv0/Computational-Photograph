@@ -1,6 +1,6 @@
 # 持续专题综述索引
 
-更新：2026-11-26（可执行空间控制与少步恢复源图旁路）
+更新：2026-12-02（4K恢复、生成与编辑的历史综合；既有专题继续保留）
 
 目录：[专题](#专题) · [维护原则](#维护原则)
 
@@ -52,6 +52,11 @@
 | T04/T02 | [HDR 显示与观看条件评价](display-viewing-conditioned-visual-quality.md) | HDR-VDC **2024 QoMEX→2026 arXiv 实质扩展**：新的是 35 VQA 指标/PU21+PPS 的比较和失败边界，原数据非新作；GO-E Update |
 
 ## 专题
+
+| 稳定问题 / 系统位置 | Canonical living survey | 变化与状态 |
+|---|---|---|
+| T03/X01，连接T02/T04/T05：大画布上如何协调观测、先验、全局关系与完整成本？ | [高分辨率恢复、生成与编辑](high-resolution-restoration-generation-editing.md) · [证据索引](high-resolution-evidence-index.md) | 2026-12-02 用户专项历史综合；六阶段、五条空间路线、跨任务接口、带条件成本表；GO-E/PROBE历史回填，非新通知 |
+
 
 | 稳定问题 / 系统位置 | Canonical living survey | 2026-11-26 判断 |
 |---|---|---|
