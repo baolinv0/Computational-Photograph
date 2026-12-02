@@ -6153,6 +6153,61 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "ISP"
       }
+    },
+    {
+      "id": "arxiv-2611.41583",
+      "title": "Dark-Zero: Learning to Illuminate via Evolving Degradations for Zero-Shot Low-Light Enhancement",
+      "authors": "Hanzhen Wang; Yuanyang Qi; Jie Hong; Shuang Qiu",
+      "aliases": [
+        "Dark-Zero"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T05",
+      "secondary_themes": [
+        "T03",
+        "T01",
+        "X01",
+        "T06"
+      ],
+      "system_roles": [
+        "data",
+        "training",
+        "policy"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "surveys/imaging-training-data-synthesis.md",
+      "decision_key": "within_pair_learning_progress_adaptive_physical_degradation_policy",
+      "decision_boundary": "Same-pair training reward not true validation gain; PPO necessity and RAW physical accuracy unproven; FLOPs estimates not E2E",
+      "kind": "paper",
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2611.41583v1",
+      "earliest_public_verified": "2026-11-30",
+      "earliest_source": "arxiv v1; earlier public not exhausted; Dec 1 announcement",
+      "arxiv_v1_first_submitted": "2026-11-30",
+      "source_version": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "selected_original_methods_table3_appendix_C_D_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.41583.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-02",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-02_daily.md",
+          "note": "Dec 1 official listing, original sections and ablation checked; no independent reproduction."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "f125273346b7098683b4abf217f6ac0b2161efe5",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
+      }
     }
   ],
   "updated_at": "2026-12-01",
