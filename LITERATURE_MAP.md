@@ -561,3 +561,5 @@ v0.1 建立时直接访问上述几篇 arXiv 页面未取得内容，当时没�
 - **参考可靠性：** [PreciseRef](papers/arxiv-2611.33455.md)把精确解码、身份恢复和错参考泄露纳入RefSR；[JarvisAura](papers/arxiv-2611.32299.md)转向可重放编辑参数。两者共同把“参考像不像”改成可执行验证。
 - **评价闭环：** [PreserveReward](papers/arxiv-2611.34446.md)用局部/联合教师区分必要修改与意外漂移；进入RL时仍需独立人评防止reward hacking。
 - **效率边界：** [SPGSR](papers/arxiv-2611.34418.md)披露全GPU pipeline，[SPIRE](papers/arxiv-2611.34828.md)披露MAC/时延；两者均不能外推为手机功耗或端到端部署。
+
+**2026-12-02 T05：学习进展驱动数据合成。** [Dark-Zero](papers/arxiv-2611.41583.md) 固定物理退化算子池、动态学习顺序与强度；同DarkIR三seed LOL 22.84 vs uniform21.76、冻结策略22.05dB，训练同对收益≠真实域泛化，PPO必要性未证。与RawMoment的数据物理真实性路线互补。见[数据合成专题](surveys/imaging-training-data-synthesis.md)。历史补录 [AnyStitch](papers/arxiv-2611.37898.md)（非新通知）：2025生成拼接与PIS3R已有前序，GT几何消融13.71→20.72→21.39dB，HPRoPE净增量仅+0.67，2K约5min、动态仍错。见[多参考专题](surveys/multi-reference-executable-scene-control.md)。
