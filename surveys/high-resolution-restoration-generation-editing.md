@@ -1,51 +1,120 @@
 # 高分辨率恢复、生成与编辑：4K SR 的技术演进与竞争路线
 
-版本：v0.1｜建立与核验：2026-12-02｜主主题 T03｜连接 T02 / T04 / T05 / T06 / X01  
-性质：用户请求的主题调研与历史 backfill；不作为新增论文通知。证据为原论文选定方法、实验、附录和官方工程记录；未运行模型、未独立复现。
+版本：**v0.2**｜更新与核验：2026-12-02｜主主题 T03｜连接 T02 / T04 / T05 / T06 / X01  
+性质：用户请求的主题调研、历史回填和结构纠错；不作为新增论文通知。模型结果来自原论文选定章节与官方工程记录，本轮未运行模型。一个主综述，三个证据附录：[历史文献](high-resolution-evidence-index.md)、[系统配置与实测](high-resolution-systems-evidence.md)、[六篇综述的分类审计](high-resolution-survey-audit.md)。
 
-目录：[核心判断](#核心判断) · [调研计划与范围](#调研计划与范围) · [问题边界](#问题边界) · [阶段演进](#阶段演进) · [当前竞争路线](#当前竞争路线) · [生成与编辑的交叉](#生成与编辑的交叉) · [数据与评价](#数据与评价) · [成果与成本](#成果与成本) · [完整方案回忆](#完整方案回忆) · [判断与开放瓶颈](#判断与开放瓶颈) · [身份纠错与覆盖](#身份纠错与覆盖) · [References](#references)
+目录：[当前形态](#当前形态) · [代表系统与性能](#代表系统与性能) · [主要架构与分类](#主要架构与分类) · [问题边界](#问题边界) · [阶段演进](#阶段演进) · [生成与编辑的交叉](#生成与编辑的交叉) · [数据与评价](#数据与评价) · [成果与成本](#成果与成本) · [完整方案回忆](#完整方案回忆) · [综述组织审计与修订](#综述组织审计与修订) · [判断与开放瓶颈](#判断与开放瓶颈) · [身份纠错与覆盖](#身份纠错与覆盖) · [References](#references)
 
-## 核心判断
+## 当前形态
 
-**4K SR 已从“把低清图变大”发展为一个联合问题：缺失信息如何推断、整张大图如何分配计算、细节如何受控，以及怎样证明新增细节符合原图。** 演进由多条路线汇合，并不是 CNN → Transformer → Diffusion 的单向替代。
+**目前的 4K SR 已形成分工：轻量重建负责低延迟、生成式恢复补足纹理，高分辨率生成提供大画布计算方法，高清编辑和多视图研究提供保留已有细节的路径。研究焦点正从“能输出 4K”转向“在多大预算下，保住哪些真实信息，并控制新增细节”。** 这是对所核验代表工作的综合判断，不是统一排行榜。
 
-三个问题必须分开：
+![当前版图：四类任务、输入证据及可借鉴接口](assets/high-resolution/current-landscape-v2.png)
 
-1. **能输出多少像素？** 插值、分块、重建网络、扩散都能输出 4K。
-2. **这些像素之间有什么有效关系？** 全局构图、局部纹理、邻接边界、重复结构和视频时序需要不同的信息通路。
-3. **新增细节依据什么？** 真实观测、高清参考、原始高清源图、生成先验和文本提示的证据强度不同。
-
-当前主视图保留四条空间计算路线，控制、数据、评价作为横向层：
-
-| 路线 | 记忆锚点 | 主要价值 | 主要边界 |
-|---|---|---|---|
-| 低分辨率计算、末端重建 | ESPCN → 移动 NPU SR | 低延迟、确定性、易部署 | 严重未知退化和不可辨识细节 |
-| 局部生成、重叠融合及上下文协调 | StableSR / Kandinsky ImageSR 2.0 | 大图可运行、复用生成先验 | 跨块结构、内容漂移和重复计算 |
-| 渐进放大、全图结构与局部语义协同 | MagnifiQ | 把大倍率任务拆成更容易的阶段 | 前级幻觉被后级强化、caption 成本 |
-| 压缩表示、稀疏交互、整图生成 | OP4KSR / FlashVSR+ | 同时处理大图关系并控制资源 | 压缩损失、位置外推、局部与全局信息交换 |
-
-箭头 ESPCN → 移动 NPU 表示长期机制延续的综合归纳，非所有挑战方法都直接继承 ESPCN。其他路线之间为竞争/互补。
-
-本页补足 SR 的技术演进与跨任务计算机制；不替代以下既有正文：
-
-- [高效生成恢复](efficient-generative-restoration.md)：少步训练目标与潜空间路线。
-- [手机高分辨率编辑](https://github.com/baolinv0/CameraPaper/blob/main/trend_analysis/functions/mobile-high-resolution-editing.md)：产品与端侧编辑问题。
-- [非配准导引恢复](unaligned-guided-restoration.md)：真实参考、遮挡与对齐。
-- [LR 锚定的偏好优化](lr-anchored-real-isr-preference-optimization.md)、[文字事实保真](scene-text-faithfulness-and-reasoning.md)：真实性与控制的专门分支。
-
-## 调研计划与范围
-
-本次先恢复 Computational-Photograph 的协议、registry 两个现存集合、总图、专题索引，并检索 CameraPaper 的同问题正文。随后平行推进三条证据线：基础 SR 历史、当前 4K 恢复、相邻高分辨率生成/编辑；最后按问题和机制合并，不按团队或月份机械分组。
-
-| 步骤 | 问题 | 完成条件 |
+| 先问的问题 | 当前主要答案 | 尚未解决的部分 |
 |---|---|---|
-| 统一定义 | 4K 指输出尺寸、训练尺寸、整图处理还是端侧能力？ | 明确输入输出、倍率、任务与硬件 |
-| 回溯历史 | 每一代解决哪一个瓶颈？ | 查原论文/官方实现，区分直接继承与共同机制 |
-| 当前路线比较 | 一步、分块、渐进、压缩和稀疏分别改变什么？ | 比较完整链路，不只比较 NFE |
-| 相邻领域 | 生成、编辑、视频有哪些可借鉴的信息通路？ | 说明已有迁移及尚未验证的接口 |
-| 数据和评价 | 细节来自哪里、指标实际测什么？ | 区分真实配对、合成退化、偏好与实例保真 |
+| 要恢复的是原场景，还是生成自然的纹理？ | 重建损失、生成先验、偏好/细节控制各有位置 | 纹理自然、用户喜欢与实例真实仍不等价 |
+| 只有一张低清图，还是有高清源图/参考/其他帧？ | 单图推断、源细节回收、多观测融合分别建模 | 错误对应、遮挡、相机变化、不可见区域 |
+| 整张图怎样进入网络？ | LR 特征、高压缩整图 latent、局部执行与跨块状态可以组合 | 压缩损失、局部幻觉、长距离关系、状态误差积累 |
+| 时间花在哪里？ | 主干、VAE、caption、tile 重叠、缓存与候选分别优化 | 少步或小主干不自动带来低端到端成本 |
 
-覆盖至 2026-12-02 可访问的原始材料。历史代表不是穷尽列表；日期默认记录已核验 arXiv v1，若会议更早则另列。当前重点论文读取到方法/表格；MultiDiffusion、ScaleCrafter、PixArt-Σ、DiffBIR、SeeSR、FlashVSR 初版等仅作已核验摘要级机制锚点。完整阅读边界见末尾可搜索证据索引。
+阅读顺序：先看下面两张系统表建立量级，再看四幅架构图理解信息流，随后沿三条并行历史线追溯原因；完整数字与版本条件进入证据附录。这里保留非生成式 SR 的位置，也纳入 Qwen、vivo、Tianfan Xue 团队等相关工作的跨任务价值。
+
+本页承接 [高效生成恢复](efficient-generative-restoration.md) 的空间规模分支；[手机高分辨率编辑](https://github.com/baolinv0/CameraPaper/blob/main/trend_analysis/functions/mobile-high-resolution-editing.md)、[非配准导引恢复](unaligned-guided-restoration.md)、[多参考场景控制](multi-reference-executable-scene-control.md)、[LR 锚定的偏好优化](lr-anchored-real-isr-preference-optimization.md) 继续各自维护专门问题，不以通用地图替代。
+
+## 代表系统与性能
+
+### 怎样读模型大小和运行时间
+
+**B/M 表示十亿/百万参数；KB、GB、GiB 是文件或内存单位。主干参数、全系统参数、可训练参数、权重存储和峰值显存分别记账。** 例如“9B 主干”不含文字编码器和 VAE；“54.9 KB INT8 文件”不是 54.9 K 参数；LoRA rank 不能直接换成完整模型大小。未核到的数字写“未披露”，不按模型名字猜测。
+
+以下时延是作者/官方在注明配置下的报告。不同硬件、任务、画幅、倍率和计时范围不排序；“4K”须继续查看确切尺寸。表中的代表性不等于每一项都是当下最新版本。
+
+### A. 恢复与视频 SR
+
+| 代表系统 | 主要架构与空间执行 | 参数或文件大小 | 已核验运行条件 | 效果与实际边界 |
+|---|---|---|---|---|
+| [Mobile AI 2026：AntYSP](../papers/arxiv-2611.00963.md) | LiteRF，LR 卷积、重参数化、末端 PixelShuffle | **54.9 KB INT8 模型文件**；不据此推算参数 | **720×1280→2160×3840，×3；4.33 ms**，Snapdragon 8 Elite Gen 5 NPU | DIV2K/bicubic：PSNR **29.96 dB**、SSIM **0.8729**。成立于明确退化协议，非相机完整链路 |
+| [OP4KSR](../papers/arxiv-2605.13457.md) | UltraFlux/FLUX 系先验，F16 VAE＋2×2 packing；整幅画布一步；RoPE/自相关损失抑制格纹 | 精确主干/总参数未披露；rank64 适配不代表总规模 | **1024²→4096²，5.75 s**，单 H20；原表显存 **32.88 G**，单位未进一步解释 | 4KSR-Syn：PSNR **24.31**、LPIPS **0.3297**；感知/伪影价值突出，像素精度非全面最佳 |
+| [Kandinsky ImageSR 2.0](../papers/model-kandinsky-imagesr-2-0.md) | Kandinsky 5 T2I Lite DiT＋FLUX VAE；每 tile 一步，1024 输出块/25%重叠；预计算文字与时间条件 | 精确参数未披露；native BF16 transformer **9.55 GiB**，baked **7.39 GiB**；均不是全系统显存 | **1024²→4096²，4.04 s / 9.35 GiB**，H100 80GB、BF16、compiled DiT＋decoder＋FA3、tile batch1 | 包括输出回 CPU，不含编译/预热/PNG。官方优化表检验相对自身 BF16 的数值变化，未核到统一真实 GT 排名 |
+| [MagnifiQ](../papers/arxiv-2608.14543.md) | SDXL-PD U-Net；高效全图交互，局部文字路由，1K→2K→3K→4K | 恢复模型 **3.61B**；**18.0 GB**峰值分配，两者均不含外部 captioner；默认另用 LLaVA-v1.5-7B | **256²→4096²，393 s**，H100；caption **243 s**、去噪 **114 s**、其他 **36 s** | 四阶段各50采样步。小规模人评偏好更高，但 DIV8K 全局 LPIPS **0.504**，FaithDiff **0.407**；细节丰富不能写成更准 |
+| [DreamSR](../papers/arxiv-2605.15682.md) | 冻结 FLUX.1-dev＋9 block MMControlNet；全局/局部文本条件；粗恢复1步＋细化16步 | 精确总参数未披露；另有 caption、ControlNet、加速 LoRA | **2560×1440，86 s 去噪**，H20；这项计时不是4K，也非完整链 | RealSR 裁块 LPIPS **0.4079**，FaithDiff **0.2949**；MUSIQ 更高。官方仓库当次仅 README，未核到可运行代码/权重 |
+| [FlashVSR+](../papers/arxiv-2610.17552.md) Turbo / Base | **1.3B 主干**；一步、时间分段/KV，空间整图；Turbo 25局部层＋5全局层；TCDecoder | 1.3B 不含全部辅助组件；RTX4090 用 CPU offload/prefetch | **89帧“4K”，90 / 177 s 墙钟**，RTX4090 24GB；作者未在该图明确H×W | Realis4K：Turbo PSNR **32.06**、LPIPS **0.1625**。改善不覆盖所有指标；这不是实时4K视频 |
+
+来源定位：Mobile AI §2/团队与结果表；OP4KSR Tables3/5/6；Kandinsky 官方 `docs/optimizations.md` native release；MagnifiQ Appendix C、用户研究和消融；DreamSR §3–4/Table1与官方树；FlashVSR+ Tables1–2/Appendix B。完整原链接、版本和测试字段见[系统证据附录](high-resolution-systems-evidence.md)。
+
+### B. 生成、编辑与多视图：技术邻居
+
+| 代表系统与任务 | 主要架构 | 参数与辅助成本 | 已核验运行条件 | 能支持的判断 |
+|---|---|---|---|---|
+| [SANA](https://arxiv.org/html/2410.10629v3)，文生图 | F32C32P1 AE、线性 attention、Mix-FFN、Flow-DPM | 表中 DiT **590M / 1604M**；Gemma 文字编码器约2B量级另计，AE亦另计 | 590M：**4096²、A100 FP16、9.6 s** | 高效生成系统锚点。部分质量比较在1024²；1.6B计时原文图表冲突，不选作速度依据 |
+| [Qwen-Image-HD](../papers/arxiv-2611.32736.md)，文生图 | Qwen-Image-2.0；16个1K tile，历史thumbnail＋高清邻边＋全画布坐标；wavefront | HD 主干/完整参数未披露；不拿其他版本的20B填空 | 4096²，40步/tile；**520 s 单GPU**；**139 s 四GPU优化调度**，GPU型号未披露 | 同协议降低周期纹理并改善评测；尚无将其等同SR恢复器的证据 |
+| [FLASH](../papers/arxiv-2611.04416.md)，高清编辑 | **FLUX.2 Klein Base 4B**；共享参数的1K语义分支＋HR局部源/目标交互；rank32 HR LoRA | **4B 主干**，两分支不是两套4B；额外模块/完整显存未披露 | 4K、28步、CFG4、batch1；直接 **309.69 s**，渐进K12 **215.31 s**；GPU型号未披露 | 保留区结构指标优于作者的低清编辑＋SR基线；该指标本身不验证指令执行 |
+| [BluePixel](../papers/arxiv-2610.19882.md)，高清编辑 | **9B DiT**＋F64C128 DCAE＋Qwen3文字编码器；SFT/RL/SATP蒸馏 | 9B仅主干；当前Turbo FP32 transformer文件 **36.3 GB**，VAE约2.7GB、TE约8.2GB另计 | 论文四步 **4096²、8.7 s、P800 BF16**；不含Agent多候选闭环 | 论文质量与官方Turbo/INT8 release不是同一已验证配置；官方release建议80GB+显存 |
+| [MobilePicasso](https://arxiv.org/html/2510.06295v1)，端侧编辑 | 512²语义编辑→latent投影→保留上下文的分块SR→TinyAE | **860M**编辑U-Net；TinyAE **1.2M**、投影 **6K**；SR/文字网络与总参数未完全披露 | Galaxy S23，Snapdragon8Gen2 NPU，**42 s端到端 / 1.15 GB峰值**；4K确切画幅未核清 | 主要提速来自把编辑移至低分辨率；这会改变小物体/小字的可见性 |
+| [AnyStitch](../papers/arxiv-2611.37898.md)，多视图拼接 | **FLUX.2 klein 9B**＋DA3几何；不硬扭曲图像特征，投影位置编码＋局部自回归 | 9B主干＋rank32 LoRA，DA3等另计 | §5：**2K约5 min / 40 GB，单A800等效GPU**；Table4平均3337×1586条件为**7.2 min** | 大视差与多投影几何的相邻路线，不是单图4K SR；GT几何与估计几何结果必须分列 |
+
+AnyStitch 的主专题仍是[多参考场景控制](multi-reference-executable-scene-control.md)，本页只复用“几何条件、局部状态与大画布”的比较。模型规模与时延更详细的缺口、代码版本及 checkpoint 区别见[系统证据附录](high-resolution-systems-evidence.md)。
+
+### C. 效果到底提高在哪里：只在共同协议内横比
+
+| 同一来源与协议 | 比较结果 | 具体结论 |
+|---|---|---|
+| OP4KSR Table3，4KSR-Syn | OSEDiff：PSNR25.79 / LPIPS0.3478 / DISTS0.1678；OP4KSR：24.31 / 0.3297 / 0.1496 | 配对像素误差与感知特征距离方向不一致；不存在“所有质量更好” |
+| OP4KSR Table6，格纹模块消融 | base→完整：PSNR25.32→24.31，LPIPS0.2976→0.3297，MUSIQ52.94→56.51 | 周期格纹与自然度改善有代价；不要把跨方法成绩全部归因于单一损失 |
+| FlashVSR+ Table2，Realis4K | FlashVSR：30.84 / 0.1671；Turbo：32.06 / 0.1625；SeedVR2-3B：30.88 / 0.1929（PSNR / LPIPS） | 作者同表证据支持该数据上的改善；VideoLQ的MUSIQ却从旧作49.70降到Turbo46.93 |
+| Qwen-HD Table4，同一HD评测 | 全图SFT：Overall58.27、NSE0.0316；HD串行：59.44、0.0124；优化并行：58.52、0.0123 | 支持历史条件/局部生成对周期纹理与调度的价值；并行化也有质量—时间权衡 |
+| FLASH Table1，VINS-4K-Eval 509样本 | 低清编辑＋FaithDiff：HaarPSI0.3630 / 保留区mSSIM0.6578；FLASH直接：0.4067 / 0.7621；渐进：0.3775 / 0.7369 | FLASH完整系统在该协议下保持内容更好；渐进提速降低部分保留指标，且这些不是指令遵循分 |
+| MagnifiQ，DIV8K及其人评 | 全局LPIPS0.504 vs FaithDiff0.407；250票：161偏好MagnifiQ、50偏好FaithDiff、39平局 | 人评偏好与配对距离可能分离；64.4%是含平局占比，76.3%只对非平局计算 |
+
+这些都是作者在各自论文中的对比，并非本次统一重跑，也不是把前作重新复现成功的声明。定性效果最可靠的阅读方式是同时看全图、原尺寸局部、输入/GT对应和失败样本；本页架构示意图不伪装成模型生成效果图。
+
+## 主要架构与分类
+
+### 四种典型架构组合
+
+![典型架构：LR重建、压缩整图、局部状态、跨分辨率证据](assets/high-resolution/architecture-patterns-v2.png)
+
+**A：主体在 LR 特征网格，最后才放大。** 对网络而言，直接把每边尺寸放大四倍会让特征位置增加16倍。ESPCN式末端重排避免所有层都在HR上计算，后续轻量模型再叠加重参数化、量化和NPU算子适配。它解决计算成本和受控退化重建，严重丢失的语义细节仍需要其他信息或先验。
+
+**B：把整幅画布压成较少 latent token，再解码。** OP4KSR 的F16 VAE加2×2 packing，使4096²对应128²图像token；SANA的F32P1同样得到128²，BluePixel的F64P1进一步得到64²。相同token数不代表表示等价：通道数、编码器保留能力、解码器和先验不同。生成可以接受“合理新纹理”，SR则需额外检查是否忠实于输入。位置外推和周期伪影随大画布与压缩进入问题中心。[OP4KSR §3](https://arxiv.org/html/2605.13457v1)、[SANA §3](https://arxiv.org/html/2410.10629v3)、[BluePixel §3](https://arxiv.org/abs/2610.19882)。
+
+**C：局部执行，用信息交换补回全局联系。** 最弱的形式是Kandinsky的独立块预测与重叠融合；DreamSR增加全局/局部语义条件；Qwen-HD增加已生成区域的缩略图和高清邻边；AnyStitch把投影几何与窗口历史结合。它们共享“大画布分解”的抽象思想，但共享的内容分别是像素、语义、空间状态或几何，并不是同一算法。图中返回画布状态的回路适用于历史条件路线，不代表所有tile系统都有回路。
+
+**D：低分辨率负责编辑决策，高清路径保存源证据。** FLASH让1K分支维护全局语义，HR分支只作局部源/目标交互并读取对应LR条件；编辑范围之外的原始细节有真实来源。MobilePicasso也用低清编辑＋SR分工，但不能因此认为它与FLASH具有相同的HR源细节回注。两者主要差别是细节路径，而不只是模型大小。
+
+### 不能把这四幅图当成互斥分类
+
+v0.1把“LR计算、独立/协同分块、渐进全图、压缩latent整图”并排列为路线，便于初读，但混合了不同属性。**v0.2改为典型组合＋多维属性索引**：同一方法可以既压缩latent、又分块、又多阶段、又少步。
+
+| 分类维度 | 可选属性 | 它决定什么 |
+|---|---|---|
+| 任务与观测 | 已知退化SR、盲SR、参考、多帧、编辑、文生图 | 可用的真实信息与成功标准 |
+| 训练数据/目标 | 实拍配对、合成退化、生成/放大目标；像素/感知/分布/偏好 | 恢复分布与监督真实性 |
+| 表示 | 像素、LR特征、latent；压缩倍数/通道/packing | 信息损失、token量与解码成本 |
+| 空间执行 | 整幅画布、独立tile、协同tile、局部自回归 | 每次调用覆盖范围及状态依赖 |
+| 信息交互 | 卷积、窗口、稀疏/全局层、局部文本、缩略图/邻边、几何 | 哪些远处或跨源信息能够交换 |
+| 尺度进程 | 一次到目标尺寸、逐级放大、LR/HR双分辨率 | 大倍率稳定性、前级错误传递 |
+| 时间与调用 | 采样步数、CFG分支、tile数、帧块、候选/重试 | 真正的网络调用量 |
+| 控制与部署 | 细节偏好、语义条件、精度/编译、offload、硬件 | 输出可调性及完整成本 |
+
+### 代表工作的组合矩阵
+
+| 工作 | 表示/空间范围 | 主要信息交互 | 尺度与采样 | 关键输入/控制 |
+|---|---|---|---|---|
+| Mobile AI AntYSP | LR特征，单图重建 | 局部卷积 | 单次×3 | bicubic监督，INT8 |
+| OP4KSR | F16＋P2，整图latent | DiT＋RoPE适配 | 一步到4K | LQ约束、格纹损失 |
+| Kandinsky2 | FLUX VAE，重叠tile | tile内网络，输出融合 | 每块一步 | 无运行时文字网络；时间/creativity控制 |
+| MagnifiQ | 全图latent，各阶段扩大 | PADRe，局部文字cross-attention | 四阶段，各50步 | 全局/局部caption，CFG |
+| DreamSR | 局部大图执行＋全局语义 | 主干全局prompt、ControlNet局部条件 | 粗1步＋细16步 | 图像条件与局部语义 |
+| FlashVSR+ | 空间整图，时间分段 | 局部/全局attention＋KV | 一步，时间缓存 | LQ视频、TCDecoder |
+| SANA | F32P1，全图latent | 线性attention＋Mix-FFN | 多步flow采样 | 文本条件 |
+| Qwen-HD | 1K局部生成，共享画布 | 历史thumbnail、邻边、画布坐标 | 16tile×40步，串行/wavefront | 文字；未来历史区为空白 |
+| FLASH | 同一模型的LR/HR分支 | LR全局＋HR局部＋跨分辨率 | 28步；可渐进 | HR源图、指令 |
+| BluePixel | F64P1，整图latent | 高压缩DiT | 论文蒸馏后4步 | HR源图、指令；Agent另计 |
+| AnyStitch | 局部窗口与自回归画布 | HPRoPE几何＋历史 | 40步，1024窗/768步幅 | 多视图、DA3深度/位姿 |
+
+**细节控制是独立横向层。** [DetailScale-SR](../papers/arxiv-2611.24212.md)先学习恢复适配，再冻结恢复路径、学习标量细节条件；它可以与不同空间执行策略组合，不能单列为一种4K画布架构。其RealSR控制从低到高时PSNR26.69→25.48、MUSIQ60.94→65.53；当前支持可调输出族，而不是越大越真实。专门4K时延与完整模型参数仍缺核验。[原文 §3–4](https://arxiv.org/html/2611.24212v1)
 
 ## 问题边界
 
@@ -77,7 +146,9 @@ N = HW/(fp)^2, \qquad C_{dense\ attention} \propto N^2.
 
 ## 阶段演进
 
-以下阶段时间重叠，表示主要问题进入研究中心的顺序，不表示旧路线失效。
+![三条并行历史线：重建先验、数据证据、执行系统](assets/high-resolution/parallel-evolution-v2.png)
+
+以下阶段时间重叠。图中箭头表示阅读顺序与问题演进，不表示每对论文之间存在引用或直接继承；表中“遗留瓶颈”解释后续为什么继续发展。
 
 | 阶段 | 主要解决的问题 | 代表工作 | 机制演进 | 遗留瓶颈 |
 |---|---|---|---|---|
@@ -123,51 +194,6 @@ SR3 从条件像素扩散研究恢复，LDM 把生成转到压缩 latent；Stabl
 
 这些关系见各原文 Related Work / Method；它们与“按发表先后连箭头”不同。[OSEDiff](https://arxiv.org/html/2406.08177v1) 与 [AdcSR](https://arxiv.org/html/2411.13383v1) 的历史小图计时不作为本页 4K 速度证据。
 
-## 当前竞争路线
-
-### 1. 空间处理与信息来源
-
-| 路线 | 输入/输出与监督 | 推理与控制 | 适用条件 | 强简单替代与主要失败 |
-|---|---|---|---|---|
-| LR 网格重建 | LR→HR；像素/感知配对监督 | CNN/窗口模型；末端放大；量化部署 | 退化受控、实时或低延迟优先 | 插值+锐化、轻量 SR；复杂真实退化受限 |
-| 独立局部生成 | LR块→HR块；生成先验+恢复配对 | 多块、重叠融合；噪声/细节控制 | 显存受限、大图任意尺寸 | 固定 tile baseline；重叠只缓解接缝，未必协调远处语义 |
-| 上下文协调的分块 | 局部 LR＋全局/局部语义→HR | 多尺度/跨块条件、逐步融合 | 局部内容与全图 caption 不同 | 同 caption 全图条件；局部语义仍可能错 |
-| 渐进全图处理 | LR→1K→2K→…；高效全图 backbone | 分阶段恢复，局部文字路由 | 大倍率、质量优先、可容忍工具成本 | 同骨干直接放大；前级错误反复强化 |
-| 压缩 latent 整图 | LR→整幅4K；配对/分布/伪影损失 | 压缩器＋位置适配＋少步/稀疏计算 | 全局关系重要且预算足够 | 相同 backbone 分块；压缩丢失细节、周期伪影 |
-
-额外观测是横向输入轴：参考、多帧或编辑原图可以与这些路线组合，但需要对齐、可见性和置信控制；错参考也会引入错误细节。
-
-后两列是综合评审，不声称统一基准已确定胜负。这里没有把“分块/整图”与“窗口/稀疏 attention”混为一类：MagnifiQ 的局部化主要位于文本 cross-attention，其余网络仍处理完整 latent；FlashVSR+ 的局部时空 attention 属网络内部结构。
-
-### 2. 当前代表的准确位置
-
-| 工作及首传 | 主增量 | 在地图上的位置 | 价值判断 |
-|---|---|---|---|
-| [OP4KSR](../papers/arxiv-2605.13457.md)，2026-05-13 v1 | F16 整图一步恢复＋RoPE/自相关伪影抑制 | T03/X01，Engineering maturity / Boundary refinement | GO-E：整图系统与伪影诊断；压缩细节仍有限 |
-| [DreamSR](../papers/arxiv-2605.15682.md)，2026-05-15 v1 | 主干全局 prompt 与局部 ControlNet 条件协调 | T03/T02，Supporting evidence / Boundary refinement | PROBE：局部条件对齐，非已证 4K 保真领先 |
-| [4KLSDB](../papers/arxiv-2605.24762.md)，2026-05-23 v1 | 高分辨率图源、清洗和多模型基准 | T05/T03/X01，Supporting evidence | GO-E：数据资产；合成 LR 与原生整图训练分开 |
-| [MagnifiQ](../papers/arxiv-2608.14543.md)，2026-08-14 v1 | 高效全图算子、渐进放大、局部文本路由 | T03/T02/X01，Bridge / Boundary refinement | PROBE：质量取向系统；更多阶段可离参考更远 |
-| [FlashVSR+](../papers/arxiv-2610.17552.md)，2026-10-13 v1 | 局部/全局混合 attention、reward 蒸馏与显存调度 | T03/X01/T04，Engineering maturity | GO-E：消费 GPU 空间整图 4K 视频；非实时 |
-| [DetailScale-SR](../papers/arxiv-2611.24212.md)，2026-11-18 v1 | 恢复适配与连续细节条件分开学习 | T03/T02/T04，Boundary refinement | GO-E：控制接口；专门 4K 成本证据未核到 |
-| [Qwen-Image-HD](../papers/arxiv-2611.32736.md)，2026-11-24 v1 | 局部训练、全局历史缩略图与边界条件 | T03/T02/X01，Engineering maturity / Bridge | GO-E：高分辨率生成系统，SR 接口待验证 |
-| [Kandinsky ImageSR 2.0](../papers/model-kandinsky-imagesr-2-0.md)，官方首发日待核 | 每 tile 一步、无运行时文字网络、编译/量化部署 | T03/X01，Engineering maturity | GO-E：可用工程 release；没有虚构 arXiv 身份 |
-
-表中的裁决限定于对应价值，不代表现有系统应一律替换。列出的公开时间早于本次整理；本轮为 backfill 和重新核验，不作新研究推送。
-
-### 3. 三个值得记住的技术区别
-
-**整图不等于没有局部性。** OP4KSR 用高压缩表示减少 token，FlashVSR+ 用大量局部交互和少量全局交互。全图输入只是开始，关键是哪些信息真正交换，以及表示中是否保住需要的细节。
-
-**分块不等于只能简单拼接。** StableSR 每步融合；DreamSR 协调局部/全局语义；Qwen-HD 使用历史缩略图与高清邻边。融合像素、共享语义和共享空间状态是不同层次。
-
-**单步不等于一次完整调用。** Kandinsky 2 每块一次网络，整张 4K 包含多个 tile；DetailScale 的直接标量控制和可选双分支 Detail-CFG 成本不同；Agent 再增加候选和验证调用。
-
-### 4. 细节控制成为独立横向层
-
-DetailScale-SR 固定低清输入，第一阶段适配 SR LoRA，第二阶段冻结恢复路径并学习标量到注意力条件的映射。RTV 平滑目标与原 HR 插值构成连续监督。它不是首个可控 SR：StableSR 已提供质量/保真控制；它的新意是尝试让控制变量更专指细节偏好。[原文 §3–4](https://arxiv.org/html/2611.24212v1)
-
-当前证据支持一条可调节的输出族，不支持“高细节端更忠实”或“所有图上同一数值表示相同细节量”。文字提示中可能直接包含正确字符，必须与从模糊像素中辨认字符分开。Kandinsky 的 timestep/creativity 控制属于另一种实现；控制机制有相似目标，不据此认定直接继承。
-
 ## 生成与编辑的交叉
 
 ### 1. 高分辨率生成的四个阶段
@@ -205,9 +231,26 @@ Qwen-Image-HD 将大画布分块生成，每个目标 tile 读取已生成部分
 
 ### 4. 视频带来的共同经验
 
-SeedVR2 用一步对抗后训练和自适应窗口；FlashVSR 研究流式局部计算与轻量 decoder；FlashVSR+ 加入少量全局交互和 reward 引导蒸馏。它们是同一问题上的竞争/延续线索，只有作者明确引用与采用时才称直接方法继承。
+SeedVR2 用一步对抗后训练和自适应窗口；FlashVSR 研究流式局部计算与轻量 decoder；FlashVSR+ 将多数原有全局注意力层替换为时空局部注意力，保留少量全局层，并加入 reward 引导蒸馏。它们是同一问题上的竞争/延续线索，只有作者明确引用与采用时才称直接方法继承。
 
 [SeedVR2 v2](https://arxiv.org/html/2506.05301v2) 说明降到一步后 VAE 可以支配成本；[FlashVSR+ 附录 B](https://arxiv.org/html/2610.17552v1) 把 KV-cache 传输纳入 4K 实测。可借给单图系统的是完整链路成本分解、局部/全局交互与轻量解码。视频还额外涉及遮挡、运动、跨帧细节一致和缓存状态；不能以静态图片无接缝替代时序检验。
+
+### 5. AnyStitch：多视图几何与大画布的桥
+
+[AnyStitch](../papers/arxiv-2611.37898.md)的主要任务是大视差拼接。多张图中已经存在的纹理应尽量保留，投影位置用于告诉生成器“这些patch在目标视图里怎样对应”；不先硬扭曲原始patch特征，再通过局部自回归扩展画布。可借鉴的是几何约束、可见性和跨窗口状态，不是把拼接成绩直接当成SR增益。
+
+原文Table3在GT几何下，vanilla→投影图像输入→HPRoPE的PSNR为13.71→20.72→21.39，说明可靠几何本身贡献很大。Table1使用DA3估计几何的成绩是另一条件；动态人群仍会重影或重复。主判断和完整前序保留在[多参考场景控制专题](multi-reference-executable-scene-control.md)，本页只建立Bridge。[原文 §3–5、Tables1/3/4](https://arxiv.org/html/2611.37898v1)
+
+### 哪些迁移已经发生，哪些仍是设计推断？
+
+| 接口 | 证据状态 | 保留的条件 |
+|---|---|---|
+| 生成模型的压缩AE/先验→SR | Diffusion-4K→UltraFlux→OP4KSR有原文采用关系 | 迁移后仍需LQ约束及压缩细节检查 |
+| 历史thumbnail/邻边→SR跨块协调 | Qwen-HD验证的是文生图；SR接口为综合推断 | 必须补观测一致性，不能只追求跨块自然 |
+| 编辑HR源证据→参考SR | FLASH/EditBridge显示源细节路径价值；跨任务组合作为推断 | 错参考、遮挡和身份冲突须显式处理 |
+| 多视图几何→参考/多帧恢复 | AnyStitch提供几何与生成结合的证据 | 几何误差与GT信息不可藏在平均分里 |
+| 视频完整成本→单图系统优化 | VAE、缓存、传输的成本经验可复用 | 时序一致性结果不能转写成静态保真结果 |
+
 
 ## 数据与评价
 
@@ -247,22 +290,37 @@ SeedVR2 用一步对抗后训练和自适应窗口；FlashVSR 研究流式局部
 
 ## 成果与成本
 
-以下为作者/官方实测，不是本次复现；不同任务与硬件之间不作速度排名。
+前部系统表给出现状量级；本节解释这些量级的成因。完整硬件、精度、尺寸、计时范围、参数与版本记录统一保存在[系统证据附录](high-resolution-systems-evidence.md)。
 
-| 系统 | 输入→输出/规模 | 硬件与配置 | 报告结果 | 测量与质量边界 |
-|---|---|---|---|---|
-| OP4KSR v1 Table5 | 1024²→4096²；一步、恢复主干空间整图 | 单H20 | 5.75s；32.88GB | 比较基线先验/分块方式不同；高压缩细节仍受限 |
-| Kandinsky ImageSR 2.0 当前native release | 1024²→4096²；1024输出tile，25%重叠 | H100 80GB、BF16、tile batch1、compiled DiT+decoder+FA3 | 4.04s；9.35GiB峰值PyTorch分配 | 包括结果回CPU，不含warmup/编译/PNG；每块一步；优化表PSNR是对自身BF16输出，不是真GT保真 |
-| Mobile AI 2026 INT8冠军 | 720×1280→2160×3840，×3 | Snapdragon 8 Elite Gen 5 NPU | 4.33ms | 模型测量、DIV2K/bicubic协议；不代表相机全链或复杂真实退化 |
-| MobilePicasso | 低清语义编辑→4K | Snapdragon 8 Gen 2 NPU | 42.0s端到端；1.15GB峰值 | 对比为同机IP2P直接高分辨率分块方案；非与所有当前模型通用比较 |
-| FlashVSR+ Turbo / Base | 4K视频、89帧、空间不切块 | RTX4090 24GB＋CPU KV offload/prefetch | 90s / 177s墙钟 | 传输计入；不是4K实时视频 |
-| MagnifiQ 默认quality配置 | 渐进至4096²，多阶段、每级多步 | H100；附录Table4 | 393s：caption243、去噪114、其他36 | 大倍率/质量取向；不能与不同输入倍率的一步系统作统一榜 |
+### 完整链路必须拆账
 
-来源：[OP4KSR Table5](https://arxiv.org/html/2605.13457v1)、[Kandinsky 优化记录](https://github.com/kandinskylab/kandinsky-image-sr/blob/main/docs/optimizations.md#native-resolution-release)、[Mobile AI](https://arxiv.org/abs/2611.00963)、[MobilePicasso Table3](https://arxiv.org/html/2510.06295v1)、[FlashVSR+ AppendixB](https://arxiv.org/html/2610.17552v1)、[MagnifiQ AppendixC](https://arxiv.org/pdf/2608.14543v1)。
+对于存在多阶段、分块或候选的系统，可用下面的近似成本账本组织测量，而不是当精确性能模型：
 
-另有三个不能混写的速度口径：Diffusion-4K 的2.42s是每step；FLASH的25.3×是attention；EditBridge的61.10s含对应prior估计，但不宜直接当低清编辑＋高清细化总链。SANA的笔记本约1s对应1024²而非4096²。
+$$
+T_{total}=T_{condition}+T_{encode}+\sum_{stage,tile,step,branch}T_{network}+T_{decode}+T_{transfer}+T_{judge/retry}.
+$$
 
-**现在已经做到：** 轻量合成SR在手机NPU毫秒级4K输出，生成式4K图像在指定服务器GPU数秒到分钟范围运行，消费24GB显卡可完成特定空间整图4K视频，高分辨率编辑可通过分工走到手机。**还没有共同证明：** 这些配置同时实现未知退化下的事实保真、任意文字身份准确、跨设备稳定及低功耗持续运行。
+并行调度改变总和的墙钟实现；缓存改变重复计算；CFG不一定以两次独立kernel执行，但其分支成本仍应计入。模型加载、编译、warmup和磁盘写入是否包含需要单列。
+
+| 系统证据 | 说明什么 | 应如何使用 |
+|---|---|---|
+| MagnifiQ的393秒里caption占243秒 | 去噪已经不是最大项；3.61B/18GB口径不含外部caption模型 | 优化主干前先分解外部工具成本；质量收益需连同caption算力一起比较 |
+| Kandinsky eager7.96秒→compiled4.04秒；峰值11.22→9.35GiB | 同模型工程执行能显著改变成本 | 比较准确配置与输出偏差，不能把后续改变细节的encoder优化都叫无损 |
+| SeedVR2在720p/100帧分析中VAE超过总时间95% | 少步以后编解码会成为主项 | 这是该设置的分析，不能推广为所有4K系统固定占比 |
+| FlashVSR+在H200-equivalent报告GPU时间，在4090报告墙钟 | CPU KV传输改变硬件利用与真实等待 | 30.59秒H200 GPU时间和90秒4090墙钟不能直接算跨GPU加速比 |
+| FLASH attention单前向15.2→0.60秒，完整前向17.33→4.13秒 | 局部kernel倍速会被其他模块稀释 | 25.3倍是attention，4.2倍是该前向，二者都不是整个编辑链25.3倍 |
+| BluePixel论文8.7秒与Turbo下载文件36.3GB | 计算精度、存储精度、后训练checkpoint是三个属性 | 不能按论文质量+INT8文件大小+BF16时间拼成一个未经验证的最优配置 |
+
+来源：[MagnifiQ Appendix C](https://arxiv.org/pdf/2608.14543v1)、[Kandinsky优化](https://github.com/kandinskylab/kandinsky-image-sr/blob/f09333ebc068dc95ce40e315b87899269d17b6f0/docs/optimizations.md)、[SeedVR2 §4.3](https://arxiv.org/html/2506.05301v2)、[FlashVSR+ AppendixB](https://arxiv.org/html/2610.17552v1)、[FLASH Tables1/4](https://arxiv.org/pdf/2611.04416v1)、[BluePixel官方release](https://huggingface.co/openvivo/BluePixel-Turbo)。
+
+### 当前成果应分四个层次陈述
+
+1. **可运行性：** 手机NPU可以完成指定合成协议的毫秒级UHD重建；服务器GPU可以在数秒到分钟内完成若干生成式4K配置；24GB消费卡可运行特定4K视频方案。
+2. **任务质量：** 已出现配对指标、感知自然度、内容保持或周期伪影的局部改善；收益取决于任务、数据和测量对象。
+3. **工程可用性：** Kandinsky已有具体编译/量化/推理配置；DreamSR当次只有README；论文实验与可下载checkpoint仍须对应。
+4. **尚未共同满足的目标：** 未知真实退化、细小文字和身份正确、全图/时序一致、低成本、跨设备长期稳定，尚未由同一组共同基准证明同时成立。
+
+**主要趋势判断：** 4K效率越来越依赖表示、信息交换、采样、解码和调度共同设计；“大模型更强”“一步更快”“整图更好”都不足以单独排序系统。
 
 ## 完整方案回忆
 
@@ -282,7 +340,7 @@ flowchart TD
     F --> G["输出、保持或回退"]
 ```
 
-三种执行器是可选竞争路线，不要求全部串联。控制变量包括放大倍率、保真/细节强度、空间交互方式、语义条件、tile overlap和预算。高清参考或多帧只有在真实存在且匹配可信时才提供额外观测。
+图中执行器是常用组合示例，实际可包含混合属性，不要求全部串联。控制变量包括放大倍率、保真/细节强度、空间交互方式、语义条件、tile overlap和预算。高清参考或多帧只有在真实存在且匹配可信时才提供额外观测。
 
 ### 离线数据与训练层
 
@@ -301,6 +359,51 @@ Agent 层的成本包括诊断、caption、工具、候选数、judge、回滚�
 - **可选择性**：judge能否正确识别，而非只喜欢更强纹理。
 
 “生成器可组合”“评价器分数更高”和“完整闭环已验证”是三个不同结论。当前文献尚未共同验证把本页全部组件接成的系统。
+
+### 完整方案检查卡
+
+| 要素 | 文献综合视图中的明确内容 |
+|---|---|
+| 目标/非目标 | 指定倍率/尺寸下恢复可观测结构、改善自然度；不把不可见细节的猜测当作已测得真值 |
+| 输入输出与目标定义者 | LR/参考/视频或HR编辑源→HR；GT、指令、摄影偏好或用户细节标量分别定义目标 |
+| 执行表示 | LR特征或不同压缩latent；整图/tile、交互和尺度策略按预算组合 |
+| 数据与监督 | 明确真实采集、合成退化、放大/生成目标、训练crop及跨相机覆盖 |
+| 评价与反馈 | 全图结构＋原尺寸局部＋事实对应＋自然度＋完整成本；失败回退、候选复核按需加入 |
+| 成本与强基线 | 指定硬件E2E、显存、外部模块；插值/轻量重建、强普通SR、固定tile作为基线 |
+| 失败边界 | 无观测高频、错误caption/几何/参考、压缩损失、跨块状态错误、视频闪烁 |
+| 实现状态 | 各原论文的模块已由作者实验支持；本文跨论文组合是设计抽象，未实现或实测统一系统 |
+
+
+## 综述组织审计与修订
+
+本轮读取六篇真实综述的分类、比较表或评价章节。它们提供组织方法，不作为2026最新系统数字的替代来源；原始身份、阅读版本和图表定位见[审计证据附录](high-resolution-survey-audit.md)。
+
+| 综述及本次读取版本 | 最值得借鉴的组织 | 本页实际采用 |
+|---|---|---|
+| Wang等，*Deep Learning for Image Super-resolution: A Survey*，1902.06068v2 | Fig.2按上采样位置；Table2交叉记录组件；Fig.8同时看质量/参数/计算 | 分开表示/上采样/网络组件；现状表补模型规模与成本 |
+| Liu等，*Blind Image Super-Resolution: A Survey and Beyond*，2107.03055v1 | Fig.7将退化建模和数据来源分轴；比较强调共同条件 | 任务/真实观测/训练退化前置；GT/oracle与估计几何不混合 |
+| Moser等，*Diffusion Models, Image Super-Resolution And Everything: A Survey*，2401.00736v3 | 表示、条件、引导、退化路径和高效采样分别组织 | latent、一步、分块、渐进分属不同维度 |
+| Liu等，*Video Super Resolution Based on Deep Learning: A Comprehensive Survey*，2007.12928v3 | 以对齐作主轴，同时承认传播/网络机制跨类 | 视频单列时序观测与缓存，允许系统多标签 |
+| Huang等，*Diffusion Model-Based Image Editing: A Survey*，2402.17525v4 | 学习策略、控制条件、任务分开；EditEval共同协议 | 编辑单列“改得对”和“原内容保住”，不以保持指标替代指令分 |
+| Yang等，*Text to Image Generation and Editing: A Survey*，2505.02527v1 | 按主要贡献写一次，次要贡献交叉标记；编码器与资源表 | 一个canonical主文，跨主题链接；主干/文字/AE/资源分别列示 |
+
+### 旧稿差距与本次对应修订
+
+| v0.1存在的差距 | v0.2修改 | 还欠缺的证据 |
+|---|---|---|
+| 先讲历史，读者难判断今天可用的形态 | 现状图→系统表→架构→历史的层级顺序 | 没有用同一机器重跑所有方法 |
+| 五条路线混合正交维度，且前后数量不一致 | 四种非互斥典型架构＋八维属性＋组合矩阵 | 全部历史条目的结构化属性尚未填满 |
+| 列时延但缺模型规模、辅助模块和发布配置 | 参数/文件/显存分开；主干外caption/AE/TE单列 | OP4KSR、DreamSR、Qwen-HD等精确总参数仍未披露 |
+| 方法效果多为定性判断 | 增加同协议原文结果表，保留反向指标和消融代价 | 缺统一真实4K文字/身份/相机泛化测试 |
+| 生成/编辑仅作为附属线索 | 前置并列版图；标明SR迁移的事实/推断；加入AnyStitch接口 | Qwen历史状态迁移SR仍未由这些论文验证 |
+| 历史容易读成单线替代 | 重建先验、数据证据、执行系统三条并行图 | RAW/burst/多摄像头的完整历史仍在backlog |
+| 论文结果与模型release容易拼接 | BluePixel checkpoint差异、Kandinsky自参照PSNR、DreamSR发布成熟度独立记录 | 部分官方首次发布日期与完整下载配置仍缺核验 |
+
+审计中的修订映射以本主文现有章节为验收对象。六篇survey也有边界：年代和任务范围不同，资源表常混有不同分辨率/硬件，因此借鉴其字段与组织，不继承跨论文绝对排名。本轮未找到可直接替代本页任务的最新“4K恢复—生成—编辑统一专门综述”，不据此断言不存在。
+
+### 后续更新模板
+
+新增工作先填：任务与可用证据→去术语命题→主要贡献→组合属性→公平结果与失败→模型/全系统成本→官方版本成熟度→影响哪条判断。只在一个主章节展开，在其他主题做指针；若只是支持已有判断，追加证据而不再命名新路线。读过或收藏过不等于已掌握，主视图仍只保留少量记忆锚点。
 
 ## 判断与开放瓶颈
 
@@ -331,7 +434,7 @@ Agent 层的成本包括诊断、caption、工具、候选数、judge、回滚�
 - ESPCN：主体计算先留在低分辨率。
 - Real-ESRGAN：训练退化分布能决定实际可用性。
 - StableSR/OSEDiff：先验、观测与采样路径是三个变量。
-- OP4KSR/MagnifiQ：整图压缩与渐进语义是竞争的空间策略。
+- OP4KSR/MagnifiQ：压缩、空间范围、渐进和语义是可组合的不同属性。
 - DetailScale/编辑源图：细节要多少和细节从哪里来，应独立回答。
 
 ## 身份纠错与覆盖
@@ -343,6 +446,16 @@ Agent 层的成本包括诊断、caption、工具、候选数、judge、回滚�
 - **Qwen-Image-HD** 是2611.32736，2026-11-24首传，文生图；**DetailScale模型Qwen-Image-2.1-SR** 是另一工作，不混为一篇。
 - **HR-Bench** 本轮核验为2408.15556所含高分辨率MLLM理解基准，2024旧文；如未来出现同名对象，应按ID另行核对。
 - 早期资料回填和本轮证据修订不改变原始公开日期；未修改任务schedule、时区、condition_watch或通知开关。
+
+### v0.2新增纠错轨迹
+
+- v0.1将五种混合组合称作同级“空间路线”，且开头写四条；本轮统一为四个示意架构＋八维组合属性，旧表述在Git历史和本次变更记录中保留。
+- OP4KSR显存原表为32.88 G，旧稿直接标GB；本轮保留原单位，不新增单位推断。
+- DreamSR的86秒只对应2560×1440去噪，未升级为4K端到端；当前官方README存在不等于可运行代码已发布。
+- MagnifiQ的3.61B/18GB不含captioner，而393秒全链包含caption；补齐口径。人评76.3%分母排除了平局，含平局占比为64.4%。
+- SANA的590M主干9.6秒4K记录可相互印证，1.6B图表存在5.9/15.9秒冲突；不选后者作为确定计时。
+- BluePixel论文后训练模型、公开Turbo中间checkpoint、INT8文件与代理闭环成本分别记录，不能拼成同一系统的性能承诺。
+- 六篇survey为历史证据回填，不创建新论文通知；本轮没有变更alphaXiv已有主题或阅读状态。
 
 ### 未覆盖与下一步
 
@@ -363,3 +476,16 @@ Agent 层的成本包括诊断、caption、工具、候选数、judge、回滚�
 - [HR-Bench / DC²](https://arxiv.org/html/2408.15556v1)；[4KAgent](https://arxiv.org/html/2507.07105v1)；[True Detail Restoration](https://arxiv.org/abs/2203.08923)；[High-level Fidelity](https://arxiv.org/html/2512.07037v1)。
 - [完整文献证据索引](high-resolution-evidence-index.md)：历史22项与生成/编辑15项，逐项列出身份、日期、读取范围、机制和成本条件；新近SR对象另见上文canonical cards。这是同一专题的参考索引，不是第二套技术正文。
 
+### 本次组织审计所读综述
+
+- [Deep Learning for Image Super-resolution: A Survey，1902.06068v2](https://arxiv.org/html/1902.06068v2)。
+- [Blind Image Super-Resolution: A Survey and Beyond，2107.03055v1](https://arxiv.org/html/2107.03055v1)。
+- [Diffusion Models, Image Super-Resolution And Everything: A Survey，2401.00736v3](https://arxiv.org/html/2401.00736v3)。
+- [Video Super Resolution Based on Deep Learning: A Comprehensive Survey，2007.12928v3](https://arxiv.org/html/2007.12928v3)。
+- [Diffusion Model-Based Image Editing: A Survey，2402.17525v4](https://arxiv.org/html/2402.17525v4)。
+- [Text to Image Generation and Editing: A Survey，2505.02527v1](https://arxiv.org/html/2505.02527v1)。
+- [系统配置与原始计时/效果证据](high-resolution-systems-evidence.md)；[综述审计证据](high-resolution-survey-audit.md)；[AnyStitch](https://arxiv.org/html/2611.37898v1)。
+
+### 范围与方法
+
+先恢复两仓库相关目录、既有专门综述与registry，再平行核验SR历史、当前系统、生成编辑与综述分类。本轮当前系统读方法、设置、表格与部分官方代码说明；历史文献阅读范围逐项沿用证据索引，不把摘要锚点升级为全文结论。检索与判断截至2026-12-02，不声称所有来源均为站点最新版本。公开正文不记录私人项目状态或未公开实验。

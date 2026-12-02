@@ -1,5 +1,7 @@
 # 4K Image Super-Resolution on Mobile NPUs
 
+目录：[快速回忆](#快速回忆) · [系统证据补核](#2026-12-02-系统证据补核) · [References](#references)
+
 ## 快速回忆
 
 - **类型 / 问题**：3× 4K 超分移动 NPU 赛题；比较 Snapdragon INT8 与 Dimensity 浮点部署。
@@ -21,6 +23,15 @@ DIV2K+bicubic 不是相机真实退化，未覆盖去马赛克、噪声、锐化
 
 用真实手机 zoom/SR 数据和相同质量门槛，逐算子记录 NPU 覆盖、fallback、能耗、峰值内存与持续 4K 帧率。
 
+## 2026-12-02 系统证据补核
+
+本轮补核AntYSP LiteRF（32channels/4blocks/重参数化/PixelShuffle）、INT8 54.9KB文件与4.33ms NPU测量。54.9KB不是参数量或峰值内存；明确尺寸为720×1280→2160×3840，×3，按表格而不按摘要的FullHD简称。PSNR29.96/SSIM0.8729属于DIV2K bicubic。
+
+浮点赛道ZTE-cv为1689KB FP16、Dimensity9500、110ms、PSNR30.91/SSIM0.8921，不能跨芯片和精度直接排名。首次覆盖2026-11-06保持；无功耗/温升/完整相机链路推断。来源：[v1设置与结果表](https://arxiv.org/pdf/2611.00963v1)。
+
+跨系统配置与同协议对照见[统一系统证据附录](../surveys/high-resolution-systems-evidence.md)。本次为supporting_evidence，不改变首次公开、首次覆盖与既有阅读状态。
+
 ## References
 
 - [arXiv:2611.00963 v1](https://arxiv.org/abs/2611.00963v1)
+

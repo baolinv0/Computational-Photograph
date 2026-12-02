@@ -1,6 +1,6 @@
 # 持续专题综述索引
 
-更新：2026-12-02（4K恢复、生成与编辑的历史综合；既有专题继续保留）
+更新：2026-12-02（4K专题v0.2：现状图、架构属性、系统证据与综述组织审计；既有专题继续保留）
 
 目录：[专题](#专题) · [维护原则](#维护原则)
 
@@ -55,7 +55,7 @@
 
 | 稳定问题 / 系统位置 | Canonical living survey | 变化与状态 |
 |---|---|---|
-| T03/X01，连接T02/T04/T05：大画布上如何协调观测、先验、全局关系与完整成本？ | [高分辨率恢复、生成与编辑](high-resolution-restoration-generation-editing.md) · [证据索引](high-resolution-evidence-index.md) | 2026-12-02 用户专项历史综合；六阶段、五条空间路线、跨任务接口、带条件成本表；GO-E/PROBE历史回填，非新通知 |
+| T03/X01，连接T02/T04/T05：大画布上如何协调观测、先验、全局关系与完整成本？ | [高分辨率恢复、生成与编辑](high-resolution-restoration-generation-editing.md) · [历史索引](high-resolution-evidence-index.md) · [系统证据](high-resolution-systems-evidence.md) · [分类审计](high-resolution-survey-audit.md) | 2026-12-02 用户专项历史综合；v0.2现状→四种典型架构＋八维属性→并行历史；参数/成本与同协议质量表、六篇survey组织审计；历史补核/纠错，非新通知 |
 
 
 | 稳定问题 / 系统位置 | Canonical living survey | 2026-11-26 判断 |
@@ -138,3 +138,4 @@
 - [高效生成恢复](efficient-generative-restoration.md)：OTTER 图内残差检索与非参数漂移监督，连接 T03/X01/T05；区别于 FDIR 和教师蒸馏。详见[日更记录](../archive/PAPER_WATCH_2026-12-02_daily.md)。
 
 - 2026-12-02 [数据合成](imaging-training-data-synthesis.md)：Dark-Zero学习进展驱动的动态合成；[多参考控制](multi-reference-executable-scene-control.md)：AnyStitch历史补录、空间坐标与视觉证据的分离。
+

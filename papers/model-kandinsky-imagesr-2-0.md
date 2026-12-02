@@ -35,6 +35,7 @@ sources: ["https://kandinskylab.ai/en/models/image-super-resolution-2/","https:/
 - [关键证据与条件](#关键证据与条件)
 - [前序、竞争与替代解释](#前序竞争与替代解释)
 - [判断与失败边界](#判断与失败边界)
+- [系统证据补核](#2026-12-02-系统证据补核)
 - [References](#references)
 
 ## 一句命题
@@ -65,10 +66,19 @@ sources: ["https://kandinskylab.ai/en/models/image-super-resolution-2/","https:/
 
 **GO-E：开源权重与推理系统具有直接工程价值。** 记录模型release同样属于有效领域覆盖。边界包括tile上下文限制、高creativity可能改写细节，以及跨设备时延不同。代码/权重公开不等于本卡完成复现；最早发布日期与独立标准画质评测仍待核验。
 
+## 2026-12-02 系统证据补核
+
+精确参数未由官方材料披露；native BF16 transformer文件9.55GiB，baked7.39GiB，GGUF Q8为3.95GiB，均不是全系统参数或峰值显存。H10080GB/BF16/1024²→4096²/25%tile overlap/batch1，eager7.96秒与11.22GiB；compiled DiT+decoder+FA3为4.04秒与9.35GiB。三次warm测量中位数，包括输出回CPU，不含加载、编译、预热与PNG。
+
+优化表PSNR50.79是与自身BF16基线输出比较，不是真实HR GT恢复分。后续encoder编译组合改变细节，不能全部称无损。最早正式公开日与独立论文ID仍未核实。来源：[冻结代码优化记录](https://github.com/kandinskylab/kandinsky-image-sr/blob/f09333ebc068dc95ce40e315b87899269d17b6f0/docs/optimizations.md)、[官方模型](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0)。
+
+跨系统配置与同协议对照见[统一系统证据附录](../surveys/high-resolution-systems-evidence.md)。本次为supporting_evidence，不改变首次公开、首次覆盖与既有阅读状态。
+
 ## References
 
 1. [官方技术说明：架构与训练](https://kandinskylab.ai/en/models/image-super-resolution-2/)。
 2. [官方模型卡](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0)。
 3. [官方推理代码与README](https://github.com/kandinskylab/kandinsky-image-sr)。
 4. [完整优化及计时边界](https://github.com/kandinskylab/kandinsky-image-sr/blob/main/docs/optimizations.md)。
+
 

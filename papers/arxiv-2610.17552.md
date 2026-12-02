@@ -36,6 +36,7 @@ sources: ["https://arxiv.org/abs/2610.17552","https://arxiv.org/html/2610.17552v
 - [关键证据与条件](#关键证据与条件)
 - [前序、竞争与替代解释](#前序竞争与替代解释)
 - [判断与失败边界](#判断与失败边界)
+- [系统证据补核](#2026-12-02-系统证据补核)
 - [References](#references)
 
 ## 一句命题
@@ -64,10 +65,19 @@ Ry-DMD用黑盒reward评价教师rollout，以其权重改变分布匹配目标�
 
 **GO-E：明确的4K工程成熟度，兼有训练桥接价值。** 新边界是“24GB可运行”不等于实时；空间不切块也不表示没有时间分块、缓存或CPU参与。局部上下文过小的失败在适配后仍存在。作者研究支持此配置下的质量/成本改善，尚未建立跨摄像机、任意长视频和真实不可辨识文字的可靠性。
 
+## 2026-12-02 系统证据补核
+
+1.3B是主干参数，LQ投影、TCDecoder与其他组件不能据此省略；训练teacher/reward不属于默认在线组件。Turbo的30层中25局部、5全局（0/6/12/18/24）。官方实现preset为BF16，不把这一精度自动绑定到所有原文图表点。
+
+89帧“4K”：H200-equivalent GPU时间Turbo30.59秒/26.33GB，Base46.34秒/45GB；4090的CPU offload/prefetch墙钟分别90/177秒，不能跨口径计算倍速。Table2 Realis4K：Turbo32.06dB/LPIPS0.1625，旧FlashVSR30.84/0.1671；VideoLQ MUSIQ旧作49.70、Turbo46.93，非所有指标均优。来源：[v1 Tables1–2、AppendixB](https://arxiv.org/html/2610.17552v1)、[官方代码](https://github.com/OpenImagingLab/FlashVSR_Plus)。
+
+跨系统配置与同协议对照见[统一系统证据附录](../surveys/high-resolution-systems-evidence.md)。本次为supporting_evidence，不改变首次公开、首次覆盖与既有阅读状态。
+
 ## References
 
 1. [原论文 v1：图6–7、表3/5、附录B](https://arxiv.org/html/2610.17552v1)。
 2. [身份与首次上传](https://arxiv.org/abs/2610.17552)。
 3. [官方代码](https://github.com/OpenImagingLab/FlashVSR_Plus)；[项目页](https://www.flashvsr.tech)。
 4. [FlashVSR 前序](https://arxiv.org/abs/2510.12747)；[SeedVR2](https://arxiv.org/abs/2506.05301)。
+
 

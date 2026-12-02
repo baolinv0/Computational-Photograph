@@ -1,6 +1,6 @@
 # 高分辨率恢复、生成与编辑：文献证据索引
 
-更新：2026-12-02；历史回填。主判断、方案和路线比较只维护在[canonical survey](high-resolution-restoration-generation-editing.md)。本页是其可搜索参考附录，不是独立综述或新论文推荐。
+更新：2026-12-02；历史回填。主判断、方案和路线比较只维护在[canonical survey](high-resolution-restoration-generation-editing.md)。本页是其可搜索历史参考附录，不是独立综述或新论文推荐。v0.2的详细配置/性能统一见[系统证据](high-resolution-systems-evidence.md)，六篇综述的原文分类核验统一见[审计附录](high-resolution-survey-audit.md)。
 
 目录：[核验口径](#核验口径) · [SR历史索引](#sr历史索引) · [已核验继承关系](#已核验继承关系) · [生成与编辑索引](#生成与编辑索引) · [近期SR卡片](#近期sr卡片)
 
@@ -336,3 +336,11 @@ A/B/C 表示读取方式，不替代统一证据级别；原文选段或官方�
 - [DetailScale-SR](../papers/arxiv-2611.24212.md)：已有2026-11-20记录，保持首次覆盖；本轮补细节条件与成本边界。
 - [Mobile AI 2026 4K SR](../papers/arxiv-2611.00963.md)：已有2026-11-06记录，按Table1/2明确尺寸720×1280→2160×3840记录，不继承摘要FullHD措辞。
 - [Qwen-Image-HD](../papers/arxiv-2611.32736.md)与[FLASH](../papers/arxiv-2611.04416.md)：本轮已核选段；FLASH纠错沿用原身份。
+
+
+## 2026-12-02 v0.2证据扩展
+
+- 当前系统补读参数、外部模块、权重、运行与质量反例，统一写入[系统证据附录](high-resolution-systems-evidence.md)，不复制本历史索引全文。AnyStitch与Mobile AI复用已有canonical卡片，不新增身份。
+- 六篇综述：1902.06068v2、2107.03055v1、2401.00736v3、2007.12928v3、2402.17525v4、2505.02527v1；读取范围为分类图/机制章节/结果资源表，见[逐项身份与范围](high-resolution-survey-audit.md)。它们是历史backfill，不占新增推荐名额。
+- v0.1四/五空间路线的混轴已在主文修正；原历史对象的首传、first_covered与未锁定版本状态未改变。
+- 本索引上文19篇A级阅读计数只对应原SR历史表，不代表当前所有附录的合计全文核验数。

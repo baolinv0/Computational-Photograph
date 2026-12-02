@@ -35,6 +35,7 @@ sources: ["https://arxiv.org/abs/2608.14543","https://arxiv.org/pdf/2608.14543"]
 - [关键证据与条件](#关键证据与条件)
 - [前序、竞争与替代解释](#前序竞争与替代解释)
 - [判断与失败边界](#判断与失败边界)
+- [系统证据补核](#2026-12-02-系统证据补核)
 - [References](#references)
 
 ## 一句命题
@@ -63,8 +64,17 @@ sources: ["https://arxiv.org/abs/2608.14543","https://arxiv.org/pdf/2608.14543"]
 
 **PROBE：有价值的高倍率渐进路线。** 它连接高分辨率生成与恢复，同时明确“更多细化”可能增加纹理和内容漂移。适合保留为全局结构、局部语义及系统成本的比较锚点；不据32×演示声称所有真实退化都能可靠恢复，也不将作者偏好研究称为独立复现。
 
+## 2026-12-02 系统证据补核
+
+本轮补读v1原始PDF附录与质量表。**3.61B参数与18.0GB峰值分配均不含外部captioner；393秒全链包含caption的243秒。** 默认另用LLaVA-v1.5-7B，不能把恢复模型参数和全链时间当成同一组件集合。
+
+DIV8K全局LPIPS0.504，对照FaithDiff0.407；250个人类选择中161偏好MagnifiQ、50偏好FaithDiff、39平局。64.4%为含平局的全体占比，76.3%仅对非平局计算。更多阶段的参考距离退化保持原判断。来源：[v1 PDF，Appendix C/D、用户研究](https://arxiv.org/pdf/2608.14543v1)。
+
+跨系统配置与同协议对照见[统一系统证据附录](../surveys/high-resolution-systems-evidence.md)。本次为supporting_evidence，不改变首次公开、首次覆盖与既有阅读状态。
+
 ## References
 
 1. [原始 PDF v1：方法与附录C.2、D.3、D.6](https://arxiv.org/pdf/2608.14543)。
 2. [arXiv 论文入口](https://arxiv.org/abs/2608.14543)。
+
 

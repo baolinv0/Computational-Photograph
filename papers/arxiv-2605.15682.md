@@ -36,6 +36,7 @@ sources: ["https://arxiv.org/abs/2605.15682","https://arxiv.org/html/2605.15682v
 - [关键证据与条件](#关键证据与条件)
 - [前序、竞争与替代解释](#前序竞争与替代解释)
 - [判断与失败边界](#判断与失败边界)
+- [系统证据补核](#2026-12-02-系统证据补核)
 - [References](#references)
 
 ## 一句命题
@@ -64,9 +65,18 @@ sources: ["https://arxiv.org/abs/2605.15682","https://arxiv.org/html/2605.15682v
 
 **PROBE：局部语义对齐值得保留，保真收益需要收窄。** 此作补充了“分块问题不只有接缝，还包括条件语义错位”的证据。训练裁块策略和双分支是可借鉴机制，但不能据视觉细节或NR得分声称解决忠实4K恢复。未验证接口包括caption错误传播、超长文字、小图案身份和跨相机退化。主方案尚不能据此默认替换为更大生成模型。
 
+## 2026-12-02 系统证据补核
+
+冻结FLUX.1-dev，增加9个MMControlNet block及语义条件；粗恢复1步＋16步纹理细化，rank256加速LoRA。总参数与包含caption的全链显存未披露。**H20上86秒对应2560×1440去噪，不是4K端到端。** RealSR裁块LPIPS0.4079，FaithDiff0.2949；本作MUSIQ70.5560，对照68.7046，自然度与配对一致性分开。
+
+官方仓库`jerrydong0219/DreamSR`在commit `6b1c3c497caf51b2d98420105045fd6b78283bd0`仅核到README，未核到可运行实现、config或权重。仓库存在不等于已具备复现包。来源：[论文v1](https://arxiv.org/html/2605.15682v1)、[官方仓库](https://github.com/jerrydong0219/DreamSR)。
+
+跨系统配置与同协议对照见[统一系统证据附录](../surveys/high-resolution-systems-evidence.md)。本次为supporting_evidence，不改变首次公开、首次覆盖与既有阅读状态。
+
 ## References
 
 1. [原论文 v1：§3–4及表1–5](https://arxiv.org/html/2605.15682v1)。
 2. [身份与首次上传记录](https://arxiv.org/abs/2605.15682)。
 3. [作者代码仓库](https://github.com/jerrydong0219/DreamSR)。
+
 

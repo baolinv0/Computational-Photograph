@@ -771,8 +771,8 @@
       "earliest_source": "arxiv_v1",
       "source_version": "v1",
       "first_covered": "2026-10-16",
-      "checked_on": "2026-10-16",
-      "verification_scope": "selected_sections_and_project_links_checked",
+      "checked_on": "2026-12-02",
+      "verification_scope": "selected_sections_and_project_links_checked; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2610.19882.md",
       "decision_key": "native-4k-editing-model-plus-agent-harness",
@@ -783,14 +783,25 @@
           "date": "2026-10-16",
           "brief": "2026-10-16",
           "new_alert": true
+        },
+        {
+          "type": "correction",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补齐模型/发布包区别，并收窄VINS-4K-Eval++共同子集排名。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
-        "notion": "hub_indexed"
-      }
+        "notion": "hub_indexed",
+        "github_previous_status": "written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "selected_sections_and_project_links_checked"
     },
     {
       "id": "arxiv-2610.17661",
@@ -2406,8 +2417,8 @@
       "earliest_source": "arxiv_v1_paper_header",
       "source_version": "v1",
       "first_covered": "2026-11-06",
-      "checked_on": "2026-11-06",
-      "verification_scope": "selected_original_paper_methods_results_limitations_checked",
+      "checked_on": "2026-12-02",
+      "verification_scope": "selected_original_paper_methods_results_limitations_checked; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.00963.md",
       "decision_key": "4k-sr-mobile-npu-quantization-fallback-benchmark",
@@ -2419,15 +2430,26 @@
           "new_alert": true,
           "brief": "2026-W45 weekly incremental radar",
           "note": "First selected in the weekly portfolio after source and duplicate checks."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "明确54.9KB文件与720p×3输入输出，不升级为全相机成本。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written:39ffb9ab41cd6ed101ad73a01a2dd113331f9dac",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "ISP",
         "notion": "hub_indexed_verified",
-        "camerapaper": "not_applicable_unless_company_affiliation_verified"
-      }
+        "camerapaper": "not_applicable_unless_company_affiliation_verified",
+        "github_previous_status": "verified_written:39ffb9ab41cd6ed101ad73a01a2dd113331f9dac",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "selected_original_paper_methods_results_limitations_checked"
     },
     {
       "id": "arxiv-2611.02995",
@@ -2511,7 +2533,7 @@
       "source_version": "v1",
       "first_covered": "2026-11-06",
       "checked_on": "2026-12-02",
-      "verification_scope": "v1_original_pdf_first_page_methods_tables1_3_appendices_selected_checked; no hardware model verified",
+      "verification_scope": "v1_original_pdf_first_page_methods_tables1_3_appendices_selected_checked; no hardware model verified; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.04416.md",
       "decision_key": "frozen-lowres-anchor-sparse-halo-highres-editing",
@@ -2531,10 +2553,18 @@
           "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
           "old_title": "FLASH: High-Resolution Image Editing with Sparse Halo Attention",
           "note": "Correct exact title/authors/code URL against original PDF; split R1 attention/forward diagnostics from R3 end-to-end; remove unsupported hardware assertion; retain first_covered 2026-11-06."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补充4B共享主干与同协议编辑保持指标。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
         "notion": "hub_indexed_verified",
@@ -2542,7 +2572,10 @@
         "previous_github_receipt": "verified_written:39ffb9ab41cd6ed101ad73a01a2dd113331f9dac",
         "alphaxiv_checked_on": "2026-12-02",
         "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
-        "github_checked_on": "2026-12-02"
+        "github_checked_on": "2026-12-02",
+        "github_previous_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
       },
       "previous_title": "FLASH: High-Resolution Image Editing with Sparse Halo Attention",
       "authors": "Maosen Zhao; Xianfang Zeng; Pengtao Chen; Peng Ye; Gang Yu; Jiayuan Fan; Tao Chen",
@@ -2557,7 +2590,8 @@
       ],
       "verdict": "GO-E",
       "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
-      "official_code_url": "https://github.com/FDUPeter/FLASH"
+      "official_code_url": "https://github.com/FDUPeter/FLASH",
+      "verification_scope_before_4k_v02": "v1_original_pdf_first_page_methods_tables1_3_appendices_selected_checked; no hardware model verified"
     },
     {
       "id": "arxiv-2611.06042",
@@ -6163,7 +6197,7 @@
       "source_version": "v1",
       "first_covered": null,
       "checked_on": "2026-12-02",
-      "verification_scope": "selected_original_methods_results_limitations_checked",
+      "verification_scope": "selected_original_methods_results_limitations_checked; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.37898.md",
       "events": [
@@ -6173,14 +6207,26 @@
           "new_alert": false,
           "brief": "archive/PAPER_WATCH_2026-12-02_daily.md",
           "note": "Historical user-led audit, author index false negative; prior chat discussed, exact first coverage date not established here."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补齐9B+DA3与两种计时点，保留主survey与GT几何边界。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "github_content_commit": "c7e51669918d7a97cc771d262d40fc63288b1326",
         "alphaxiv": "verified_saved",
-        "alphaxiv_folder": "ISP"
-      }
+        "alphaxiv_folder": "ISP",
+        "github_previous_content_commit": "c7e51669918d7a97cc771d262d40fc63288b1326",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "selected_original_methods_results_limitations_checked"
     },
     {
       "id": "arxiv-2611.41583",
@@ -6278,7 +6324,7 @@
       "current_version_observed": "v1",
       "first_covered": "2026-12-02",
       "checked_on": "2026-12-02",
-      "verification_scope": "已读 v1 HTML §3.1–3.3、§4、§6，核对表3–5及 arXiv 身份/版本；未独立运行代码，未核实后续代码发布。",
+      "verification_scope": "已读 v1 HTML §3.1–3.3、§4、§6，核对表3–5及 arXiv 身份/版本；未独立运行代码，未核实后续代码发布。; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2605.13457.md",
       "decision_key": "f16_patch_free_one_step_4k_periodic_artifact_control",
@@ -6289,16 +6335,28 @@
           "new_alert": false,
           "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
           "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "表3/5/6与规模口径补核；纠正原表显存单位，保留质量代价。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "alphaxiv_checked_on": "2026-12-02",
         "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
-        "github_checked_on": "2026-12-02"
-      }
+        "github_checked_on": "2026-12-02",
+        "github_previous_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "已读 v1 HTML §3.1–3.3、§4、§6，核对表3–5及 arXiv 身份/版本；未独立运行代码，未核实后续代码发布。"
     },
     {
       "id": "arxiv-2608.14543",
@@ -6341,7 +6399,7 @@
       "current_version_observed": null,
       "first_covered": "2026-12-02",
       "checked_on": "2026-12-02",
-      "verification_scope": "通过 alphaXiv 原始 PDF 页面读取 v1 第1–4、9–12、16、18–20、22–23、33页；重点核对方法、表1、附录C.2/D.3/D.6。arXiv网页受限，未确认是否存在更新版；未独立复现。",
+      "verification_scope": "通过 alphaXiv 原始 PDF 页面读取 v1 第1–4、9–12、16、18–20、22–23、33页；重点核对方法、表1、附录C.2/D.3/D.6。arXiv网页受限，未确认是否存在更新版；未独立复现。; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2608.14543.md",
       "decision_key": "progressive_full_canvas_patch_text_guided_upscaling",
@@ -6352,16 +6410,28 @@
           "new_alert": false,
           "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
           "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补齐3.61B/18GB与393秒的不同组件口径，以及人评分母。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "alphaxiv_checked_on": "2026-12-02",
         "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
-        "github_checked_on": "2026-12-02"
-      }
+        "github_checked_on": "2026-12-02",
+        "github_previous_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "通过 alphaXiv 原始 PDF 页面读取 v1 第1–4、9–12、16、18–20、22–23、33页；重点核对方法、表1、附录C.2/D.3/D.6。arXiv网页受限，未确认是否存在更新版；未独立复现。"
     },
     {
       "id": "arxiv-2605.15682",
@@ -6405,7 +6475,7 @@
       "current_version_observed": "v1",
       "first_covered": "2026-12-02",
       "checked_on": "2026-12-02",
-      "verification_scope": "已读 v1 HTML §3.1–3.3、§4.1–4.3、表1–5及身份版本页；未独立复现，未核验补充材料全部内容。",
+      "verification_scope": "已读 v1 HTML §3.1–3.3、§4.1–4.3、表1–5及身份版本页；未独立复现，未核验补充材料全部内容。; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2605.15682.md",
       "decision_key": "global_local_semantic_coordination_in_tiled_high_resolution_sr",
@@ -6416,16 +6486,28 @@
           "new_alert": false,
           "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
           "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补齐可运行成熟度与非4K去噪计时边界。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "alphaxiv_checked_on": "2026-12-02",
         "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
-        "github_checked_on": "2026-12-02"
-      }
+        "github_checked_on": "2026-12-02",
+        "github_previous_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "已读 v1 HTML §3.1–3.3、§4.1–4.3、表1–5及身份版本页；未独立复现，未核验补充材料全部内容。"
     },
     {
       "id": "arxiv-2605.24762",
@@ -6538,7 +6620,7 @@
       "current_version_observed": "v1",
       "first_covered": "2026-12-02",
       "checked_on": "2026-12-02",
-      "verification_scope": "已读 v1 方法、§4.1–4.5、图6–7、表3/5、附录B与相关PDF页；核对作者身份及CPU offload条件；未独立运行。",
+      "verification_scope": "已读 v1 方法、§4.1–4.5、图6–7、表3/5、附录B与相关PDF页；核对作者身份及CPU offload条件；未独立运行。; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2610.17552.md",
       "decision_key": "hybrid_attention_reward_distillation_4k_video_memory_system",
@@ -6549,16 +6631,28 @@
           "new_alert": false,
           "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
           "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补齐1.3B主干、GPU时间与4090墙钟及指标反例。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "alphaxiv_checked_on": "2026-12-02",
         "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
-        "github_checked_on": "2026-12-02"
-      }
+        "github_checked_on": "2026-12-02",
+        "github_previous_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "已读 v1 方法、§4.1–4.5、图6–7、表3/5、附录B与相关PDF页；核对作者身份及CPU offload条件；未独立运行。"
     },
     {
       "id": "model-kandinsky-imagesr-2-0",
@@ -6602,7 +6696,7 @@
       "current_version_observed": "ImageSR 2.0；已包含x1及baked modulation的BF16 release",
       "first_covered": "2026-12-02",
       "checked_on": "2026-12-02",
-      "verification_scope": "已读官方技术页、HF模型卡、GitHub README及docs/optimizations.md；未确认独立论文ID或最早公开日期；未运行权重，未进行独立画质比较。",
+      "verification_scope": "已读官方技术页、HF模型卡、GitHub README及docs/optimizations.md；未确认独立论文ID或最早公开日期；未运行权重，未进行独立画质比较。; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/model-kandinsky-imagesr-2-0.md",
       "decision_key": "per_tile_one_step_sr_compiled_complete_inference_release",
@@ -6613,14 +6707,26 @@
           "new_alert": false,
           "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
           "note": "2026-12-02 按用户要求开展4K技术演进历史回填并核验原始材料；不据本次归档推断此前从未发现，不改变首次公开日期。"
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补齐权重文件、编译配置与自参照PSNR边界。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "not_applicable_no_verified_paper_id",
         "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
-        "github_checked_on": "2026-12-02"
-      }
+        "github_checked_on": "2026-12-02",
+        "github_previous_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "已读官方技术页、HF模型卡、GitHub README及docs/optimizations.md；未确认独立论文ID或最早公开日期；未运行权重，未进行独立画质比较。"
     },
     {
       "id": "arxiv-2611.32736",
@@ -6657,7 +6763,7 @@
       "source_version": "v1",
       "first_covered": "2026-12-02",
       "checked_on": "2026-12-02",
-      "verification_scope": "original_v1_selected_methods_ablations_tables2_4_and_runtime_checked",
+      "verification_scope": "original_v1_selected_methods_ablations_tables2_4_and_runtime_checked; 2026-12-02 additional system-size/runtime/quality conditions checked; see archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.32736.md",
       "decision_key": "autoregressive_tiles_global_history_thumbnail_adjacent_boundaries_canvas_positions",
@@ -6669,17 +6775,29 @@
           "new_alert": false,
           "brief": "archive/RESEARCH_2026-12-02_4KSR.md",
           "note": "User-requested technical survey; separate Qwen-HD from DetailScale Qwen-Image-2.1-SR"
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md",
+          "note": "补齐HD参数未知、历史/邻边结构与质量延迟权衡。",
+          "verification_scope": "original_selected_methods_tables_and_official_configuration_checked; not_independently_replicated"
         }
       ],
       "sync": {
-        "github": "verified_written",
+        "github": "pending_readback",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "alphaxiv_checked_on": "2026-12-02",
         "collection_reason": "4K generation as technical bridge for restoration",
         "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
-        "github_checked_on": "2026-12-02"
-      }
+        "github_checked_on": "2026-12-02",
+        "github_previous_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_previous_status": "verified_written",
+        "github_revision_log": "archive/RESEARCH_2026-12-02_4KSR_SURVEY_REVISION.md"
+      },
+      "verification_scope_before_4k_v02": "original_v1_selected_methods_ablations_tables2_4_and_runtime_checked"
     }
   ],
   "updated_at": "2026-12-02",

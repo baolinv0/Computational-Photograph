@@ -1,6 +1,6 @@
 # FLASH: Efficient and Faithful High-Resolution Image Editing with Sparse Cross-Resolution Denoising
 
-目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据与成本](#证据与成本) · [边界与关系](#边界与关系) · [纠错轨迹](#纠错轨迹) · [References](#references)
+目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据与成本](#证据与成本) · [边界与关系](#边界与关系) · [纠错轨迹](#纠错轨迹) · [系统证据补核](#2026-12-02-系统证据补核) · [References](#references)
 
 身份：`arxiv-2611.04416`｜arXiv v1 2026-11-03｜首次覆盖 2026-11-06，保留原日期。  
 作者：Maosen Zhao、Xianfang Zeng、Pengtao Chen、Peng Ye、Gang Yu、Jiayuan Fan、Tao Chen。  
@@ -46,8 +46,17 @@ ScaleEdit/EditBridge同样研究低清语义与高清源图细节的分工；FLA
 
 旧卡“实验是高端GPU”缺少已读取材料的具体硬件依据，改为GPU型号未确认。保留首次覆盖2026-11-06、同一canonical身份和原事件；区分R=1算子诊断与R=3主质量配置。原“结构保真不等于文字/身份真实”和“分钟级结果不能直接称移动部署”的判断保持。
 
+## 2026-12-02 系统证据补核
+
+4B指FLUX.2 Klein Base主干；两分辨率分支共享参数，不是两套4B模型。rank32 LoRA的总可训练增量、辅助编码器、文件和显存未披露。
+
+VINS-4K-Eval 509样本：低清编辑＋FaithDiff HaarPSI0.3630/保留区mSSIM0.6578/87.04秒；FLASH直接0.4067/0.7621/309.69秒；渐进K12为0.3775/0.7369/215.31秒。主配置28步/CFG4/batch1。保持指标支持源内容保留，不单独证明指令成功。GPU型号仍未核验；独立R1算子诊断和R3质量配置继续分开。来源：[v1 Table1与设置](https://arxiv.org/pdf/2611.04416v1)。
+
+跨系统配置与同协议对照见[统一系统证据附录](../surveys/high-resolution-systems-evidence.md)。本次为supporting_evidence，不改变首次公开、首次覆盖与既有阅读状态。
+
 ## References
 
 1. [原始PDF v1](https://arxiv.org/pdf/2611.04416v1)：首页、§3–4、表1–3、Figure2及相关附录选段。
 2. [arXiv身份入口](https://arxiv.org/abs/2611.04416)：本轮部分网页请求失败；身份与日期同时由PDF首页确认。
 3. [作者原文代码入口](https://github.com/FDUPeter/FLASH)：未运行。
+

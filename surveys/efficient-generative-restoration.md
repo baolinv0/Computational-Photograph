@@ -18,7 +18,7 @@
 
 ### 2026-12-02｜少步之后的大画布瓶颈（历史综合）
 
-[高分辨率恢复、生成与编辑主survey](high-resolution-restoration-generation-editing.md)承接本页的空间规模分支；本页继续维护训练目标与少步机制。OP4KSR的压缩表示整图、MagnifiQ的渐进全图、Kandinsky ImageSR 2.0的逐块一步是并行策略，不能按NFE相同视为同成本。
+[高分辨率恢复、生成与编辑主survey](high-resolution-restoration-generation-editing.md)承接本页的空间规模分支；本页继续维护训练目标与少步机制。OP4KSR的压缩表示整图、MagnifiQ的渐进全图、Kandinsky ImageSR 2.0的逐块一步是不同属性的常用组合，不能作为互斥类别或按NFE相同视为同成本。v0.2主survey前置现状与架构图，并以[系统证据附录](high-resolution-systems-evidence.md)区分主干参数、外部caption/AE、权重、显存、完整时延和发布checkpoint。
 
 | 预算位置 | 新核验的历史证据 | 判断补充 |
 |---|---|---|
@@ -191,3 +191,4 @@ Table 4（作者结果）Merge-HAZE PSNR base 11.94 → LoRA 20.61 → decoder a
 | 普通配对重建/高频损失 | HQ 像素、特征、高频 | 最强低成本必要对照 |
 
 Table5 RealSR full25.94dB；去内部检索22.33、raw latent替代残差23.17、latent regression替代HPR21.74。最后一项同时改变回归空间与频段，不能归因到高频一项。作者33人×20+20案例人评支持但规模有限。一步训练 backbone forward不等于总成本，仍有冻结VAE、近邻、双解码和特征损失。**旧→新**：除教师、全局特征矩外，加入图内局部样本构造路线；不变：恢复真实性必须由配对与独立事实检验支持，不能由分布分数代替。离线 LQ/HQ/student→残差匹配→detach drift→HF/L1/LPIPS；在线 LQ→单次网络→RGB；无Agent。最小实验固定模型/训练预算，普通高频损失 vs 局部 drift，分重复纹理与独特结构。待验证同预算训练成本、原生4K和手机运行。原文 https://arxiv.org/html/2611.40957v1 ；Drifting https://arxiv.org/abs/2602.04770 。FDIR本轮仅复用原卡作为追索线索，未重读全文。
+
