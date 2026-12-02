@@ -127,3 +127,7 @@
 5. 主视图保留少量记忆锚点，完整索引可扩展；写明已核验范围、反证和未覆盖部分。
 
 执行规则：[Paper Watch v3.2](../archive/PAPER_WATCH_V3.md#持续专题综述)。
+
+## 2026-12-02 专题增量
+- [非配准导引恢复](unaligned-guided-restoration.md)：顺序多长焦扫描、参考收益 mask 与像素保真旁路；主 T01，连接 T03/T05/X01。
+- [高效生成恢复](efficient-generative-restoration.md)：OTTER 图内残差检索与非参数漂移监督，连接 T03/X01/T05；区别于 FDIR 和教师蒸馏。详见[日更记录](../archive/PAPER_WATCH_2026-12-02_daily.md)。
