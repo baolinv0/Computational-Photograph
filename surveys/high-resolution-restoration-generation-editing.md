@@ -1,9 +1,9 @@
 # 高分辨率恢复、生成与编辑：4K SR 的技术演进与竞争路线
 
-版本：**v0.2**｜更新与核验：2026-12-02｜主主题 T03｜连接 T02 / T04 / T05 / T06 / X01  
+版本：**v0.3**｜技术证据核验：2026-12-02｜图示修订：2026-12-02｜主主题 T03｜连接 T02 / T04 / T05 / T06 / X01  
 性质：用户请求的主题调研、历史回填和结构纠错；不作为新增论文通知。模型结果来自原论文选定章节与官方工程记录，本轮未运行模型。一个主综述，三个证据附录：[历史文献](high-resolution-evidence-index.md)、[系统配置与实测](high-resolution-systems-evidence.md)、[六篇综述的分类审计](high-resolution-survey-audit.md)。
 
-目录：[当前形态](#当前形态) · [代表系统与性能](#代表系统与性能) · [主要架构与分类](#主要架构与分类) · [问题边界](#问题边界) · [阶段演进](#阶段演进) · [生成与编辑的交叉](#生成与编辑的交叉) · [数据与评价](#数据与评价) · [成果与成本](#成果与成本) · [完整方案回忆](#完整方案回忆) · [综述组织审计与修订](#综述组织审计与修订) · [判断与开放瓶颈](#判断与开放瓶颈) · [身份纠错与覆盖](#身份纠错与覆盖) · [References](#references)
+目录：[当前形态](#当前形态) · [代表系统与性能](#代表系统与性能) · [主要架构与分类](#主要架构与分类) · [问题边界](#问题边界) · [技术方案演进图](#技术方案演进图) · [阶段演进](#阶段演进) · [生成与编辑的交叉](#生成与编辑的交叉) · [数据与评价](#数据与评价) · [成果与成本](#成果与成本) · [完整方案回忆](#完整方案回忆) · [综述组织审计与修订](#综述组织审计与修订) · [判断与开放瓶颈](#判断与开放瓶颈) · [身份纠错与覆盖](#身份纠错与覆盖) · [References](#references)
 
 ## 当前形态
 
@@ -18,7 +18,7 @@
 | 整张图怎样进入网络？ | LR 特征、高压缩整图 latent、局部执行与跨块状态可以组合 | 压缩损失、局部幻觉、长距离关系、状态误差积累 |
 | 时间花在哪里？ | 主干、VAE、caption、tile 重叠、缓存与候选分别优化 | 少步或小主干不自动带来低端到端成本 |
 
-阅读顺序：先看下面两张系统表建立量级，再看四幅架构图理解信息流，随后沿三条并行历史线追溯原因；完整数字与版本条件进入证据附录。这里保留非生成式 SR 的位置，也纳入 Qwen、vivo、Tianfan Xue 团队等相关工作的跨任务价值。
+阅读顺序：先看下面两张系统表建立量级，再看四幅架构图理解信息流；重点用新增的四条机制演进线理解技术变化，再用确证采用关系图区分组件复用与跨任务启发，最后沿三条并行历史线回看时间脉络。完整数字与版本条件进入证据附录。这里保留非生成式 SR 的位置，也纳入 Qwen、vivo、Tianfan Xue 团队等相关工作的跨任务价值。
 
 本页承接 [高效生成恢复](efficient-generative-restoration.md) 的空间规模分支；[手机高分辨率编辑](https://github.com/baolinv0/CameraPaper/blob/main/trend_analysis/functions/mobile-high-resolution-editing.md)、[非配准导引恢复](unaligned-guided-restoration.md)、[多参考场景控制](multi-reference-executable-scene-control.md)、[LR 锚定的偏好优化](lr-anchored-real-isr-preference-optimization.md) 继续各自维护专门问题，不以通用地图替代。
 
@@ -143,6 +143,39 @@ N = HW/(fp)^2, \qquad C_{dense\ attention} \propto N^2.
 从 1024² 到 4096²，N 增加 16 倍，稠密注意力的成对交互项增加约 256 倍；卷积/MLP、显存读写、VAE 等并不都按 256 倍增长。FlashAttention 减少中间矩阵存储与访存，不自动改变稠密 attention 的二次计算项；结构稀疏、线性 attention、token 压缩则改变被计算的内容。
 
 因此少步与高分辨率效率是两个变量：减少网络调用次数后，每次调用的空间规模、解码和数据搬运仍可能支配总成本。
+
+## 技术方案演进图
+
+### 先沿瓶颈读四条并行路线
+
+![4K超分、生成与编辑：四条机制演进线](assets/high-resolution/mechanism-evolution-v3.png)
+
+[高清PNG](assets/high-resolution/mechanism-evolution-v3.png) · [矢量SVG](assets/high-resolution/mechanism-evolution-v3.svg)
+
+**本图是技术问题的演进，不是论文之间的完整继承树。** 虚线表示综合归纳的机制联系；同一系统可以同时采用多条路线。LDM标最早公开年2021，不以CVPR 2022接收年代替。图中早期基础方法并不都已验证原生4K能力。
+
+| 路线 | 怎样逐层读 | 现在重点解决什么 |
+|---|---|---|
+| 空间计算 | 从像素域转入压缩latent；进一步联合设计压缩率、注意力和高清训练；再适配整图恢复与编辑 | 降低大画布成本，同时保住压缩过程中易丢失的细节。SANA的F32与Diffusion-4K/UltraFlux的F16是并行取舍，不是同一压缩率阶梯 |
+| 空间联系 | 从重叠块融合，发展到尺度间全局信息、局部语义，再到显式保存已生成历史与高清邻边 | 局部计算获得足够上下文。MagnifiQ保持完整latent画布；Qwen-HD的历史缩略图未来区域为空白，两者不能简化成相同的全局低清草图 |
+| 执行成本 | 多步恢复缩短为更短路径或一步映射；之后继续删模块、剪主干、轻解码、预计算与优化运行链 | 步数下降之后，单次调用及周边组件仍占成本。SinSR的教师轨迹蒸馏与OSEDiff的直接一步恢复并行；Kandinsky每块一步不等于整图只调用一次 |
+| 细节依据 | 单图依靠低清观测与生成先验；若额外有高清源图或多视图，转向细节回收与几何对应 | 区分新增纹理与有观测依据的细节。高清源图编辑和AnyStitch多视图几何是不同输入条件下的并行分支 |
+
+四条路线的组合示例：**OP4KSR＝压缩表示＋整图＋一步；Kandinsky ImageSR 2.0＝局部tile＋一步＋系统优化；AnyStitch＝多视图证据＋几何对应＋局部历史。** 这里说明机制组合，不作跨任务性能排名。
+
+### 再区分直接采用与可迁移接口
+
+![原文支持的采用链与待验证的跨任务接口](assets/high-resolution/adoption-and-transfer-v3.png)
+
+[高清PNG](assets/high-resolution/adoption-and-transfer-v3.png) · [矢量SVG](assets/high-resolution/adoption-and-transfer-v3.svg)
+
+实线只表示箭头上注明的采用对象，不将组件复用扩大为整套方法继承：Diffusion-4K→UltraFlux是F16 VAE路线；UltraFlux→OP4KSR是生成先验与表示；SeeSR DAPE→OSEDiff是语义组件；OSEDiff→AdcSR是蒸馏教师与结构压缩对象；MultiDiffusion→DemoFusion是局部扩散融合基础；ResShift→SinSR是教师轨迹蒸馏。
+
+下半图的虚线是**综合推断的迁移接口**。Qwen-HD的历史状态若用于SR，需要补充LR观测一致性；高清编辑的源细节对应若用于参考SR，需要处理可见性与置信度；AnyStitch的几何与历史窗口若用于多帧SR，需要控制几何误差。它们可以指导后续研究，但图中不将跨论文组合声称为已验证系统。
+
+原始依据及继承范围见[历史证据索引](high-resolution-evidence-index.md)与[系统证据附录](high-resolution-systems-evidence.md)。本次绘图复用既有核验，不升级单篇阅读范围；尤其MultiDiffusion、SeeSR本体仍保留原摘要级范围，其采用关系分别由DemoFusion、OSEDiff原文支持。
+
+直接采用关系的原文入口：[UltraFlux](https://arxiv.org/html/2511.18050v1)、[OP4KSR](https://arxiv.org/html/2605.13457v1)、[DemoFusion](https://arxiv.org/abs/2311.16973v2)、[SinSR](https://arxiv.org/abs/2311.14760)、[OSEDiff](https://arxiv.org/html/2406.08177v3)、[AdcSR](https://arxiv.org/html/2411.13383v1)。跨任务接口来源：[Qwen-Image-HD](https://arxiv.org/html/2611.32736v1)、[EditBridge](https://arxiv.org/abs/2608.18063v1)、[FLASH](https://arxiv.org/pdf/2611.04416v1)、[AnyStitch](https://arxiv.org/html/2611.37898v1)。
 
 ## 阶段演进
 
@@ -489,3 +522,4 @@ Agent 层的成本包括诊断、caption、工具、候选数、judge、回滚�
 ### 范围与方法
 
 先恢复两仓库相关目录、既有专门综述与registry，再平行核验SR历史、当前系统、生成编辑与综述分类。本轮当前系统读方法、设置、表格与部分官方代码说明；历史文献阅读范围逐项沿用证据索引，不把摘要锚点升级为全文结论。检索与判断截至2026-12-02，不声称所有来源均为站点最新版本。公开正文不记录私人项目状态或未公开实验。
+
