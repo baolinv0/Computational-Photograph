@@ -34,3 +34,6 @@ MAGPIE 代码/权重实可用性、正式人评 final fidelity、开放多参考
 - https://arxiv.org/abs/2609.35530 (AutoRef)
 - https://arxiv.org/html/2611.32462v1 (MAGPIE)
 - https://arxiv.org/abs/2605.18451 (Code-as-Room)
+
+## 2026-12-02 历史补录｜几何感知多参考全景 AnyStitch
+[AnyStitch](../papers/arxiv-2611.37898.md) 主 T01，次 T03/T02/T06/X01；GO-E / Bridge + Boundary refinement，已在历史漏检审计讨论，非新通知。2025 [Generative Panoramic Image Stitching](https://arxiv.org/abs/2507.07133) 已做多参考生成式拼接；[PIS3R](https://arxiv.org/abs/2508.04236) 用重建点云→重投影→生成补洞；前序均为原始摘要核验。AnyStitch 在 DA3 几何条件下把局部/中值深度的投影位置分别注入不同 attention heads，保留原始 patch features，然后空间窗口生成与记忆传递。不是首创生成式拼接。Table3 合成 GT geometry vanilla 13.71→图像空间投影20.72→HPRoPE21.39 dB；几何信息贡献大，独立位置注入增量+0.67，不能外推估计几何。2K约5min/40GB等效A800，拥挤运动仍错；无事实保真保证。离线3DGS配对监督；在线多图+目标投影→DA3→HPRoPE+窗口记忆→全景；无外部Agent。与 MAGPIE 显式目标布局、LayoutRecall 历史证据寻址互补，非同一任务。与[华为多长焦RefSR](../papers/arxiv-2611.41664.md) 都面对多参考对应，但后者的广角锚与实际细节回填约束更强，不能直接互作基线。可比较轴是输入观测、目标视角合同、是否生成已测区域、可测真实性、预算。待同估计几何、同模型预算比较像素投影/位置编码和动态场景；原文 https://arxiv.org/html/2611.37898v1 。
