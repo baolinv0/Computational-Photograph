@@ -32,9 +32,12 @@ GitHub为唯一技术正文；未写私人项目、Notion私有ID或未公开实
 
 ## 持久化状态
 
-- GitHub内容：pending_write_and_readback。
+- GitHub内容提交：[6d9b28d](https://github.com/baolinv0/Computational-Photograph/commit/6d9b28d7b2e17b7f1aa5a8a091a870ef04fed8c1)，默认main，基于最新HEAD进行非强制、expected-SHA更新。
+- 25个文件实际读回：22个UTF-8文件（含3个SVG）、3个PNG；全部内容与预期逐字/逐base64一致，blob SHA全部匹配。涵盖主survey、两个新附录、历史索引、10张卡、总图/父专题/索引、registry与日志。
+- registry保持147个items＋11个records；原始公开/first_covered/主主题/主survey及alphaXiv字段已作前后不变检查。10条支持证据/纠错事件单独登记，无新增研究对象。
+- 三幅图已实际渲染检查；跨路线技术与数字由并行原文核验作一致性复核。FLASH单模块归因及FlashVSR+全局层变更方向已收窄/纠正。
 - AlphaXiv：本轮无新增ID或缺失目的地需要同步；保留此前成功收藏，不重复添加、不改Reading/Completed。不声称本轮执行收藏写入。
-- 远端读回与提交SHA在实际成功后补写。
+- 本回执、registry成功状态及审计附录目录作为随后的小提交保存，并再次读回；首次内容提交与本回执分离，避免预先声称写入成功。
 
 ## 未完成项
 
