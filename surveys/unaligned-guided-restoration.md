@@ -75,3 +75,15 @@ UWOT Table2 ICLRNet24.31→直接四通道25.16→完整25.38dB；额外观测�
 - [UGD-FM 2026 原文](https://arxiv.org/html/2611.06422v1)
 - [UGD-FM card](../papers/arxiv-2611.06422.md)
 - [低光/照明/颜色互补 survey](low-light-raw-awb-illumination.md)
+
+## 2026-12-02｜顺序多长焦参照的全视野 SR：参考收益而非几何置信
+[Dual-Camera Multi-Reference Smartphone Super-Resolution](../papers/arxiv-2611.41664.md)（GO-E，Bridge + Engineering maturity）主 T01/次 T03/T05/X01。与跨谱辅助恢复共享“额外观测可用性”问题，但不同于 NIR 的光谱差和同步双摄的固定视野：顺序长焦扫描增加真实空间覆盖，同时增加场景变化。
+
+| 竞争路线 | 输入与目标 | 控制 | 证据/边界 |
+|---|---|---|---|
+| 单图 SISR | 广角，输出同画面更高分辨率 | 生成先验 | 无新增测量；不能宣称真实细节 |
+| KeDuSR（2023/24） | 同步广角+长焦 | 固定重叠区对齐与 kernel-free matching | 原始摘要已核；相邻非重叠区不增加直接观测 |
+| 多图传统拼接 | 多长焦图 | warp+blend | 缺稳定全局广角锚点，视差/运动/色彩差异 |
+| 2026多参考 RefSR | 广角 anchor+顺序长焦扫描 | 局部 retrieval、参考收益 mask、HYPIR 仅补缺、像素回填 | Table1 同步×2 CameraFusion-Real 28.21 vs KeDuSR27.53dB；完整300MP多视角没有配对定量；约850s消费GPU，非手机实时 |
+
+**判断更新**：从“是否对得上”扩展到“参考是否使目标真实变好”。训练时同一网络有/无参考的 LPIPS 改善构造 mask（非纯几何置信），推理时不需 GT；已有可靠细节绕开生成 VAE，避免再次损坏。在线：采集扫描→匹配→RefSR及mask→生成补缺→像素blend；离线：配对数据+两路对照形成监督；无Agent必要。强简单基线是同参考数/同扫描的配准融合和无mask全图refinement。运动遮挡、anchor欠曝/饱和与扫描成本仍是瓶颈。新工作并非已有跨谱方案直接继承。KeDuSR 原摘要：https://arxiv.org/abs/2312.17050；新原文 https://arxiv.org/html/2611.41664v1 。仍需独立多视角实测及公平算力实验。
