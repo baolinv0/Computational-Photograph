@@ -131,3 +131,5 @@
 ## 2026-12-02 专题增量
 - [非配准导引恢复](unaligned-guided-restoration.md)：顺序多长焦扫描、参考收益 mask 与像素保真旁路；主 T01，连接 T03/T05/X01。
 - [高效生成恢复](efficient-generative-restoration.md)：OTTER 图内残差检索与非参数漂移监督，连接 T03/X01/T05；区别于 FDIR 和教师蒸馏。详见[日更记录](../archive/PAPER_WATCH_2026-12-02_daily.md)。
+
+- 2026-12-02 [数据合成](imaging-training-data-synthesis.md)：Dark-Zero学习进展驱动的动态合成；[多参考控制](multi-reference-executable-scene-control.md)：AnyStitch历史补录、空间坐标与视觉证据的分离。
