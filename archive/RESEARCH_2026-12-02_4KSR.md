@@ -26,7 +26,7 @@
 
 ## 同步回执
 
-- GitHub正文与registry：pending_readback，写入并读回后更新本段与对象receipts。
+- GitHub正文与registry：verified_written；[内容提交 8d33aaf](https://github.com/baolinv0/Computational-Photograph/commit/8d33aafdcd517554b8ab85def0bf7487b45dbbc5)。17个新建/更新文件逐个从默认分支读回，与准备内容一致；canonical链接和JSON身份去重检查通过。本回执后写入，另读回确认。
 - alphaXiv：6个新归档且ID核验的GO-E/PROBE论文已真实保存至现有Restoration，并查询membership读回确认；Qwen-HD作为高分辨率生成的技术交叉收藏。DetailScale已有Raw、FLASH已有Agent保留，不重复添加；Reading/Completed未改动。
 - Kandinsky：无已核验论文ID，不向alphaXiv伪造论文收藏。旧历史锚点没有批量重复收藏。
 

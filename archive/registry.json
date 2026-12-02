@@ -2534,13 +2534,15 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
         "notion": "hub_indexed_verified",
         "camerapaper": "not_applicable_unless_company_affiliation_verified",
         "previous_github_receipt": "verified_written:39ffb9ab41cd6ed101ad73a01a2dd113331f9dac",
-        "alphaxiv_checked_on": "2026-12-02"
+        "alphaxiv_checked_on": "2026-12-02",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       },
       "previous_title": "FLASH: High-Resolution Image Editing with Sparse Halo Attention",
       "authors": "Maosen Zhao; Xianfang Zeng; Pengtao Chen; Peng Ye; Gang Yu; Jiayuan Fan; Tao Chen",
@@ -6290,10 +6292,12 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "alphaxiv_checked_on": "2026-12-02"
+        "alphaxiv_checked_on": "2026-12-02",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       }
     },
     {
@@ -6351,10 +6355,12 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "alphaxiv_checked_on": "2026-12-02"
+        "alphaxiv_checked_on": "2026-12-02",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       }
     },
     {
@@ -6413,10 +6419,12 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "alphaxiv_checked_on": "2026-12-02"
+        "alphaxiv_checked_on": "2026-12-02",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       }
     },
     {
@@ -6475,10 +6483,12 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "alphaxiv_checked_on": "2026-12-02"
+        "alphaxiv_checked_on": "2026-12-02",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       }
     },
     {
@@ -6542,10 +6552,12 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "alphaxiv_checked_on": "2026-12-02"
+        "alphaxiv_checked_on": "2026-12-02",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       }
     },
     {
@@ -6604,8 +6616,10 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
-        "alphaxiv": "not_applicable_no_verified_paper_id"
+        "github": "verified_written",
+        "alphaxiv": "not_applicable_no_verified_paper_id",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       }
     },
     {
@@ -6658,11 +6672,13 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "alphaxiv_checked_on": "2026-12-02",
-        "collection_reason": "4K generation as technical bridge for restoration"
+        "collection_reason": "4K generation as technical bridge for restoration",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
+        "github_checked_on": "2026-12-02"
       }
     }
   ],
@@ -6892,14 +6908,15 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
+        "github": "verified_written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Raw",
         "notion": "hub_indexed",
-        "github_content_commit": "25121c99f94eccc403cdb4b90c1157ccf8d55a24",
+        "github_content_commit": "8d33aafdcd517554b8ab85def0bf7487b45dbbc5",
         "notation": "2026-11-20 canonical card and weekly snapshot read back; alphaXiv primary-folder membership verified; Notion auto-maintenance section read back.",
         "previous_github_receipt": "verified_written",
-        "alphaxiv_checked_on": "2026-12-02"
+        "alphaxiv_checked_on": "2026-12-02",
+        "github_checked_on": "2026-12-02"
       },
       "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md"
     },
