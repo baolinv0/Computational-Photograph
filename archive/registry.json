@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-02",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.",
@@ -5993,6 +5993,165 @@
         "github_content_commit": "4904154e5abeff9beddeb6c0ac60e2c0510c26ab",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA"
+      }
+    },
+    {
+      "id": "arxiv-2611.41664",
+      "title": "Dual-Camera Multi-Reference Smartphone Super-Resolution",
+      "authors": "Alexander Yakovenko; Aleksei Denisov; Iaroslav Koshelev; Violetta Firyaridi; Aleksei Leonov; Xueyi Zou",
+      "aliases": [],
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "training"
+      ],
+      "map_change": [
+        "Bridge",
+        "Engineering maturity"
+      ],
+      "canonical_survey": "surveys/unaligned-guided-restoration.md",
+      "decision_key": "wide_anchor_multi_tele_scan_reference_benefit_mask_pixel_preservation",
+      "decision_boundary": "Synchronized ×2 RefSR metrics not whole 300MP quality; 300MP ~850s GPU; anchor saturation and motion remain",
+      "kind": "paper",
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2611.41664v1",
+      "earliest_public_verified": "2026-11-30",
+      "earliest_source": "arxiv v1 full paper; earlier conference listing not full paper; ACM chronology pending",
+      "arxiv_v1_first_submitted": "2026-11-30",
+      "source_version": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "selected_original_methods_results_limitations_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.41664.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-02",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-02_daily.md",
+          "note": "Dec 1 announcement; source sections checked, no independent reproduction."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "1af0b68a0e2194c685a0d5228b8e3812641da78f",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP"
+      }
+    },
+    {
+      "id": "arxiv-2611.40957",
+      "title": "OTTER: One-Step Teacher-Free Image Restoration via Nonparametric Score Distillation",
+      "authors": "Seungho Choi; Sanglim Han; Victoria Vesna; Jihyong Oh",
+      "aliases": [
+        "OTTER"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01",
+        "T05"
+      ],
+      "system_roles": [
+        "training",
+        "execution"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "surveys/efficient-generative-restoration.md",
+      "decision_key": "within_image_residual_samples_teacher_free_drift_high_frequency_supervision",
+      "decision_boundary": "HPR bundles regression space/frequency; paired HQ and frozen VAE needed; total cost/4K/mobile unverified",
+      "kind": "paper",
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2611.40957v1",
+      "earliest_public_verified": "2026-11-30",
+      "earliest_source": "arxiv v1; earlier sources not exhausted",
+      "arxiv_v1_first_submitted": "2026-11-30",
+      "source_version": "v1",
+      "first_covered": "2026-12-02",
+      "checked_on": "2026-12-02",
+      "verification_scope": "selected_original_methods_results_limitations_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.40957.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-02",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-02_daily.md",
+          "note": "Dec 1 announcement; source sections checked, no independent reproduction."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "6daee75751fef8b820bbc2fc9492c379afcede02",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
+      }
+    },
+    {
+      "id": "arxiv-2611.37898",
+      "title": "AnyStitch: Generative Large Parallax Image Stitching",
+      "authors": "Zixuan Chen; Lingen Li; Junhao Zhuang; Ruikang Li; Tianfan Xue",
+      "aliases": [
+        "AnyStitch"
+      ],
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T02",
+        "T06",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "data",
+        "training"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "surveys/multi-reference-executable-scene-control.md",
+      "decision_key": "projected_coordinates_preserve_patch_features_large_parallax_panorama",
+      "decision_boundary": "GT geometry projection dominates; real dynamics ghosting; 2K about 5min/40GB; earlier journal publication unverified",
+      "kind": "paper",
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2611.37898v1",
+      "earliest_public_verified": "2026-11-27",
+      "earliest_source": "arxiv v1; third-party Nov 9 TOG date lead, publisher inaccessible; not first discovery",
+      "arxiv_v1_first_submitted": "2026-11-27",
+      "source_version": "v1",
+      "first_covered": null,
+      "checked_on": "2026-12-02",
+      "verification_scope": "selected_original_methods_results_limitations_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.37898.md",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-02",
+          "new_alert": false,
+          "brief": "archive/PAPER_WATCH_2026-12-02_daily.md",
+          "note": "Historical user-led audit, author index false negative; prior chat discussed, exact first coverage date not established here."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "c7e51669918d7a97cc771d262d40fc63288b1326",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP"
       }
     }
   ],
