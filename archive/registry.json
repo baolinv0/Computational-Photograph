@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-02",
+  "updated_on": "2026-12-03",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -6813,9 +6813,122 @@
         "github_readback": "content_equal_and_blob_sha_match"
       },
       "verification_scope_before_4k_v02": "original_v1_selected_methods_ablations_tables2_4_and_runtime_checked"
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-03",
+      "checked_on": "2026-12-03",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.02445v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.02445.md",
+      "id": "arxiv-2612.02445",
+      "title": "CoRest: Multi-View Image Restoration with Geometric Guidance",
+      "authors": "Yu-Ju Tsai; Lee Hsin-Ying; Ming-Hsuan Yang",
+      "aliases": [
+        "CoRest"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T01",
+        "T06",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "reference selection"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "value_type": "training-time geometric guidance and reference relevance evidence",
+      "earliest_public_verified": "2026-12-02",
+      "earliest_source": "official arXiv cs.CV new announcement; v1 submitted 2026-12-01 18:59 UTC; earlier source search not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-01",
+      "source_version": "v1",
+      "decision_key": "training_only_geometry_teacher_and_reference_pool_relevance",
+      "decision_boundary": "Synthetic blur, selected degraded views provided, different comparison reference pools; reuse improves PSNR but hurts LPIPS; match count not verified inliers, online OmniGlue remains",
+      "canonical_survey": "surveys/unaligned-guided-restoration.md",
+      "verification_scope": "arxiv_v1_selected_sections_3_4_tables1_3_4_6_appendix_A_D; no independent replication",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-03",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-03_supplement.md",
+          "note": "First confirmed public announcement after prior checked Dec 1 announcement; earlier public evidence not exhaustive."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "173c1eee9ae31ca44f3d70734e1eb9859c7c83b5",
+        "github_checked_on": "2026-12-03",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-03"
+      }
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-03",
+      "checked_on": "2026-12-03",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.00114v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.00114.md",
+      "id": "arxiv-2612.00114",
+      "title": "LiveSeed: Attention Entropy Knows Which Seeds to Keep",
+      "authors": "Alex J. McDermott; Silpa Vadakkeeveetil Sreelatha; Anjan Dutta; Yi-Zhe Song",
+      "aliases": [
+        "LiveSeed"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T06",
+        "X01"
+      ],
+      "system_roles": [
+        "evaluation",
+        "strategy",
+        "deployment"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "early seed selection using internal signals; equal-budget negative evidence",
+      "earliest_public_verified": null,
+      "earliest_source": "official repository dated commits 2026-11-18 and 11-21; original public visibility unverified; arXiv public listing 2026-12-02",
+      "arxiv_v1_first_submitted": "2026-11-30",
+      "source_version": "v1",
+      "decision_key": "within_prompt_calibrated_attention_entropy_early_pruning",
+      "decision_boundary": "T2I not real restoration; equal-compute two full images+PickScore ties/beats on held-out metrics; per-model calibration and softmax required; few-step limitation",
+      "canonical_survey": "surveys/artifact-grounded-reward-and-verification.md",
+      "verification_scope": "arxiv_v1_selected_sections_3_5_table1_appendix_B_C_H; official repo metadata and commit dates; no independent replication",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-03",
+          "new_alert": false,
+          "brief": "archive/PAPER_WATCH_2026-12-03_supplement.md",
+          "note": "Earliest public visibility unresolved; no separate new paper alert."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "e9e509bca3e195e3d2f5c1272cec5fb2e590e89d",
+        "github_checked_on": "2026-12-03",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "alphaxiv_checked_on": "2026-12-03"
+      }
     }
   ],
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "records": [
     {
       "id": "arxiv-2611.24805",
