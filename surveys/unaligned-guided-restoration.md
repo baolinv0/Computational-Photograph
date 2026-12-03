@@ -52,6 +52,20 @@ UWOT Table2 ICLRNet24.31→直接四通道25.16→完整25.38dB；额外观测�
 
 判断更新：从对齐后融合扩展为“**正确对应且值得用**”的双条件路由；不变的是热信息不能推导可见色彩，日夜参考、视差、训练自由度是混杂变量。离线按实采/合成分别构建参考与噪声数据，训练双置信和三个候选；在线RGB/T→预清理→局部匹配及可见证据估计→空间混合→RGB；无Agent。固定两路输入与计算量，比较 RGB-only、concat、置信门控，按真实/合成与遮挡分层。未核验数据下载、实采比例、scene split，保留为 backlog；单传感器方案不改。
 
+## 2026-12-03｜几何教师只在训练期使用：同场景RGB多视图恢复
+
+[CoRest](../papers/arxiv-2612.02445.md)（GO-E，T03主/T01,T06,X01；Bridge + Boundary refinement；12-01 v1、12-02公告）使额外真实观测的问题延伸至同场景RGB。与跨谱错配共享对应可靠性，但不是同一光谱/任务。前序以原始摘要核验：2025 [SIR-Diff](https://arxiv.org/abs/2503.14463) 联合多视图扩散；2026 [GARD](https://arxiv.org/abs/2605.26230) 在3D重建几何特征域去噪；[CompMVR](https://arxiv.org/abs/2610.32800) 面向压缩破坏跨视图几何。前二是作者直接实验基线，不是方法继承；后者为独立竞争线索。
+
+| 竞争路线 | 信息/执行位置 | 新边界 |
+|---|---|---|
+| 单图恢复 | LQ+先验→HR | 无其他观测；不能凭空得事实 |
+| SIR-Diff / CompMVR | 多视图共同去噪 | 依赖输入组与几何一致性 |
+| GARD | 3D重建特征域去噪→几何/RGB | 几何特征直接进入执行 |
+| CoRest | 训练期VGGT检索真实参考特征→适配Wan/VACE；在线OmniGlue选四参考、无VGGT | 仍需外部匹配和退化视图标识；生成参考并非物理观测 |
+
+**证据与判断**：DL3DV 50%合成模糊视图，GARD→CoRest LPIPS .486→.369（Table1），但组策略不同。Table4 attention+FFN→几何训练 PSNR18.87→19.04，LPIPS .373→.369；推理加VGGT几乎无益。Table6/10 同checkpoint wrong-scene/random/matched without reuse/full LPIPS .565/.429/.367/.369，复用PSNR18.93→19.04却LPIPS略差。相对参考相关性，生成历史复用并非稳定主收益。OmniGlue计数不是几何inliers，且该matcher负责选参考。**旧→新**：对齐与置信通常在线实施→部分几何能力可转移到训练期。**不变**：参考真实性/可见性与错误传播须分开；真实跨相机、运动、完整成本未证。
+**系统回忆**：目标为同视角恢复；离线同场景配对与合成退化→VGGT教师对应→feature/flow loss适配；在线LQ+其他RGB观测→匹配排序→恢复→可选历史写回；Agent仅可选可信度/拒绝管理（设计假设）。保留真实参考池与生成候选池分别标注。最小实验同参考数、模型和预算，比较几何教师与无教师、真实参考only与生成复用，检查局部GT及独立inliers；现有单图或双摄方案不替换。原文 https://arxiv.org/html/2612.02445v1 。
+
 ## 可比较证据
 
 **2026-11-04 新证据 UGD-FM**：其 FANVID/RGB-NIR Scene/MS2 测试包含单图、guided 和 diffusion/flow 的作者对照。其 FANVID Table 6 观察为：直接回归 30.27、标准 FM 2 step 30.34、stage-focused 30.42、加 inference-consistent states 30.58 dB；另外从 window guidance 30.03 到 sparse propagation 30.58。由此不能将全部增益归结为“用了 flow”；引导聚合和训练时刻匹配均有贡献。
