@@ -55,6 +55,13 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ## 长期主题
 
+### 2026-12-03 补充｜T03/T01：几何对应的训练期迁移与参考池真实性
+[CoRest](papers/arxiv-2612.02445.md)（GO-E，Bridge + Boundary refinement）在训练期以VGGT指导跨视角特征检索，推理仍依赖OmniGlue选参考但不运行VGGT。Table4 DL3DV 50%合成模糊 attention+FFN→几何训练18.87→19.04 dB，显式在线VGGT几乎无增益；Table6生成参考复用PSNR略升、LPIPS略差。对应能力可部分转入训练期，参考相关性与观测真实性仍是独立控制变量。与AnyStitch、华为多参考SR互补，不是直接继承。参见[非配准导引恢复](surveys/unaligned-guided-restoration.md)；真实跨相机/运动及成本待验，单图方案不改。
+
+### T04/T06/X01｜早退筛选与最终验收分离（2026-12-03 backfill）
+[LiveSeed](papers/arxiv-2612.00114.md) 将同prompt的seed排序移至扩散早期注意力，和ABSS竞争。等成本完成两候选再用PickScore仍不弱；不适用于所有attention或少步架构，不证明真实恢复事实保真。作为[评价与候选验证](surveys/artifact-grounded-reward-and-verification.md)的可选预算层，不改变最终独立验收。官方11-18代码提交存在、首次公开时间待核，非确定新通知。
+
+
 | ID | 长期问题，而不是方法名称 | 要持续区分的竞争路线 | 快速回忆句 |
 |---|---|---|---|
 | T01 采集与成像物理 | 什么信息应在采集时保住，哪些损失无法靠渲染补回？ | 固定/自适应采集；单帧/多帧；人眼渲染与机器任务；独立与后端条件化控制 | 先问测到了什么，再问能把图调成什么 |
