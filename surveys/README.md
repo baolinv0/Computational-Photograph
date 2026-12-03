@@ -53,6 +53,14 @@
 
 ## 专题
 
+### 2026-12-03｜3 New：尺度匹配、clean latent预测、邻帧物理证据
+
+- [高分辨率恢复/生成/编辑](high-resolution-restoration-generation-editing.md)：ScaleSR（T03/X01）内部尺度匹配滑窗，无VAE整图一步，GO-E；4K配对主要合成。
+- [高效生成恢复](efficient-generative-restoration.md)：XSR（T03）渐进v→x与一步蒸馏，PROBE；结构和监督变化未纯隔离。
+- [无GT IQA](low-light-iqa-and-gt-validity.md)：ACE-D（T04）相对传递率/SURE/coverage，PROBE；模拟手术视频，真实与跨域待验。
+- [本轮检索与归档回执](../archive/PAPER_WATCH_2026-12-03_daily.md)。均12-01 v1、12-02公告；非独立复现。
+
+
 | 稳定问题 / 系统位置 | Canonical living survey | 变化与状态 |
 |---|---|---|
 | T03/X01，连接T02/T04/T05：大画布上如何协调观测、先验、全局关系与完整成本？ | [高分辨率恢复、生成与编辑](high-resolution-restoration-generation-editing.md) · [历史索引](high-resolution-evidence-index.md) · [系统证据](high-resolution-systems-evidence.md) · [分类审计](high-resolution-survey-audit.md) | 2026-12-02 用户专项历史综合；v0.2现状→四种典型架构＋八维属性→并行历史；参数/成本与同协议质量表、六篇survey组织审计；历史补核/纠错，非新通知 |
