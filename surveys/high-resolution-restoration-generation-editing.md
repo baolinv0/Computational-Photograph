@@ -24,6 +24,21 @@
 
 ## 代表系统与性能
 
+### 2026-12-03｜像素整图路线：对齐训练尺度而非压缩空间
+
+[ScaleSR](../papers/arxiv-2612.01466.md)（2026-12-01 v1；GO-E，New route / Boundary refinement）为昨天的空间计算图增加一个竞争分支：**无VAE的patchified pixel DiT＋逐token内移滑窗＋窗口匹配噪声尺度条件**。不是将独立tile输出拼起来，也不要求以4K全图微调。
+
+| 方案 | 空间表示与交互 | 训练/控制 | 证据与边界 |
+|---|---|---|---|
+| OP4KSR（历史锚点） | F16 VAE+P2，整图latent全局 | 高清微调、格纹抑制 | 压缩损失；与ScaleSR未做同协议公平横比 |
+| Kandinsky 2（历史锚点） | latent独立tile+重叠融合 | 每块一步，编译 | 局部执行重复，跨块信息有限 |
+| ScaleSR（New） | 32px/token；16×16 token滑窗；整图一次执行，无VAE | 512²重叠views训练；noise-scale取窗口值；频带局部输出gate | 8.17B生成器（完整预训练骨干17.5B），A100 80GB BF16 4096² 3.11s，10,240² 21.2s；不含磁盘和加载；配对4K为合成，未验证全局身份/文字真实 |
+
+作者同模型的非重叠tile 4.96s，有边缘错误；重叠融合相对非重叠5.3× runtime、3.5× FLOPs。Table3 SLR 24.35→完整24.57dB，MUSIQ39.95→41.40；Syn4K-50完整DISTS.2346劣于ODTSR .1808，故核心增量不是普遍保真SOTA。VOSR-s1 11.7s（同文A100 FP16）；不与其他文献的H20/H100时间直接排序。原文 Appendix I 明确采用 [FreeSwim](https://arxiv.org/abs/2511.14712) 的内移滑窗；[PixRestore](https://arxiv.org/abs/2608.16793) 已有无VAE像素恢复，不把pixel称新思想。原文 [v1](https://arxiv.org/html/2612.01466v1) §3–4/Table S1/H/I。
+
+在线：LQ上采样→像素patch/token→尺度匹配窗口attention→一次clean pixel预测→局部频带步长融合→颜色对齐。离线：512²重叠views配对→低频重建/感知/对抗/一致性及步长监督→LoRA+gate；无Agent。保留压缩整图与独立tile基线，优先试同一patch放入不同尺度画布，单独开关窗口/条件，判断局部质量是否稳定。旧图v0.3是截至12-02的快照，本段是补充，不把旧图冒充已含新节点。下一次图修订应在“空间计算”轴增加像素整图+内部局部attention，非新互斥类别。
+
+
 ### 怎样读模型大小和运行时间
 
 **B/M 表示十亿/百万参数；KB、GB、GiB 是文件或内存单位。主干参数、全系统参数、可训练参数、权重存储和峰值显存分别记账。** 例如“9B 主干”不含文字编码器和 VAE；“54.9 KB INT8 文件”不是 54.9 K 参数；LoRA rank 不能直接换成完整模型大小。未核到的数字写“未披露”，不按模型名字猜测。
