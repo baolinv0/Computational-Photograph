@@ -70,6 +70,19 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 **系统回忆**：离线源图+候选+指令+保真标签→匹配crop/双视野teacher→校准与梯度选择→学生reward；在线源图+候选+指令→保真评分，同时独立检验目标完成；Agent固定候选池→验收/拒绝/回滚（设计假设）。成本需区分教师训练/学生推理/RL editor训练；未核手机部署。行动：不替换既有Judge；最小实验固定候选池和模型，比较直接评分与crop+指令rubric，以真实人工偏好和局部事实标注作独立验收，同时记录 no-op 假阳性。
 原始依据：https://arxiv.org/html/2611.34446v1 (§3–4, Tables1–3)；CheckDistill、EditReward-Compass 本次原摘要核验，未重新核全文。
 
+## 2026-12-03｜把候选判断提前到去噪过程（LiveSeed；首次公开边界待定，backfill）
+
+[LiveSeed](../papers/arxiv-2612.00114.md)（PROBE，T04主/T06,X01；Bridge + Boundary refinement）把选择位置由最终RGB移到生成内部。历史前序[ABSS](https://arxiv.org/abs/2605.19532)（2026-05-19，原始摘要）已用核心词cross-attention筛seed；LiveSeed改用self/joint attention entropy与同prompt候选池校准。与Lost in Read-out共享“已有表示中读出信号”抽象，不是继承；AutoRef等完整候选验收仍必要。
+
+| 路线 | 可用证据与动作 | 成本/风险 |
+|---|---|---|
+| 完整生成后Judge | 源图/指令/候选RGB→验收 | 成本高但可以检查局部事实 |
+| ABSS早退 | prompt核心token注意力→筛seed | 需词提取；非保真判断 |
+| LiveSeed | early self/joint attention entropy→同prompt排序→剪枝 | 各backbone离线校准，不需线上外部judge；计数/细属性失效 |
+| 级联（设计假设） | 早退筛结构失败→幸存完整输出→独立事实Judge | 必须测好候选误剪，不能假定省算即提升质量 |
+
+原文§4.1：同seed 54个held-out单元42个超ABSS（8显著）；§4.3 N=10人评偏好+0.12 z（CI .03–.21），首选12.4% vs random10%。§5明确反例：等预算生成2张完整图再用PickScore，未见指标全部持平或优于本法；无softmax SANA不适用，四步Turbo收益有限。**旧→新**：评价器不一定等到完整图像；但早期结构分数不能替代事实、属性、身份或保真检查。选择性≠可达性，缩减候选完成数也可能降低可发现性。离线同prompt全池+偏好拟合；在线候选并行部分去噪→剪枝→完成；Agent可选用作预算路由，最终独立验收。最小实验同seed/墙钟固定真IR候选全集，测试好候选误剪率、硬失败召回率和同预算完整两图+Judge对照。不改变现有评价或执行方案。v1原文 https://arxiv.org/html/2612.00114v1 ；官方repo有11-18/21历史提交，未确认当时是否公开，因此本次不把它当确定新作推送。
+
 ## 完整方案
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
 **在线**：视频/原始prompt → artifact list→score→候选选择或提示修正；可训练生成器，但论文图像/视频推理与训练费用需分别统计。
