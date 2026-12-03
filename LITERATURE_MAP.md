@@ -196,6 +196,11 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T03｜可信恢复、生成式 SR 与高分辨率
 
+#### 2026-12-03｜T03/X01：像素整图尺度外推与预测变量
+
+[ScaleSR](papers/arxiv-2612.01466.md)（GO-E）补充压缩整图/独立tile的竞争组合：无VAE像素patchified DiT，内移滑窗和noise-scale一起匹配512²训练尺度，一次整图恢复；同文A100 4096² 3.11s，非手机或全面保真SOTA。[XSR](papers/arxiv-2612.00983.md)（PROBE）将速度预测逐步转clean latent再蒸馏一步，配对保真改善；all-v对照仍同时改变head/LoRA。两个工作分别改变空间执行与训练目标，不合并成已验证系统。参见[高分辨率专题](surveys/high-resolution-restoration-generation-editing.md)与[少步专题](surveys/efficient-generative-restoration.md)。保持真实观测优先、生成保真与自然度分开的旧判断。
+
+
 **2026-12-02｜4K技术演进历史综合（backfill，非新通知）。** 新建稳定问题页[高分辨率恢复、生成与编辑](surveys/high-resolution-restoration-generation-editing.md)，并接入既有高效恢复与CameraPaper编辑专题。旧判断“高分辨率主要靠分块跑起来”→OP4KSR压缩整图、MagnifiQ渐进全图、Kandinsky逐块一步与Qwen-HD历史上下文→v0.1先归纳五种空间组合；v0.2纠正其混轴，改为**四种非互斥架构＋八维属性**（任务/数据目标/表示/空间执行/信息交互/尺度/调用/控制部署）。压缩、分块、渐进、少步可以共同出现。DetailScale已有11-20卡片，本轮补细节控制边界；FLASH沿用11-06身份纠正题名/代码入口。**不变**：生成细节、偏好与事实真实度分开；编辑有高清源图不代表盲SR有同等信息。少量记忆锚点与完整[证据索引](surveys/high-resolution-evidence-index.md)分别维护，既有专题不被替代。 新版前置现状/模型规模/带条件时延与同协议效果，增加架构及并行历史图；[六篇综述审计](surveys/high-resolution-survey-audit.md)支撑分类修订，[系统附录](surveys/high-resolution-systems-evidence.md)记录参数、辅助模块、权重/显存与checkpoint口径。AnyStitch补几何与历史状态Bridge，仍复用其T01主survey；本次均为supporting evidence/correction。
 
 #### 2026-12-02｜T01/T03/X01：真实多参照覆盖与单步局部残差监督
