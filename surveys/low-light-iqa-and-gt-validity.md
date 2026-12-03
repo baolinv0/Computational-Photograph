@@ -29,6 +29,22 @@
 
 ## 完整评价方案
 
+### 2026-12-03｜邻帧是真实观测，但错位和MTF不同使其不是GT
+
+[ACE-D](../papers/arxiv-2612.02192.md)（2026-12-01 v1，PROBE，Bridge + Counter-evidence）从手术视频引入测量式无GT保真评价：用更清晰的邻帧估计各频带的相对传递率，修正目标帧SURE交叉项，同时结合相干邻帧证据并报告coverage。相对于NR-IQA、warped FR-IQA及学习型LR锚定reward，它利用的是额外真实观测，但仅对有信号的可验证频带成立。
+
+| 评价路线 | 真实依据 | 风险 |
+|---|---|---|
+| NR-IQA | 输出自然性 | 可能偏好新增纹理 |
+| warped FR | 邻帧配准后像素/特征 | residual错位与模糊可能奖励平滑 |
+| LR-anchored LucidNFT（历史锚点） | LR图与学习型一致性 | 训练/评价自参照，单帧信息上限 |
+| ACE-D（New） | SURE+相对传递率+邻帧相干 | 需要额外帧、近似噪声模型、等曝光和重跑恢复器 |
+
+88个视频测试的模拟0.3px模糊，J1对OA-LPIPS+4.6个百分点、对OA-MSE+17.2个百分点（99% cluster CI均不跨零）；0.6px Table2目标SURE.652→仅反卷积校正.868→完整.870，主要增益不来自融合权重。398真实target的平滑反例：warped MSE 57–75%判改善，ACE-D 0%，无真实GT不能证明所有判定正确。曝光变动10%引入.05–.08相对传递偏差，手术域外/手机无证据。原文 [v1](https://arxiv.org/html/2612.02192v1) §4/6/7。
+
+方案补充：离线固定候选+合成GT模拟校准保真pairwise与coverage；在线可重复执行器+短视频→质量候选、扰动重跑、相对传递校正→保真排序与拒判/覆盖率→独立偏好维度；Agent可选用，但未证实改进候选选择。最小判别先比较target SURE与仅传递校正对平滑/假纹理hard negatives的排序，不先实现完整复杂融合。单帧或闭源API只返回结果时保留原评价方法；不要为引入此评分重构当前系统。
+
+
 数据来源/目标定义 → 数据泄漏与 GT 风格审计 → 固定无 oracle 评测 → 多维 FR/NR/Color/Localization/Preference 评价 → 针对执行器候选池测 pairwise winner accuracy、reversal 和稳定性 → 保留重要失败例。
 
 校准与测试必须分离；有 GT 的 VHA/FR metrics 不能直接转为真实无 GT 部署评分器。
