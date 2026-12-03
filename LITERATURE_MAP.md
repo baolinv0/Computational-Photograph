@@ -260,6 +260,11 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T04｜IQA、Reward 与偏好决策
 
+#### 2026-12-03｜T04/T01/T03：无GT邻帧保真评价的物理可辨识性
+
+[ACE-D](papers/arxiv-2612.02192.md)（PROBE）以相对频带传递率校正目标帧SURE、邻帧相干证据与coverage区别于直接warp比较；作者测试的主收益来自传递校正，复杂融合贡献小。模拟手术视频确认排序改善，真实无GT不等同独立真实性验证，要求可重跑恢复器、近似等曝光及可用邻帧。连接[无GT IQA专题](surveys/low-light-iqa-and-gt-validity.md)；不以新评价研究推断任一Agent瓶颈。
+
+
 **2026-11-30｜历史证据补齐（非新通知）**：[Multidimensional Observer Model](papers/arxiv-2609.38487.md) v1/v2 原文对比：冻结 CORnet-S Multi 下 BAPPS/PieAPP/NIGHTS 饱和维数分别 3/9/96；v2 新增 Deep-Ranking 同为 96（Appendix D），支持旧有任务相关感知空间假设；同作者证据非独立复现。v2 §6 明确协方差是模型噪声，不能直接当人类不确定性。该参考比较路线与 LPIPS/PieAPP、DreamSim、BT 并列；评价接口仍须分感知距离、指令事实和候选选择，不从二维 BAPPS demo 推出普适两轴。在线有参考→分布距离→选择概率；离线三元组人类偏好拟合；不替换无参考 IQA / Judge。见[评价专题](surveys/artifact-grounded-reward-and-verification.md)。GO-E / Supporting evidence，不改变原结论。
 
 **2026-11-19｜判断失败的层次：质量表示 vs 输出读出（GO-E，New route + Boundary refinement）**。[Lost in Read-out](papers/arxiv-2611.22564.md) 用冻结 VLM 的多层 linear probe 检查单图质量信息是否存在，发现部分模型虽然 hidden states 含有 MOS 信息，最终 good-vs-poor 文本回答仍与人评不一致；对最后语言层单 neuron closed-form read-out 校准在部分数据改善相关性，但有 prompt/输出格式与文本语义副作用。与 Q-Align 训练式 IQA、EditJudge-Bench 指令事实审计、TrustUIQA metric hacking 是不同评价合同，**不是已证通用好 Judge**。离线 MOS→probe/readout 拟合与跨域审计；在线图像→VLM→已校准答案→独立图像事实与人类偏好验证，Agent 仅潜在使用者。**不变**：可达性、搜索发现性、可选择性独立，不能仅凭此论文改用某个 judge。详见[评价证据与可靠性 living survey](surveys/artifact-grounded-reward-and-verification.md)。
