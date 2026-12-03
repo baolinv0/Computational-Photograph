@@ -53,6 +53,12 @@
 
 ## 专题
 
+### 2026-12-03 补充｜同场景参考可靠性与候选早退
+- [非配准导引恢复](unaligned-guided-restoration.md)：CoRest（T03/T01）训练期几何指导、在线匹配，GO-E；生成历史复用有指标权衡。
+- [评价与候选验证](artifact-grounded-reward-and-verification.md)：LiveSeed（T04/T06）早期attention熵与同prompt校准，PROBE；首次公开日期未闭环，backfill非新增通知。
+- [补充核验记录](../archive/PAPER_WATCH_2026-12-03_supplement.md)。
+
+
 ### 2026-12-03｜3 New：尺度匹配、clean latent预测、邻帧物理证据
 
 - [高分辨率恢复/生成/编辑](high-resolution-restoration-generation-editing.md)：ScaleSR（T03/X01）内部尺度匹配滑窗，无VAE整图一步，GO-E；4K配对主要合成。
