@@ -30,6 +30,23 @@
 
 ## 路线地图
 
+### 2026-12-03｜预测目标、少步训练、尺度外推是三个变量
+
+[XSR](../papers/arxiv-2612.00983.md)（2026-12-01 v1，PROBE，Boundary refinement + Bridge）将预训练SD3.5的v-prediction逐步换为clean latent x-prediction，再以分布匹配和配对重建蒸馏为一步。源自 [JiT](https://arxiv.org/abs/2511.13720) 的直接预测思想，不是像素域模型。
+
+| 竞争路线 | 训练目标/机制 | 边界 |
+|---|---|---|
+| OSEDiff（历史锚点） | LQ latent起点、配对重建+VSD | 分布正则与真实结构不等同 |
+| OTTER（12-02锚点） | 图内残差非参数漂移、高频监督、无教师 | 仍需配对及辅助计算 |
+| XSR（New） | 先转换输出head/LoRA，后一步蒸馏 | all-v对照有收益，但head/LoRA也变化 |
+| PixRestore（历史摘要） | 无VAE、视觉特征可靠性、直接pixel flow | 不是同骨干的x/v纯变量比较 |
+| ScaleSR（New，空间主专题） | 无VAE内部滑窗及训练尺度条件，频带步长 | 解决4K尺度外推而非验证x/v纯因果 |
+
+XSR DRealSR同预算55k progressive vs abrupt PSNR27.00 vs26.66、LPIPS .2129 vs .2776；Stage2 50步27.63/.2047，直接1步25.37/.3051，Stage3 1步28.73/.1746。主张不能单归因x-prediction，Stage3也改变输入起点/损失；Appendix D all-v同训练计划但结构不同。512²计时.273s A100，不是4K。原文 [v1](https://arxiv.org/html/2612.00983v1) Table2/Appendix D。
+
+在线LR→编码/条件→单步x头→VAE；离线配对适配→逐步换head→蒸馏。保持普通回归、v-head同容量/同训练预算与既有一步执行器对照；不自动切换当前系统。新增待验证项：同head容量与loss重参数化下，x目标是否仍独立改善真实细节。空间尺度竞争见[4K主专题](high-resolution-restoration-generation-editing.md)。
+
+
 ```text
 低光观测（LQ）
   ├─ 判别式一步映射：Retinexformer / HVI-CIDNet / Multinex
