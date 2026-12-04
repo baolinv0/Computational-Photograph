@@ -132,6 +132,7 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 ### T01｜采集与成像物理
 
 **2026-12-04｜任务条件化采集选择（Boundary/Counter-evidence）**：[ES-Suite](papers/arxiv-2612.03112.md) 将同场景多设置、冻结后端、GT oracle、实际采集成本纳入统一测量。当前预测可靠性≠下一次采集的选择效用；在定位/grounding，confidence 的正确性判别优于像素熵却未改善平均选帧。保留传统 AE 基线，分开 oracle ceiling、selector regret 和完整成本。[专题](surveys/task-conditioned-capture-selection.md)；不将机器视觉结论外推人类摄影或联合3A。
+研究路线补齐（2026-12-04，历史整理）：传统AE／Neural AE CVPR21（离线任务监督）／Neural Exposure Fusion CVPR24（多曝光特征利用）／ImageNet-ES CVPR24（受控采集基准）／Lens ICLR25（冻结模型在线适配）／PercepT 2026（中间特征评分，摘要级）与ES-Suite（效用和成本审计）。这些是并行路线与部分同组延续，不构成线性继承或独立共识。动作条件化价值预测是待验证方向；完整路线图、比较及最小实验见上述专题。
 
 
 **2026-11-24：目标相关重建。** [Dem2TA](papers/arxiv-2611.27209.md) 在 SegDem 预训练基础上，用 reconstruction+语义/任务表征对齐适配 Demosaic，再冻结前端优化局部渲染。Table4 IoU 联合无对齐77.379→对齐80.023；两阶段与同时训练仅0.105差。小模型PSNR下降、任务IoU增加，说明指标不等价，不说明下降PSNR导致提升。新增独立[任务导向 RAW ISP](surveys/task-oriented-raw-isp.md) 路线，与人眼照片目标分离；保留固定重建强基线。
