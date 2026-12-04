@@ -160,3 +160,16 @@
 
 - 2026-12-02 [数据合成](imaging-training-data-synthesis.md)：Dark-Zero学习进展驱动的动态合成；[多参考控制](multi-reference-executable-scene-control.md)：AnyStitch历史补录、空间坐标与视觉证据的分离。
 
+
+## 长期维护入口（动态路由，2026-12-04）
+以下为现有专题的按问题导航，不替代原有历史记录，不是白名单。Paper Watch 按本索引、总图和 CameraPaper 最新索引发现全部 canonical survey；新专题自动纳入。
+| 主题 | 主要专题入口 |
+|---|---|
+| T01 采集与成像物理 | [Capture Map](task-conditioned-capture-selection.md) · [任务导向 RAW ISP](task-oriented-raw-isp.md) · [场景条件 ISP](scene-conditioned-neural-isp.md) · [低光 RAW/AWB](low-light-raw-awb-illumination.md) · [HDR采集协同（CameraPaper）](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/capture-3a/capture-quality-co-design.md) · [HDR数据分类](../HDR/HDR_Data_Taxonomy.md) |
+| T02 影调颜色与编辑 | [摄影属性与编辑器](photo-attribute-targets-and-editor-control.md) · [盲逆影调](blind-video-inverse-tone-mapping.md) · [HDR表示](vae-aware-hdr-representation.md) · [动态重照明](lighting-conditioned-portrait-video-relighting.md) · [物体光影](object-scene-composition-and-relighting.md) · [选择性视觉类比](selective-visual-analogy-transfer.md) · [编辑器几何训练](editor-understanding-and-geometry-training.md) · [一步编辑](one-step-inversion-free-editing.md) |
+| T03 可信恢复 | [高分辨率 Map](high-resolution-restoration-generation-editing.md)（[证据索引](high-resolution-evidence-index.md)、[系统证据](high-resolution-systems-evidence.md)、[分类审计](high-resolution-survey-audit.md)为附属页）· [统一恢复](universal-restoration-degradation-routing.md) · [非配准引导](unaligned-guided-restoration.md) · [生成参考](generated-reference-guided-low-light-restoration.md) · [测量一致性](measurement-consistent-generative-inverse-problems.md) · [文字保真](scene-text-faithfulness-and-reasoning.md) · [光度保真](photometric-fidelity-and-cross-filter-super-resolution.md) · [低光RAW渲染](low-light-raw-neural-rendering.md) |
+| T04 评价与偏好 | [IQA Map](artifact-grounded-reward-and-verification.md) · [低光IQA与GT](low-light-iqa-and-gt-validity.md) · [个性化审美](personalized-aesthetic-preference-and-rendering.md) · [显示观看条件](display-viewing-conditioned-visual-quality.md) · [LR约束偏好优化](lr-anchored-real-isr-preference-optimization.md) |
+| T05 数据与PGT | [成像训练数据合成](imaging-training-data-synthesis.md) · [无干净GT恢复](noisy-measurements-to-clean-generators.md) · [HDR数据与PGT](../HDR/HDR_Dataset_References_and_PGT.md) |
+| T06 Agent与控制 | [AgenticIR（CameraPaper唯一主综述）](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) · [多参考控制/AUTOREF](multi-reference-executable-scene-control.md) · [多轮编辑保真](multi-turn-editing-preservation.md) · [选择性恢复与任务效用](selective-task-aware-restoration.md) |
+| X01 效率与部署 | [高效生成恢复](efficient-generative-restoration.md) · [移动ISP与端侧效率](mobile-isp-and-event-hdr-efficiency.md) · [扩散缓存预测](diffusion-inference-caching-forecasting.md) |
+跨主题连接以具体论文贡献为准；本表是导航归组而非排他分类。未在表中列出的专题仍由动态索引纳入。维护要求见 [执行协议](../archive/PAPER_WATCH_V3.md)。此次只整理入口与规则，不声称重新核验历史文献。
