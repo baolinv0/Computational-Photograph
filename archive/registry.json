@@ -6975,10 +6975,14 @@
         }
       ],
       "sync": {
-        "github": "written_pending_readback",
-        "alphaxiv": "membership_preexisting_pending_verification",
+        "github": "verified_written",
+        "github_content_commit": "1ca5ed51538e33d078a64f65e877514c18fc85ac",
+        "github_checked_on": "2026-12-04",
+        "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Raw",
-        "notion": "pending"
+        "alphaxiv_checked_on": "2026-12-04",
+        "notion": "hub_indexed_verified",
+        "notion_checked_on": "2026-12-04"
       }
     },
     {
@@ -7029,10 +7033,14 @@
         }
       ],
       "sync": {
-        "github": "written_pending_readback",
-        "alphaxiv": "pending_save",
+        "github": "verified_written",
+        "github_content_commit": "1ca5ed51538e33d078a64f65e877514c18fc85ac",
+        "github_checked_on": "2026-12-04",
+        "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
-        "notion": "pending"
+        "alphaxiv_checked_on": "2026-12-04",
+        "notion": "hub_indexed_verified",
+        "notion_checked_on": "2026-12-04"
       }
     },
     {
@@ -7082,10 +7090,14 @@
         }
       ],
       "sync": {
-        "github": "written_pending_readback",
-        "alphaxiv": "pending_save",
+        "github": "verified_written",
+        "github_content_commit": "1ca5ed51538e33d078a64f65e877514c18fc85ac",
+        "github_checked_on": "2026-12-04",
+        "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA",
-        "notion": "pending"
+        "alphaxiv_checked_on": "2026-12-04",
+        "notion": "hub_indexed_verified",
+        "notion_checked_on": "2026-12-04"
       }
     },
     {
@@ -7134,10 +7146,14 @@
         }
       ],
       "sync": {
-        "github": "written_pending_readback",
-        "alphaxiv": "pending_save",
+        "github": "verified_written",
+        "github_content_commit": "1ca5ed51538e33d078a64f65e877514c18fc85ac",
+        "github_checked_on": "2026-12-04",
+        "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA",
-        "notion": "pending"
+        "alphaxiv_checked_on": "2026-12-04",
+        "notion": "hub_indexed_verified",
+        "notion_checked_on": "2026-12-04"
       }
     },
     {
@@ -7187,10 +7203,14 @@
         }
       ],
       "sync": {
-        "github": "written_pending_readback",
-        "alphaxiv": "pending_save",
+        "github": "verified_written",
+        "github_content_commit": "1ca5ed51538e33d078a64f65e877514c18fc85ac",
+        "github_checked_on": "2026-12-04",
+        "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
-        "notion": "pending"
+        "alphaxiv_checked_on": "2026-12-04",
+        "notion": "hub_indexed_verified",
+        "notion_checked_on": "2026-12-04"
       }
     },
     {
@@ -7241,10 +7261,14 @@
         }
       ],
       "sync": {
-        "github": "existing_content_verified_pending_registry_readback",
-        "alphaxiv": "pending_membership_verification",
+        "github": "verified_written",
+        "github_content_commit": "1ca5ed51538e33d078a64f65e877514c18fc85ac",
+        "github_checked_on": "2026-12-04",
+        "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "notion": "pending"
+        "alphaxiv_checked_on": "2026-12-04",
+        "notion": "hub_indexed_verified",
+        "notion_checked_on": "2026-12-04"
       }
     },
     {
@@ -7423,7 +7447,7 @@
       }
     }
   ],
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-04T09:52:00+08:00",
   "records": [
     {
       "id": "arxiv-2611.24805",
