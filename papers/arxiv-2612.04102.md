@@ -1,6 +1,6 @@
 # Closer from Afar: Tackling Texture Smearing in Realistic Portrait Restoration
 ID arxiv-2612.04102 | Jue Gong, Zihan Zhou, Kaidi Chen, Jingkai Wang, Zheng Chen, Yulun Zhang (SJTU)
-earliest_public_verified 2026-12-02 (arXiv v1, announced 12-03); first_covered 2026-12-04; checked_on 2026-12-04; source_version v1; selected_sections_checked; no independent replication.
+earliest_public_verified 2026-12-03 (official public announcement; arXiv v1 submitted 2026-12-02; earlier disclosure not exhaustive); first_covered 2026-12-04; checked_on 2026-12-04; source_version v1; selected_sections_checked; no independent replication.
 T05 main, T03/T04/T01 links | data/training/executor/evaluation | Boundary refinement + Engineering maturity | GO-E | decision_key restoration-as-degradation
 目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据边界](#证据边界) · [References](#references)
 ## 快速回忆
