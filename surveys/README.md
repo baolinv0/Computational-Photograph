@@ -51,7 +51,9 @@
 | X01/T03 | [移动 ISP 与 DiT 真实硬件成本](mobile-isp-and-event-hdr-efficiency.md) | dit.xpu：异构 NPU/GPU 静态 sparse+anchors；denoising E2E 与全产品 pipeline 不同；GO-E |
 | T04/T02 | [HDR 显示与观看条件评价](display-viewing-conditioned-visual-quality.md) | HDR-VDC **2024 QoMEX→2026 arXiv 实质扩展**：新的是 35 VQA 指标/PU21+PPS 的比较和失败边界，原数据非新作；GO-E Update |
 
-## 2026-12-04｜两条独立路线
+## 2026-12-04｜三条独立路线
+
+- T01：[任务条件化采集选择](task-conditioned-capture-selection.md) — ES-Suite，多任务、匹配采集和真实成本，置信度≠采集效用；与 CameraPaper HDR 采集专题互补。
 - [成像训练数据合成](imaging-training-data-synthesis.md)：CloserFace（GO-E）加入已有恢复算子的输入退化合同，真实设备显示器重拍的配对边界。
 - [选择性恢复与任务效用](selective-task-aware-restoration.md)：DriftIR（PROBE）同次轨迹稳定性驱动空间提交，非最终Judge或全网稀疏计算。
 - [本轮检索记录](../archive/PAPER_WATCH_2026-12-04_daily.md)。
