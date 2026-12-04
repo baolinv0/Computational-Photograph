@@ -587,3 +587,15 @@ v0.1 建立时直接访问上述几篇 arXiv 页面未取得内容，当时没�
 
 **2026-12-02 T05：学习进展驱动数据合成。** [Dark-Zero](papers/arxiv-2611.41583.md) 固定物理退化算子池、动态学习顺序与强度；同DarkIR三seed LOL 22.84 vs uniform21.76、冻结策略22.05dB，训练同对收益≠真实域泛化，PPO必要性未证。与RawMoment的数据物理真实性路线互补。见[数据合成专题](surveys/imaging-training-data-synthesis.md)。历史补录 [AnyStitch](papers/arxiv-2611.37898.md)（非新通知）：2025生成拼接与PIS3R已有前序，GT几何消融13.71→20.72→21.39dB，HPRoPE净增量仅+0.67，2K约5min、动态仍错。见[多参考专题](surveys/multi-reference-executable-scene-control.md)。
 
+
+
+#### 2026-12-04｜T01/T03/T04/T06：测量约束、开放集安全与连接误差
+
+- [CodedHDR](papers/arxiv-2612.00855.md)（GO-E）把双曝光SME RAW、噪声/饱和likelihood与冻结扩散先验组合；真实IMX378数据可跑，但4090仍需24秒至4分钟/帧。技术决策是优先设计测量，再压缩求解器。
+- [JDD-PRO](papers/arxiv-2612.01004.md)（Update/GO-E）把JDD从固定去噪点改为亮度噪声保留、色度噪声压制的连续控制；本周新增公开代码/数据，不重标为新研究。端侧sensor-to-display成本和自动ω仍缺。
+- [Manufactured Matches](papers/arxiv-2612.01644.md)（GO-E/Counter-evidence）证明参考引导修复会在开放集识别制造候选身份；恢复前端必须用陌生人FPIR验收，多帧真实观测与单图生成细节分开。
+- [PercepT](papers/arxiv-2612.03111.md)（PROBE）把IQA定义成目标模型在物理capture shift下的可识别性；早期特征有门控信号，但RAW/ISP、检测和端侧收益尚未证。
+- [CALICO](papers/arxiv-2612.03945.md)（GO-E/Bridge）校准异构世界模型连接残差，解释搜索为何放大局部小误差；对影像Agent是可迁移机制，不是直接相机证据。
+- [ScaleSR](papers/arxiv-2612.01466.md)既有正文与专题已于12-03建立，本轮仅补registry与周快照，不重复正文。
+
+周度入口：[Recent_Papers_2026-12-04.md](Recent_Papers_2026-12-04.md)。
