@@ -3,7 +3,7 @@
   "updated_on": "2026-12-04",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -7245,6 +7245,114 @@
         "alphaxiv": "pending_membership_verification",
         "alphaxiv_folder": "Restoration",
         "notion": "pending"
+      }
+    },
+    {
+      "id": "arxiv-2612.04102",
+      "title": "Closer from Afar: Tackling Texture Smearing in Realistic Portrait Restoration",
+      "authors": "Jue Gong; Zihan Zhou; Kaidi Chen; Jingkai Wang; Zheng Chen; Yulun Zhang",
+      "aliases": [
+        "CloserFace"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T05",
+      "secondary_themes": [
+        "T03",
+        "T04",
+        "T01"
+      ],
+      "system_roles": [
+        "data",
+        "training",
+        "execution",
+        "evaluation"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "data contract and cross-device paired evaluation",
+      "source": "https://arxiv.org/abs/2612.04102v1",
+      "earliest_public_verified": "2026-12-02",
+      "earliest_source": "arXiv v1 submission; 2026-12-03 public new listing; earlier evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-02",
+      "source_version": "v1",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.04102.md",
+      "canonical_survey": "surveys/imaging-training-data-synthesis.md",
+      "decision_key": "restoration-as-degradation",
+      "decision_boundary": "display recapture not live 3D portrait; identity and RCD not ground truth; no mobile executor deployment",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-04",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-04_daily.md",
+          "note": "First covered after 12-03 official new listing; original methods and tables checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
+      }
+    },
+    {
+      "id": "arxiv-2612.02943",
+      "title": "Trajectory Drift Guides Dynamic Inference for Image Restoration",
+      "authors": "Qi Yu; Hanlin Wu; Xiaohui Sun",
+      "aliases": [
+        "DriftIR"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T06",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "policy"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "PROBE",
+      "value_type": "inference-time spatial budget allocation",
+      "source": "https://arxiv.org/abs/2612.02943v1",
+      "earliest_public_verified": "2026-12-02",
+      "earliest_source": "arXiv v1 submission; 2026-12-03 public new listing; earlier evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-02",
+      "source_version": "v1",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.02943.md",
+      "canonical_survey": "surveys/selective-task-aware-restoration.md",
+      "decision_key": "trajectory-stability-for-local-commit",
+      "decision_boundary": "stable errors possible; full-grid transformer; not one-step opaque executor; no mobile evidence",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-04",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-04_daily.md",
+          "note": "First covered after 12-03 official new listing; original methods and tables checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
       }
     }
   ],
