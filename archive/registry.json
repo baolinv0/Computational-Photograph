@@ -7275,7 +7275,7 @@
       "verdict": "GO-E",
       "value_type": "data contract and cross-device paired evaluation",
       "source": "https://arxiv.org/abs/2612.04102v1",
-      "earliest_public_verified": "2026-12-02",
+      "earliest_public_verified": "2026-12-03",
       "earliest_source": "arXiv v1 submission; 2026-12-03 public new listing; earlier evidence not exhaustive",
       "arxiv_v1_first_submitted": "2026-12-02",
       "source_version": "v1",
@@ -7294,6 +7294,11 @@
           "new_alert": true,
           "brief": "archive/PAPER_WATCH_2026-12-04_daily.md",
           "note": "First covered after 12-03 official new listing; original methods and tables checked."
+        },
+        {
+          "type": "correction",
+          "date": "2026-12-04",
+          "note": "Same-run metadata correction: Dec 2 is v1 submission, Dec 3 is verified public announcement; no change to novelty decision."
         }
       ],
       "sync": {
@@ -7328,7 +7333,7 @@
       "verdict": "PROBE",
       "value_type": "inference-time spatial budget allocation",
       "source": "https://arxiv.org/abs/2612.02943v1",
-      "earliest_public_verified": "2026-12-02",
+      "earliest_public_verified": "2026-12-03",
       "earliest_source": "arXiv v1 submission; 2026-12-03 public new listing; earlier evidence not exhaustive",
       "arxiv_v1_first_submitted": "2026-12-02",
       "source_version": "v1",
@@ -7347,6 +7352,11 @@
           "new_alert": true,
           "brief": "archive/PAPER_WATCH_2026-12-04_daily.md",
           "note": "First covered after 12-03 official new listing; original methods and tables checked."
+        },
+        {
+          "type": "correction",
+          "date": "2026-12-04",
+          "note": "Same-run metadata correction: Dec 2 is v1 submission, Dec 3 is verified public announcement; no change to novelty decision."
         }
       ],
       "sync": {
