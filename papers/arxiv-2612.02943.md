@@ -1,5 +1,5 @@
 # Trajectory Drift Guides Dynamic Inference for Image Restoration
-ID arxiv-2612.02943 | Qi Yu, Hanlin Wu, Xiaohui Sun | earliest_public_verified 2026-12-02 (arXiv v1, announced 12-03); first_covered 2026-12-04; checked_on 2026-12-04; source_version v1; selected_sections_checked; no independent replication.
+ID arxiv-2612.02943 | Qi Yu, Hanlin Wu, Xiaohui Sun | earliest_public_verified 2026-12-03 (official public announcement; arXiv v1 submitted 2026-12-02; earlier disclosure not exhaustive); first_covered 2026-12-04; checked_on 2026-12-04; source_version v1; selected_sections_checked; no independent replication.
 T03 main, T06/T04/X01 links | executor/policy | Boundary refinement + Bridge | PROBE | decision_key trajectory-stability-for-local-commit
 目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据边界](#证据边界) · [References](#references)
 ## 快速回忆
