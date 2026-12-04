@@ -203,6 +203,11 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T03｜可信恢复、生成式 SR 与高分辨率
 
+#### 2026-12-04｜T03/T06/T04：空间提交信号与事后验收分离
+[DriftIR](papers/arxiv-2612.02943.md)（PROBE，Bridge + Boundary refinement）复用同次扩散clean预测轨迹，低漂移token先commit、高漂移重采样；全grid Transformer每轮仍执行。Table2同提交数random21.734→drift22.145dB，oracle22.696，稳定不等于正确。与SGVD区域混合、LiveSeed整候选早退、最终Judge是四个不同位置的控制。见[选择性恢复](surveys/selective-task-aware-restoration.md)，不将其宣称为手机端稀疏计算。
+
+
+
 #### 2026-12-03｜T03/X01：像素整图尺度外推与预测变量
 
 [ScaleSR](papers/arxiv-2612.01466.md)（GO-E）补充压缩整图/独立tile的竞争组合：无VAE像素patchified DiT，内移滑窗和noise-scale一起匹配512²训练尺度，一次整图恢复；同文A100 4096² 3.11s，非手机或全面保真SOTA。[XSR](papers/arxiv-2612.00983.md)（PROBE）将速度预测逐步转clean latent再蒸馏一步，配对保真改善；all-v对照仍同时改变head/LoRA。两个工作分别改变空间执行与训练目标，不合并成已验证系统。参见[高分辨率专题](surveys/high-resolution-restoration-generation-editing.md)与[少步专题](surveys/efficient-generative-restoration.md)。保持真实观测优先、生成保真与自然度分开的旧判断。
