@@ -316,6 +316,11 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T05｜数据与 Pseudo-GT
 
+#### 2026-12-04｜T05/T03：已处理照片的恢复增强退化
+[CloserFace](papers/arxiv-2612.04102.md)（GO-E，Boundary refinement + Engineering maturity）在合成模糊噪声后加入已有恢复器，修正LQ而非改HQ；AfarFace 200源×5手机显示器重拍、HQ色亮校准，非现场真人配对。Table3同提示LPIPS .2493→.1975，固定数据去提示 .1976，主要增量来自数据。与RawMoment的物理时序和Dark-Zero的采样策略互补。保留源真实性与独立评价，见[成像数据合成](surveys/imaging-training-data-synthesis.md)。
+
+
+
 **2026-12-02｜高分辨率图源补齐（Supporting evidence / Bridge，历史回填）。** [4KLSDB](papers/arxiv-2605.24762.md)新增的是规模、源分辨率与清洗组合；与DIV2K/DIV8K及2021 UHD benchmark比较，不能称首次4K数据。原生HQ、放大目标、合成LR、真实LR/HR配对及训练crop分开记录；VINS数据同样区分原生与放大来源。正文插入[高分辨率survey的数据/评价部分](surveys/high-resolution-restoration-generation-editing.md#数据与评价)，不重建PGT总综述。
 **2026-11-21 新增**[ApexFuse无唯一融合GT的生成目标路线](papers/arxiv-2611.25453.md)：真实多模态源→人机筛选生成Pseudo-GT→融合模型；源像素相似约束可能冲突，但不能随意放弃真实热目标/文字结构；[长线survey](surveys/imaging-training-data-synthesis.md)与AesDistill的生成审美目标并列，不宣称共同系统。
 
