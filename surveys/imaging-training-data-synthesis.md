@@ -82,7 +82,11 @@ Table2 Magic8 Pro固定LoFormer训练数据改换，MUSIQ 38.87→43.03；完整
 | 真实手机重拍/配对 | 真实设备处理、经校准HQ | 显示器重拍非3D动态真人；对齐/色调依赖标定 |
 | 恢复增强退化 | 物理退化后通过Real-ESRGAN/SCUNet/LIR/SwinIR，再可选二次压缩等 | 模拟恢复器不必等价每台手机商用链 |
 | 自适应退化采样 | 根据学习进展改分布 | 不能补缺失算子本身 |
-Table3 AfarFace同提示，无恢复算子→有：LPIPS .2493→.1975，ArcFace角28.6155→25.6402；固定数据去双提示 .1976→完整 .1975，收益主要来自数据。200源×5手机的显示屏重拍测试，校准HQ并保留手机LQ；非真实人物现场配对。无ref/有ref RCD 2.62%/4.04%，LPIPS .1975/.1916，提醒指标与身份真实性不同。离线：已知HQ→复合退化与已有恢复→LQ/HQ配对训练；在线：LQ与可选同身份参考→SD2.1 latent一步→RGB；无在线Agent，错参考验收未证。最小实验固定网络和训练预算仅切换restore算子，真实长焦留出设备验证。**判断**：先修数据合同，再评估新执行器；不替换其他RAW或AE目标。原文 https://arxiv.org/html/2612.04102v1 ，OSDFace https://openaccess.thecvf.com/content/CVPR2025/html/Wang_OSDFace_One-Step_Diffusion_Model_for_Face_Restoration_CVPR_2025_paper.html 。DR2前序本轮摘要核验；真实现场、错参考和不同手机处理类型留待补查。
+Table3 AfarFace同提示，无恢复算子→有：LPIPS .2493→.1975，ArcFace角28.6155→25.6402；固定数据去双提示 .1976→完整 .1975，收益主要来自数据。200源×5手机的显示屏重拍测试，校准HQ并保留手机LQ；非真实人物现场配对。无ref/有ref RCD 2.62%/4.04%，LPIPS .1975/.1916，提醒指标与身份真实性不同。离线：已知HQ→复合退化与已有恢复→LQ/HQ配对训练；在线：LQ与可选同身份参考→SD2.1 latent一步→RGB；无在线Agent，错参考验收未证。最小实验固定网络和训练预算仅切换restore算子，真实长焦留出设备验证。**判断**：先修数据合同，再评估新执行器；不替换其他RAW或AE目标。
+
+**可复用配对标定协议（AfarFace，§3.3 / Eq.5–7）**：显示器源图+定位标记+色卡 → 手机长焦重拍 → 几何配准至统一512网格 → 固定LQ，拟合HQ的sRGB仿射与逐通道五阶单调曲线（色卡/低频人像等权）→ 线性RGB平滑局部曝光场（±0.25EV、高光增益限制）→ 校准HQ。适用于固定设备渲染风格下的细节恢复评价，不用于消除待测的AWB/TM/肤色误差；显示器重拍不等于真人辐射GT。参数与复现缺口见[专项方法记录](../papers/arxiv-2612.04102.md#专项方法记录配对标定与皮肤纹理-iqa2026-12-04)。皮肤纹理RCD是配对区域缺失率，不是无参考质量分或真实性指标；评价接口见[伪影与Reward专题](artifact-grounded-reward-and-verification.md)。
+
+原文 https://arxiv.org/html/2612.04102v1 ，OSDFace https://openaccess.thecvf.com/content/CVPR2025/html/Wang_OSDFace_One-Step_Diffusion_Model_for_Face_Restoration_CVPR_2025_paper.html 。DR2前序本轮摘要核验；真实现场、错参考和不同手机处理类型留待补查。
 
 ## 路线地图
 
