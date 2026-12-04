@@ -19,6 +19,17 @@
 
 这些分叉可组合但不是因果继承。路由判断质量与恢复器像素质量必须独立评估。
 
+### 2026-12-04｜区域何时完成生成：轨迹稳定性而非独立Judge
+[DriftIR](../papers/arxiv-2612.02943.md)（PROBE；T03主，T06/T04/X01桥接）新增生成过程内部的决策：同一次内层diffusion采样中，计算连续预测clean latent的归一化差分，低漂移token提交、高漂移保持mask并重新提议；外层全grid Transformer仍每轮计算。MaskGIT(CVPR22)是迭代mask生成前序（本轮官方摘要），连续MAR为机制前序（待精读）。与已有SGVD双proposal差异控制LQ/生成混合是并行路线；与LiveSeed同prompt seed早退的整图预算选择不同；均不等于外部验收。
+| 控制粒度 | 信号 | 动作 |
+|---|---|---|
+| 整图KEEP/RESTORE | 退化和任务效用 | 保留/调用 |
+| SGVD区域混合 | 两次独立随机预测差异 | LQ锚定与生成混合 |
+| DriftIR局部commit | 同次多步clean预测轨迹变化 | commit/remask，已提交不再生成proposal |
+| LiveSeed整候选早退 | early attention entropy | 剪枝seed |
+| 最终验收 | 独立测量/GT/人评 | accept/reject |
+Table2 CelebA-Test同模型/每轮提交数：random 21.734dB/.3128 LPIPS，variance 21.789/.3148，drift22.145/.2939，oracle22.696/.2556；DIV2K-val static18.63→19.38dB，OSEDiff19.95dB。Table3跨DiffBIR/PGDiff也改变autograd开销，不归因为单一信号。低漂移可稳定错误，不能替代独立保真验收，也不等于全网稀疏计算。离线随机mask训练+通道尺度校准；在线LQ→连续latent proposal→漂移→commit/remask→解码→可选独立验收。无外部Agent实证，不适用于不暴露轨迹的黑盒一步模型。最小实验固定checkpoint及proposal数，比较random/variance/drift并测低漂移的真实错误率。保留整图KEEP与最终验收，不改已收窄方案。原文 https://arxiv.org/html/2612.02943v1 ；MaskGIT https://openaccess.thecvf.com/content/CVPR2022/html/Chang_MaskGIT_Masked_Generative_Image_Transformer_CVPR_2022_paper.html 。
+
 ## 问题树
 
 ```text
