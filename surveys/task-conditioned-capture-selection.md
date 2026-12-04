@@ -60,3 +60,24 @@ flowchart TD
 - [ImageNet-ES CVPR24](https://openaccess.thecvf.com/content/CVPR2024/html/Baek_Unexplored_Faces_of_Robustness_and_Out-of-Distribution_Covariate_Shifts_in_Environment_CVPR_2024_paper.html)
 - Lens ICLR25, Adaptive Camera Sensor for Vision Models (原摘要已核，稳定链接待补)
 - Onzon et al., Neural Auto-Exposure for High-Dynamic Range Object Detection, CVPR 2021.
+
+## Capture Map v0.2：长期知识分类与 Paper Watch 联动（2026-12-04）
+本页继续作为 T01 下任务条件化采集的唯一主专题，不替代摄影3A/HDR主专题或IQA Map。分类以稳定问题为轴，论文可跨类链接但正文只维护一次。
+
+| ID | 稳定问题 | 当前路线/锚点 | 持续积累 |
+|---|---|---|---|
+| C1 | 采集目标与任务定义 | 传统AE、Neural AE | 人眼成像/机器视觉目标、任务条件、多目标权衡 |
+| C2 | 场景与观测状态表示 | 统计特征、共享语义特征 | 光照、运动、深度、噪声、饱和、可观测性与时序 |
+| C3 | 采集策略与动作优化 | Neural AE、Lens | 规则、监督、RL、在线搜索、动作价值预测、联合控制 |
+| C4 | 多次观测与后端协同 | Neural Exposure Fusion | 曝光/焦距/焦点等可行观测、融合、ISP与任务协同 |
+| C5 | 采集评价与反馈 | VisiT、PercepT（待深审）、ES-Suite | 当前预测可靠性、动作效用、选择遗憾、oracle；评价机制链接[IQA Map Q5/H1/H2](artifact-grounded-reward-and-verification.md) |
+| CH1 | 横向：数据与因果审计 | ImageNet-ES、ES-Suite | 受控采集、同场景配对、真实标签、跨任务/设备、反证 |
+| CH2 | 横向：效率与部署 | ES-Suite | 真实采集/切换/推理成本、稳定性、动态场景、硬件限制 |
+
+分类不是声称各路线已成熟；C2及联合控制、动作价值预测的独立证据覆盖不足，摄影联合3A仅在与本专题实质相关时交叉连接。已有七路线表及历史证据全部保留。
+
+### 联动规则
+Paper Watch 广覆盖发现→批判评审→canonical card→本专题对应类别的路线、证据、判断与方案更新→LITERATURE_MAP/registry事件及读回回执。凡实质贡献涉及采集目标、状态表示、动作控制、任务相关反馈、多观测协同、数据审计或部署，均检查是否影响本专题；不以AE关键词或作者为唯一条件，也不收录仅把相机作为固定输入的论文。
+每项记录：主类别/交叉类别、稳定子问题、任务目标及定义者、状态与可用信息、可控动作及生效时序、训练监督/在线反馈、策略与执行方式、候选及预算、强基线、实质增量、原文证据与核验级别、成立条件及失败边界、旧判断→新判断、canonical链接。区分可达性/可发现性/可选择性，oracle不等于部署策略，当前质量不等于动作价值，机器任务效用不等于摄影偏好。
+按贡献插入对应路线和横向表，更新必要的系统接口、反例及覆盖缺口；非实质变化不制造突破。历史回填、纠错、支持证据、实质更新分别记账；无合格新作仍静默。跨IQA Map、CameraPaper及其他专题用链接复用正文。每轮保持全主题发现，不新增任务或改变原通知门槛。
+本次为结构与流程维护，未新增论文、未重新核验历史数值；本分类为分析者提出的初始工作结构，随证据修订。
