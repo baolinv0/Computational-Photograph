@@ -7354,6 +7354,63 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration"
       }
+    },
+    {
+      "id": "arxiv-2612.03112",
+      "title": "ES-Suite: A Multi-Task Benchmark and Measurement Study of Environment-Sensor Shifts",
+      "authors": "Eunsu Baek; Hongjun Suh; Woojin Jang; Dayeon Woo; Jinmo Yang; Reeahn Kim; Taesik Gong; Hyung-Sin Kim",
+      "aliases": [
+        "ES-Suite",
+        "ES-Meta"
+      ],
+      "kind": "paper",
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "T06",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "acquisition",
+        "evaluation",
+        "policy",
+        "deployment"
+      ],
+      "map_change": [
+        "Counter-evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "multi-task matched capture benchmark and measured selection cost",
+      "source": "https://arxiv.org/abs/2612.03112v1",
+      "earliest_public_verified": "2026-12-03",
+      "earliest_source": "arXiv v1 submitted Dec 2; public new listing Dec 3; earlier evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-02",
+      "source_version": "v1",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.03112.md",
+      "canonical_survey": "surveys/task-conditioned-capture-selection.md",
+      "decision_key": "prediction-reliability-not-capture-utility",
+      "decision_boundary": "limited physical scenes; frozen downstream machine tasks; GT oracle not policy; no human-photo or 3A joint proof",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-04",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-04_daily.md",
+          "note": "First covered from Dec 3 public listing; original selected sections checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP"
+      }
     }
   ],
   "updated_at": "2026-12-04",
