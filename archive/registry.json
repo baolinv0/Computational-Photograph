@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-03",
+  "updated_on": "2026-12-04",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.",
@@ -6926,9 +6926,329 @@
         "alphaxiv_folder": "IQA",
         "alphaxiv_checked_on": "2026-12-03"
       }
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.01004v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.01004.md",
+      "id": "arxiv-2612.01004",
+      "title": "Not All Noise Is Harmful: Towards Perception-Aware and Controllable Joint RAW Image Denoising and Demosaicing",
+      "authors": "Qianjun Huang; Qingguo Liu; Hui Zeng; Kai Zhang; Jian Yang",
+      "aliases": [
+        "JDD-PRO"
+      ],
+      "topic": "Raw",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T04"
+      ],
+      "system_roles": [
+        "early ISP",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "Material accessibility update",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "value_type": "controllable joint RAW denoising and demosaicing with released test assets",
+      "earliest_public_verified": "2026-11-26",
+      "earliest_source": "accessible OpenReview-linked summary updated 2026-11-26; OpenReview direct page bot-blocked; arXiv v1 submitted 2026-12-01",
+      "arxiv_v1_first_submitted": "2026-12-01",
+      "source_version": "OpenReview/NeurIPS 2026 plus arXiv v1 and current official repository",
+      "decision_key": "continuous_luma_noise_retention_chroma_suppression_joint_raw_jdd",
+      "decision_boundary": "manual omega; real smartphone no-GT scores; no phone end-to-end latency/power; public assets appeared after conference version",
+      "canonical_survey": "LITERATURE_MAP.md",
+      "verification_scope": "full_arxiv_v1_key_tables_appendix_and_official_repo_readme_checked; not_independently_replicated",
+      "events": [
+        {
+          "type": "material_update",
+          "date": "2026-12-04",
+          "new_alert": false,
+          "brief": "Recent_Papers_2026-12-04.md",
+          "note": "Research was already publicly accessible by Nov 26; this week adds arXiv full text, public code, test scripts and four-phone data links."
+        }
+      ],
+      "sync": {
+        "github": "written_pending_readback",
+        "alphaxiv": "membership_preexisting_pending_verification",
+        "alphaxiv_folder": "Raw",
+        "notion": "pending"
+      }
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.00855v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.00855.md",
+      "id": "arxiv-2612.00855",
+      "title": "CodedHDR: Single-Shot HDR from Coded Frames",
+      "authors": "Peiran Li; Rohit Banerjee; Christopher Metzler; Sotiris Nousias; Adithya Pediredla",
+      "aliases": [
+        "CodedHDR"
+      ],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05"
+      ],
+      "system_roles": [
+        "sensor capture",
+        "physical inverse solver",
+        "HDR video"
+      ],
+      "map_change": [
+        "New route",
+        "System-boundary evidence"
+      ],
+      "verdict": "GO-E",
+      "value_type": "commercial SME sensor plus physics-grounded diffusion HDR",
+      "earliest_public_verified": "2026-12-02",
+      "earliest_source": "arXiv v1 submitted 2026-12-01 03:42 UTC; earlier public source search not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-01",
+      "source_version": "v1",
+      "decision_key": "coded_dual_exposure_raw_saturation_bound_diffusion_likelihood",
+      "decision_boundary": "27 real videos lack HDR GT; 24 seconds to 4 minutes per frame on RTX 4090; adjacent frame flow for video",
+      "canonical_survey": "LITERATURE_MAP.md",
+      "verification_scope": "full_arxiv_v1_main_and_supplement_plus_official_code_data_readme_checked; not_independently_replicated",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-04",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-04.md",
+          "note": "New arXiv v1 with runnable code and released IMX378 coded RAW data."
+        }
+      ],
+      "sync": {
+        "github": "written_pending_readback",
+        "alphaxiv": "pending_save",
+        "alphaxiv_folder": "HDR",
+        "notion": "pending"
+      }
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.01644v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.01644.md",
+      "id": "arxiv-2612.01644",
+      "title": "Manufactured Matches: Generative Face Restoration Inflates False Alarms in Open-Set Low-Resolution Recognition",
+      "authors": "Alexander Apartsin; Yehudit Aperstein",
+      "aliases": [
+        "Manufactured Matches"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T03",
+        "T05"
+      ],
+      "system_roles": [
+        "restoration safety evaluation",
+        "identity preservation"
+      ],
+      "map_change": [
+        "Counter-evidence",
+        "New acceptance test"
+      ],
+      "verdict": "GO-E",
+      "value_type": "open-set false-identification evidence against generative pre-restoration",
+      "earliest_public_verified": "2026-12-02",
+      "earliest_source": "arXiv v1 submitted 2026-12-01 12:05 UTC; earlier public source search not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-01",
+      "source_version": "v1",
+      "decision_key": "reference_guided_face_restoration_manufactured_open_set_matches",
+      "decision_boundary": "reference-guided hazard tested on synthetic resolution ladder; two public matchers and one reference restorer; no independent replication",
+      "canonical_survey": "LITERATURE_MAP.md",
+      "verification_scope": "full_arxiv_v1_tables3_6_limitations_and_controls_checked; not_independently_replicated",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-04",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-04.md",
+          "note": "New negative evidence: 6-15x candidate-specific false accepts at a fixed 1% FPIR."
+        }
+      ],
+      "sync": {
+        "github": "written_pending_readback",
+        "alphaxiv": "pending_save",
+        "alphaxiv_folder": "IQA",
+        "notion": "pending"
+      }
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.03111v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.03111.md",
+      "id": "arxiv-2612.03111",
+      "title": "PercepT: Perceptual Uncertainty for Model-Specific Image Quality Estimation under Physical Capture Shifts",
+      "authors": "Eunsu Baek; Keondo Park; Jiyoon Kim; Sojung Kim; Taesik Gong; Hyung-Sin Kim",
+      "aliases": [
+        "PercepT"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T01"
+      ],
+      "system_roles": [
+        "model-specific IQA",
+        "capture selection"
+      ],
+      "map_change": [
+        "New problem framing",
+        "Early-exit signal"
+      ],
+      "verdict": "PROBE",
+      "value_type": "target-model quality under physical capture shifts",
+      "earliest_public_verified": "2026-12-03",
+      "earliest_source": "arXiv v1 submitted 2026-12-02 04:10 UTC; earlier public source search not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-02",
+      "source_version": "v1",
+      "decision_key": "spatial_feature_flatness_model_specific_capture_quality",
+      "decision_boundary": "abstract and selected evidence checked; no RAW, detection, generation or mobile end-to-end evidence; full tables need second pass",
+      "canonical_survey": "LITERATURE_MAP.md",
+      "verification_scope": "arxiv_abstract_and_selected_pdf_pages_checked; no_independent_replication",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-04",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-04.md",
+          "note": "New model-specific IQA framing; retained as PROBE pending full table audit."
+        }
+      ],
+      "sync": {
+        "github": "written_pending_readback",
+        "alphaxiv": "pending_save",
+        "alphaxiv_folder": "IQA",
+        "notion": "pending"
+      }
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-04",
+      "checked_on": "2026-12-04",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.03945v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.03945.md",
+      "id": "arxiv-2612.03945",
+      "title": "CALICO: Why Planning Agents Become Overconfident When Composing Heterogeneous World Models",
+      "authors": "Hengjie Xie; Qiang Chen; Hui Liu; Yi Xu; Hao Guo; Xiu Su; Yi Chen",
+      "aliases": [
+        "CALICO"
+      ],
+      "topic": "Agent",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "X01"
+      ],
+      "system_roles": [
+        "world-model composition",
+        "planning",
+        "risk calibration"
+      ],
+      "map_change": [
+        "New failure model",
+        "Transferable control principle"
+      ],
+      "verdict": "GO-E",
+      "value_type": "pairwise-calibrated connection errors for planning over heterogeneous models",
+      "earliest_public_verified": "2026-12-03",
+      "earliest_source": "arXiv v1 submitted 2026-12-02 14:49 UTC; official code available",
+      "arxiv_v1_first_submitted": "2026-12-02",
+      "source_version": "v1",
+      "decision_key": "pairwise_connection_error_distribution_for_search_over_composed_world_models",
+      "decision_boundary": "not tested on imaging tools or cameras; most tasks author-built; requires pairwise calibration data",
+      "canonical_survey": "LITERATURE_MAP.md",
+      "verification_scope": "full_arxiv_v1_key_tables_and_official_reproduction_readme_checked; not_independently_run",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-04",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-04.md",
+          "note": "New world-model composition failure and runnable two-domain reproduction package."
+        }
+      ],
+      "sync": {
+        "github": "written_pending_readback",
+        "alphaxiv": "pending_save",
+        "alphaxiv_folder": "Agent",
+        "notion": "pending"
+      }
+    },
+    {
+      "kind": "paper",
+      "first_covered": "2026-12-03",
+      "checked_on": "2026-12-04",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.01466v1",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.01466.md",
+      "id": "arxiv-2612.01466",
+      "title": "ScaleSR: Tiling-Free 4K Super-Resolution via Scale-Aligned One-Step Pixel Diffusion",
+      "authors": "Jiangang Wang; Wenqi Ren; Yuning Cui; Shangquan Sun; Xiaochun Cao",
+      "aliases": [
+        "ScaleSR"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01",
+        "T05"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "value_type": "tiling-free pixel-space scale extrapolation",
+      "earliest_public_verified": "2026-12-02",
+      "earliest_source": "arXiv v1 submitted 2026-12-01; 2026-12-02 cs.CV announcement",
+      "arxiv_v1_first_submitted": "2026-12-01",
+      "source_version": "v1",
+      "decision_key": "pixel_dit_shifted_window_noise_scale_tiling_free_4k",
+      "decision_boundary": "8.17B generator on A100; synthetic paired 4K; not universal fidelity SOTA or mobile",
+      "canonical_survey": "surveys/high-resolution-restoration-generation-editing.md",
+      "verification_scope": "existing_card_full_selected_sections_tables_and_appendices; no independent replication",
+      "events": [
+        {
+          "type": "sync_retry",
+          "date": "2026-12-04",
+          "new_alert": false,
+          "brief": "Recent_Papers_2026-12-04.md",
+          "note": "Canonical card and survey were already written on Dec 3; registry entry was missing and is backfilled without renotification."
+        }
+      ],
+      "sync": {
+        "github": "existing_content_verified_pending_registry_readback",
+        "alphaxiv": "pending_membership_verification",
+        "alphaxiv_folder": "Restoration",
+        "notion": "pending"
+      }
     }
   ],
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "records": [
     {
       "id": "arxiv-2611.24805",
