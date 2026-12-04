@@ -15,6 +15,46 @@ ES-Suite v1: 66 模型六任务；36 个实景、15950 次采集；控制重拍�
 离线：同场景受控曝光/增益/光圈网格+任务GT+元数据→固定执行器逐候选评价→oracle诊断/训练或校准策略→独立场景与设备检验。在线：预览与传感器状态→可执行候选及有限采集预算→轻量统计或任务效用预测→一次/多次采集→冻结后端→输出与反馈。Agent 可选的决策层负责停机和预算，不是此论文验证的实现。目标为机器任务表现，不是主观摄影偏好。对照 AE、等预算熵和置信度、oracle；记录真实采集+控制+推理延迟和能耗。失败边界：动态场景、跨相机、跨任务/模型及相机实际生效时延。
 ## 下一步与覆盖缺口
 最小判别：固定候选池和预算、同一后端，比较 AE/entropy/confidence/oracle 并测每任务 regret；不自动扩张 AE–TM 或 3A 方案。Lens 和 Onzon 当前仅摘要级，后续补全文、控制变量公平性；ImageNet-ES、Lens、ES-Suite 同组，需独立研究、真实移动端和动态场景验证。PercepT 同批相关候选未深审。
+## 研究趋势与竞争路线（2026-12-04 专项更新）
+这是问题演进而非单线技术继承。传统AE、任务驱动训练、在线适配、多曝光特征融合均可并行存在；ES-Suite是审计而非控制算法。
+
+```mermaid
+flowchart TD
+ A[传统AE：人工定义图像属性] --> B[任务驱动AE：离线学习采集策略]
+ A --> C[Lens：冻结模型的在线采集选择]
+ B --> D[多曝光任务特征融合：改变后端表示]
+ C --> E[ES-Suite：选择效用、上限、迁移与成本审计]
+ C --> F[PercepT：改进模型相关评分]
+ E -. 未验证研究假设 .-> G[动作条件化效用预测与有限预算控制]
+ F -. 评分仍需决策验证 .-> E
+```
+
+| 路线/历史锚点 | 输入与动作 | 目标/监督 | 在线执行 | 关键限制 |
+|---|---|---|---|---|
+| 传统AE | 预览统计、ROI、曝光/增益 | 亮度、饱和、运动及噪声约束等人工规则 | 闭环控制 | 代理目标与具体后端任务不一致；不可将成熟AE简化为纯均值 |
+| [Neural AE CVPR21](https://light.princeton.edu/publication/neural_auto_exposure/) | 多尺度直方图+共享检测语义特征→下一帧曝光/增益 | HDR模拟LDR传感器、可微ISP、检测损失 | 学习策略预测动作 | 模拟到真实及后端耦合；作者原型不等于手机部署 |
+| [Neural Exposure Fusion CVPR24](https://openaccess.thecvf.com/content/CVPR2024/html/Onzon_Neural_Exposure_Fusion_for_High-Dynamic_Range_Object_Detection_CVPR_2024_paper.html) | 多曝光观测→局部cross-attention融合特征 | 检测损失 | 在特征域融合而非先压缩成显示RGB | 属于多观测利用路线，不是单曝光AE策略；采集/带宽成本不同 |
+| [ImageNet-ES CVPR24](https://openaccess.thecvf.com/content/CVPR2024/html/Baek_Unexplored_Faces_of_Robustness_and_Out-of-Distribution_Covariate_Shifts_in_Environment_CVPR_2024_paper.html) | 环境/传感器受控重拍 | 识别鲁棒性审计 | 数据与评测 | Lens/ES-Suite同组前序，非独立复现 |
+| [Lens ICLR25](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ec14daa5c50745f83fb27f685f8dfc22-Abstract-Conference.html) | 冻结视觉模型、真实候选采集 | VisiT无标签置信度评分 | 在线自适应搜索 | 重复采集、评分有效性、场景变化 |
+| [ES-Suite 2026](../papers/arxiv-2612.03112.md) | 同场景不同设置、多个模型与任务标签 | 实际任务性能与GT辅助oracle | 有限预算测量与选优审计 | 固定焦距/对焦；非联合3A或主观摄影评价 |
+| [PercepT 2026](https://arxiv.org/abs/2612.03111)（待深审） | 冻结分类器中间特征、低通重建 | 空间平坦性预测识别可靠性 | 可早期评分 | 摘要级，跨任务效用、与熵的公平比较及动态采集待核 |
+
+### 判断与趋势
+1. 目标从人定义的亮度属性扩展到后端任务效用，但不是所有摄影任务都应改为机器视觉指标。
+2. 优化位置分为采集策略、后端多曝光特征融合、在线输入适配；它们可互补，不能以不同硬件/观测预算的数字直接排名。
+3. 评分从最终置信度向中间特征诊断扩展；预测正确性与采集动作排序是不同目标。ES-Suite的反证只在其协议下成立，PercepT并非已经解决多任务选择。
+4. 研究正在显式衡量候选可达上限、选择遗憾与系统成本。这是上述文献的综合方向，非全领域共识；Onzon系列与Baek系列内部均有同源延续，独立近年研究覆盖待补。
+
+### 完整方案与下一步（综合推断，不是已验证系统）
+- 状态 s：当前/历史预览、传感器状态、任务条件；动作 a：曝光时间/增益/光圈等设备允许设置。
+- 离线：同场景受控采集网格→同标签任务评价→估计oracle及任务冲突→可选学习动作条件化效用 Q(s,a,tau)。训练与独立验证按场景划分，避免同场景泄漏。
+- 在线：状态→候选可执行动作→轻量统计或预测效用减成本→采集→后端→反馈；可选Agent处理预算、停止与回退。不要把离线oracle当可执行策略。
+- 评价：固定场景、同候选与预算比较AE、像素熵、模型评分及动作价值预测；报告oracle ceiling、selector regret、任务收益、真实采集/切换/推理成本。AE基线也需计入自己的采集成本。
+- 联合3A迁移假设：先固定场景及可行设置，改变AE观察AWB/AF性能曲线，区分同帧软件增益与下一帧物理观测；独立最优与联合最优在同可行域/同目标下比较。只有可达收益和可发现性缺口明确，才引入共享feature、显式动作依赖或时序模型。ES-Suite没有验证这些机制，不作为现有3A方案状态。
+- 最小判别：同一候选池/后端/预算比较统计与任务评分；若接近oracle不增加模型，若差距大再区分观测不足、评分失准、搜索不足或目标冲突。
+
+核验回执：本次读取Neural AE官方摘要及正文索引（§4/Fig.3）、Lens ICLR官方摘要、Neural Exposure Fusion CVPR24官方摘要、ES-Suite/PercepT公开摘要镜像；ES-Suite HTML访问失败，原卡片的既有选段/表格核验不撤销也不扩展。尚未逐篇全面核验全文、独立复现或穷尽近两年竞争路线。历史补齐非新论文通知。
+
 ## References
 - [ES-Suite v1](https://arxiv.org/html/2612.03112v1)
 - [ImageNet-ES CVPR24](https://openaccess.thecvf.com/content/CVPR2024/html/Baek_Unexplored_Faces_of_Robustness_and_Out-of-Distribution_Covariate_Shifts_in_Environment_CVPR_2024_paper.html)
