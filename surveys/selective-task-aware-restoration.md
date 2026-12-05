@@ -30,6 +30,11 @@
 | 最终验收 | 独立测量/GT/人评 | accept/reject |
 Table2 CelebA-Test同模型/每轮提交数：random 21.734dB/.3128 LPIPS，variance 21.789/.3148，drift22.145/.2939，oracle22.696/.2556；DIV2K-val static18.63→19.38dB，OSEDiff19.95dB。Table3跨DiffBIR/PGDiff也改变autograd开销，不归因为单一信号。低漂移可稳定错误，不能替代独立保真验收，也不等于全网稀疏计算。离线随机mask训练+通道尺度校准；在线LQ→连续latent proposal→漂移→commit/remask→解码→可选独立验收。无外部Agent实证，不适用于不暴露轨迹的黑盒一步模型。最小实验固定checkpoint及proposal数，比较random/variance/drift并测低漂移的真实错误率。保留整图KEEP与最终验收，不改已收窄方案。原文 https://arxiv.org/html/2612.02943v1 ；MaskGIT https://openaccess.thecvf.com/content/CVPR2022/html/Chang_MaskGIT_Masked_Generative_Image_Transformer_CVPR_2022_paper.html 。
 
+### 2026-12-05｜任务特征恢复不等于RGB增强：4Sight反例
+[4Sight](../papers/arxiv-2612.04715.md) GO-E（T03/T04）：在冻结4RC backbone/heads内适配退化条件化特征，直接输出4D任务，不输出修复RGB。合成clean/degraded paired supervision，clean teacher关系/pose/motion+GT depth，LoRA+DCE/FR。Dark3R RAW迁移为不同观测前序；与RGB预增强竞争。
+真实Dark3R Table3 ATE低优：冻结4RC .097，CID-Net+4RC .125，plain LoRA .055，完整 .059；完整相对冻结改善但略逊简单LoRA，作者真实depth/track无同级GT；不能以合成APD收益替代真实位姿收益。9.6M为可训练参数而非总参数。旧判断：增强可帮助任务但需门控；新增：任务内适配本身也是竞争基线，视觉增强甚至损害几何。最小实验同RGB、同任务模型/预算、真实任务GT比较直接/增强/LoRA/完整；目标是任务，不是人眼照片或恢复保真。关联IQA Map Q5；不改照片恢复。
+来源 https://arxiv.org/html/2612.04715v1 与 https://arxiv.org/abs/2603.05330 。
+
 ## 问题树
 
 ```text
