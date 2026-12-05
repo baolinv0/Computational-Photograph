@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-04",
+  "updated_on": "2026-12-05",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -7445,9 +7445,183 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "ISP"
       }
+    },
+    {
+      "id": "arxiv-2612.05766",
+      "title": "Multi-Camera for Multi-Illuminant White Balance",
+      "authors": "Sara Lumbreras-Navarro; David Serrano-Lozano; Michael S. Brown; Maria Vanrell; Javier Vazquez-Corral",
+      "aliases": [
+        "Multi-Camera MIWB"
+      ],
+      "kind": "paper",
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T02",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "state",
+        "multi-observation",
+        "estimation",
+        "data"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "value_type": "multi-view illuminant evidence",
+      "source": "https://arxiv.org/abs/2612.05766v1",
+      "earliest_public_verified": "2026-12-04",
+      "earliest_source": "Official arXiv cs.CV new listing Dec 4; earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-03",
+      "source_version": "v1",
+      "first_covered": "2026-12-05",
+      "checked_on": "2026-12-05",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.05766.md",
+      "canonical_survey": "surveys/low-light-raw-awb-illumination.md",
+      "decision_key": "multi-camera-observation-for-spatial-awb",
+      "decision_boundary": "LSMI cross-device mixed illumination; smartphone single-illuminant metadata target, not spatial physical GT; no measured mobile cost",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-05",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-05_daily.md",
+          "note": "First covered from verified Dec 4 official listing; selected original methods and tables checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_checked_on": "2026-12-05",
+        "github_content_sha": "7935101243c6128802697262f6c43e6476a7f59e",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "alphaxiv_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "id": "arxiv-2612.04715",
+      "title": "4Sight: Feed-Forward 4D Reconstruction in the Dark",
+      "authors": "Ruirui Lin; Joanne Lin; David Bull; Nantheera Anantrasirichai",
+      "aliases": [
+        "4Sight"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T04",
+        "T01",
+        "X01"
+      ],
+      "system_roles": [
+        "task-oriented feature recovery",
+        "training",
+        "evaluation"
+      ],
+      "map_change": [
+        "Counter-evidence",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "value_type": "real low-light task counterexample and representation adaptation",
+      "source": "https://arxiv.org/abs/2612.04715v1",
+      "earliest_public_verified": "2026-12-04",
+      "earliest_source": "Official arXiv cs.CV new listing Dec 4; earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-02",
+      "source_version": "v1",
+      "first_covered": "2026-12-05",
+      "checked_on": "2026-12-05",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.04715.md",
+      "canonical_survey": "surveys/selective-task-aware-restoration.md",
+      "decision_key": "rgb-enhancement-not-task-feature-recovery",
+      "decision_boundary": "real Dark3R pose only; simple LoRA better ATE; RAW and per-scene optimization not matched; no phone deployment",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-05",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-05_daily.md",
+          "note": "First covered from verified Dec 4 official listing; selected original methods and tables checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_checked_on": "2026-12-05",
+        "github_content_sha": "3c35f13cf4ca6025b90574aa94ed8c163fdee4b8",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_checked_on": "2026-12-05"
+      }
+    },
+    {
+      "id": "arxiv-2612.06292",
+      "title": "RulerEdit: Quantitative Image Editing via 3D Rulers",
+      "authors": "Jinglin Chen; Shiyi Zhang; Zetong Zhao; Shilin Ma; Yansong Tang",
+      "aliases": [
+        "RulerEdit",
+        "RulerBench"
+      ],
+      "kind": "paper",
+      "topic": "Agent",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T02",
+        "T04",
+        "T05"
+      ],
+      "system_roles": [
+        "target",
+        "spatial control",
+        "executor",
+        "evaluation"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "quantitative relative geometry control and benchmark",
+      "source": "https://arxiv.org/abs/2612.06292v1",
+      "earliest_public_verified": "2026-12-04",
+      "earliest_source": "Official arXiv cs.CV new listing Dec 4; earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-03",
+      "source_version": "v1",
+      "first_covered": "2026-12-05",
+      "checked_on": "2026-12-05",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.06292.md",
+      "canonical_survey": "surveys/multi-reference-executable-scene-control.md",
+      "decision_key": "relative-ruler-control-separate-from-execution",
+      "decision_boundary": "monocular scale ambiguity; GT ratio/reference for agent, oracle ruler vs real pipeline; conditional success metrics; not multi-reference identity benchmark",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-05",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-05_daily.md",
+          "note": "First covered from verified Dec 4 official listing; selected original methods and tables checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_checked_on": "2026-12-05",
+        "github_content_sha": "8156fa4369d2f9308c7322f6c1bbc5e3cb609a61",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "alphaxiv_checked_on": "2026-12-05"
+      }
     }
   ],
-  "updated_at": "2026-12-04T09:52:00+08:00",
+  "updated_at": "2026-12-05",
   "records": [
     {
       "id": "arxiv-2611.24805",
