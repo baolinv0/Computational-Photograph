@@ -58,6 +58,12 @@
 - [选择性恢复与任务效用](selective-task-aware-restoration.md)：DriftIR（PROBE）同次轨迹稳定性驱动空间提交，非最终Judge或全网稀疏计算。
 - [本轮检索记录](../archive/PAPER_WATCH_2026-12-04_daily.md)。
 
+## 2026-12-05｜三个独立证据增量
+- [照明/AWB](low-light-raw-awb-illumination.md)：[Multi-Camera MIWB](../papers/arxiv-2612.05766.md)，多视角补充观测；[Capture Map](task-conditioned-capture-selection.md)交叉链接。
+- [选择性任务恢复](selective-task-aware-restoration.md)：[4Sight](../papers/arxiv-2612.04715.md)，RGB增强与任务表征适配的真实反例。
+- [可执行空间控制](multi-reference-executable-scene-control.md)：[RulerEdit](../papers/arxiv-2612.06292.md)，量化相对尺寸目标与专用控制；[IQA Map](artifact-grounded-reward-and-verification.md)连接Q3/Q5。
+- [检索与归档记录](../archive/PAPER_WATCH_2026-12-05_daily.md)。
+
 ## 专题
 
 ### 2026-12-03 补充｜同场景参考可靠性与候选早退
