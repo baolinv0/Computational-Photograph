@@ -131,6 +131,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T01｜采集与成像物理
 
+**2026-12-05｜多摄照明证据（Bridge + Boundary refinement）**：[Multi-Camera MIWB](papers/arxiv-2612.05766.md)把额外视野和异光谱响应作为主摄局部AWB的上下文；164K参数，不做像素级配准/输出融合。真实LSMI跨设备混合光与S25U单光源元数据实验不能互换；主[照明专题](surveys/low-light-raw-awb-illumination.md)，连接[Capture C2/C4/CH1](surveys/task-conditioned-capture-selection.md)。
+
 **2026-12-04｜任务条件化采集选择（Boundary/Counter-evidence）**：[ES-Suite](papers/arxiv-2612.03112.md) 将同场景多设置、冻结后端、GT oracle、实际采集成本纳入统一测量。当前预测可靠性≠下一次采集的选择效用；在定位/grounding，confidence 的正确性判别优于像素熵却未改善平均选帧。保留传统 AE 基线，分开 oracle ceiling、selector regret 和完整成本。[专题](surveys/task-conditioned-capture-selection.md)；不将机器视觉结论外推人类摄影或联合3A。
 研究路线补齐（2026-12-04，历史整理）：传统AE／Neural AE CVPR21（离线任务监督）／Neural Exposure Fusion CVPR24（多曝光特征利用）／ImageNet-ES CVPR24（受控采集基准）／Lens ICLR25（冻结模型在线适配）／PercepT 2026（中间特征评分，摘要级）与ES-Suite（效用和成本审计）。这些是并行路线与部分同组延续，不构成线性继承或独立共识。动作条件化价值预测是待验证方向；完整路线图、比较及最小实验见上述专题。
 
@@ -206,6 +208,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 - **判断与方案**：此前知道“一个恢复器不必泛化所有退化”和“SR需要超越视觉分数的保真约束”；现在增加两条可检验边界：(1)退化间响应是否有独立于强度τ的增量？(2)跨滤镜泛化需有仪器元数据和物理量合同。离线分别为合成复合退化+单因子参考和HST HR→PSF合成LR；在线分别为RGB→状态探测→恢复与LR+滤镜元数据→光度SR。**没有经过验证的组合接口**，不因此改写已有AE–TM/ISP/Agent系统。历史 STAR 2025 仅作前序，不是2026新作；文献结果均作者报告。
 
 ### T03｜可信恢复、生成式 SR 与高分辨率
+
+**2026-12-05｜任务表征而非先恢复RGB（Counter-evidence）**：[4Sight](papers/arxiv-2612.04715.md)的真实低光4D pose中RGB预增强不如原输入，任务特征适配有效，但简单LoRA的ATE优于完整方案。不是照片恢复结果。主[选择性任务恢复](surveys/selective-task-aware-restoration.md)，连接T04 Q5。
 
 #### 2026-12-04｜T03/T06/T04：空间提交信号与事后验收分离
 [DriftIR](papers/arxiv-2612.02943.md)（PROBE，Bridge + Boundary refinement）复用同次扩散clean预测轨迹，低漂移token先commit、高漂移重采样；全grid Transformer每轮仍执行。Table2同提交数random21.734→drift22.145dB，oracle22.696，稳定不等于正确。与SGVD区域混合、LiveSeed整候选早退、最终Judge是四个不同位置的控制。见[选择性恢复](surveys/selective-task-aware-restoration.md)，不将其宣称为手机端稀疏计算。
@@ -354,6 +358,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 [RawMoment](papers/arxiv-2611.35700.md) / GO-E / Bridge：中心帧定义锐利GT、视频积分和显式传感模拟；实拍跨相机LPIPS改善但PSNR非全胜，Magic8 Pro无GT，不能称真实纹理恢复或部署。数据跨骨干收益与Qwen先验贡献应分离。[专题](surveys/imaging-training-data-synthesis.md)。
 
 ### T06｜Agent、动作与闭环控制
+
+**2026-12-05｜相对空间目标可度量（Bridge）**：[RulerEdit](papers/arxiv-2612.06292.md)将相对长度和方向转为3D可渲染控制，区分Agent构造、执行器跟随、测量误差；强2D条件已贡献大部分收益。主[可执行空间控制](surveys/multi-reference-executable-scene-control.md)，连接T04 Q3；非AUTOREF多参考身份绑定突破。
 
 **2026-11-27：几何作为历史证据地址，而非仅目标布局。** [LayoutRecall](papers/arxiv-2611.33885.md) 为 T06/T02/T05/X01 的 Bridge + Boundary refinement，给定框与相机，以object-local表面记忆检索此前可见的appearance token。Table5 synthetic十轮 Back=23.75/19.18/15.71 dB (full/last2/no memory)，支持历史可用性；训练GT历史、推理生成历史；真实序列仅10条，原始历史同预算检索尚欠。与MAGPIE几何目标验证、[AutoRef](papers/arxiv-2609.35530.md)冻结harness搜索互补，非直接继承或同任务。详见[主专题](surveys/multi-reference-executable-scene-control.md)。AutoRef v1 Table4/Appendix I 本轮历史回填：等采样数去定向修订7.37→6.99；Qwen五参考1.89→1.87，不把作者hard-failure判定等同绝对不可达。无独立复现。
 
