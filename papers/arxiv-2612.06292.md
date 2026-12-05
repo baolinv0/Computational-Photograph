@@ -1,4 +1,4 @@
-# RulerEdit: measurement-guided image editing
+# RulerEdit: Quantitative Image Editing via 3D Rulers
 ID arxiv-2612.06292 | Jinglin Chen, Shiyi Zhang, Zetong Zhao, Shilin Ma, Yansong Tang (Tsinghua SIGS) | v1 submitted 2026-12-03, official new listing 2026-12-04; earliest public evidence verified on listing (prior disclosures not exhaustive); first covered/checked 2026-12-05. T06 main, T02/T04/T05 secondary; spatial control/executor/target verification; PROBE / Bridge. Original selected sections and tables checked; no independent replication.
 ## 快速回忆
 把“移动/缩放多少”的相对尺寸约束从自然语言转成可测量的3D ruler条件，而不是要求生成器理解数字prompt。不是多参考身份绑定新SOTA，而是可执行空间控制的邻接路线。
