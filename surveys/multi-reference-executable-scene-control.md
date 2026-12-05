@@ -11,6 +11,8 @@ T06 主 / T02,T04,T05,X01 | 2026-11-26 初建。与 [CameraPaper AgenticIR](http
 | MAGPIE (2026-11-24) | refs+instruction→Blender proxy program→几何+视觉检查/修订→render+refs→适配后 generator | target-assisted 3187对训练，LoRA；Table3/8 支持条件适配和场景修订；外观-only排除 |
 | [LayoutRecall](../papers/arxiv-2611.33885.md) (2026-11-25) | current image + calibrated layouts/camera + history → box-local appearance tokens → adapted editor | historical observed appearance, not unseen geometry; per-op LoRA; returning objects and views, not arbitrary reference binding |
 | Code-as-Room (2026-05-18) | top-down reference→Blender program→3D room | 相邻可执行表示，3D是最终输出而非2D生成条件；仅摘要核验 |
+| [RulerEdit](../papers/arxiv-2612.06292.md) | 图像、相对参考长度、五点→3D ruler→shifted scene/swept surface→适配编辑器 | 相对尺寸控制；非多参考身份绑定；合成训练/真实测试，深度与测量误差 |
+
 ## 证据与判断更新
 [新 MAGPIE 卡片](../papers/arxiv-2611.32462.md)。DreamOmni2 FLUX base 38.87, standard SFT 48.90, proxy only 46.08, full 67.08；Qwen proxy only 42.01→29.47 是反例。固定 adapted FLUX 0/3/6轮 53.61/61.13/67.08；SconeEval 同近似计时预算 best-of-six vs full 8.42/9.05。不是统一冻结 harness 的证明；人工选择时间未计。3D 先验不是新独立物理测量，也不保证最终生成准确。
 旧判断：外层 harness 优化可改善多参考输入解释和候选选择。新判断：可检查中间状态（geometry proxy）是独立控制轴，但执行器对该表示的可读性是必要条件；有些模型 zero-shot 退化。不变：可达/发现/选择分开，几何验收不能替代像素验收。
@@ -21,6 +23,11 @@ T06 主 / T02,T04,T05,X01 | 2026-11-26 初建。与 [CameraPaper AgenticIR](http
 - **AutoRef 旧锚点补齐**：Table4等3生成预算去complaint revision 7.37→6.99（以同prompt采样替代），因此不能说论文完全没有等预算修订对照；尚缺按诊断准确率与目标错误修复率拆分。Appendix I Qwen五参考1.89→1.87且87/96全部候选被hard-failure标记（作者判定）；候选可达、发现、选择独立。
 判断变化：几何proxy不仅可作目标控制，也可作历史证据索引。关键区别是目标状态、历史观测、生成器对证据的利用三者独立。当前最强替代是同历史token/训练预算的原始参考检索；旧图可能被生成错误污染，不能把回忆等于事实恢复。
 在线独立分支：已知布局+当前图+历史→对象绑定→重投影token→适配生成→写回；离线GT两编辑序列+对应监督；可选Agent判断历史是否可信再写回（设计假设，原文无独立验收层）。不将这些路线拼成已验证系统。GO-E：仅针对反复空间编辑。无手机、通用多参考或真实恢复增益证据。
+## 相对尺寸与测量接口（2026-12-05）
+RulerEdit PROBE：文本数字不必由生成器直接解释；规划层先构建相对3D度量，再渲染深度控制图。与MAGPIE可执行代理、BoxCtrl几何框、PhyEdit物理模拟及AUTOREF harness优化是竞争或互补机制，非直接继承。
+同FLUX.2-klein 4B合成训练对照Table6，translation median px：text117.54/2D6.47/3D4.36；resizing38.07/9.38/5.95。主要增量先来自显式空间条件，再来自3D深度控制；不是所有收益由3D产生。Table2真实GT ruler成功93/105，GPT-Image-2 98/105，成功子集相对长度中位误差2.41%/15.51%；不同成功集需同时报告。Table3 Agent ruler 5.11% vs GT 2.41%，Agent仍获GT ratio和reference ruler，未验证任意用户指令。
+旧判断→新增：几何代理可控制布局→进一步将尺寸与位移变成相对可量化目标；不变：多参考身份、引用归属及非目标保真需单测。离线Blender配对训练专用editor；在线用户或Agent选点→深度lift→relative ruler→渲染控制→editor→独立测量验收；不能从单图得到绝对长度。若不确定深度应预览/拒绝而非强行编辑。最小实验同编辑器text/2D/3D/Agent ruler、真实测量GT、全样本误差和非目标一致性；不替换现有多参考Harness。交叉IQA Map Q3。来源 https://arxiv.org/html/2612.06292v1 。
+
 ## 完整系统与行动
 目标由指令/引用关系定义；在线 parse→结构控制→候选→独立评价；离线从数据筛选/结构监督训练 adapter 或独立 harness 搜索；Agent 控制层独立记录 proxy 失败和 final output 失败。成本分别统计构造/校验/生成/人工，不能只报 generator。最小测试 fixed refs/target/seed/train budget，先无 proxy vs frozen proxy，再与适配、2D及等预算 sampling对照。若目标只涉及 texture/color，不使用几何 proxy。GO-E for structural composition only.
 ## 缺口
