@@ -36,6 +36,8 @@
 | R²LR | H1 | 编辑评价输入；离线人工锚点与自动标签 | EM校准 | Reward训练 |
 | TrustUIQA | H1，Q2/Q4 | 依受测指标；离线多来源人评 | 跨来源与刷分审计 | Benchmark |
 | LiveSeed | H2 | 生成中间状态 | attention entropy | 剪枝 |
+| RulerBench | Q3/H1；空间目标 | FR/源图、指令、参考尺、候选；离线尺测/真实配对 | 单目3D度量与成功审计 | 编辑目标验收 |
+| 4Sight | Q5；反证 | RGB序列；离线真实pose及合成深度/轨迹GT | 下游任务指标 | 评价增强是否有用 |
 | ES-Suite | Q5，跨专题 | 同场景采集候选；离线任务真值 | 任务性能及成本测量 | 采集决策 |
 
 信息依据须分开记录推理输入和离线监督/审计真值；FR/RR/NR仅用于适合的IQA协议，不把指令、参考风格、人类标签和GT混为一谈。另记录输出粒度（scalar/pairwise/listwise/ROI/map/checklist）、训练与推理成本、证据等级、失败边界。上述索引是综合分类而非新增论文核验。
@@ -98,6 +100,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ## Q3 目标一致性
 是否完成目标操作，且未修改不该修改的区域？与审美偏好分离。
 
+### 定量空间目标与测量下限：RulerBench
+[RulerEdit](../papers/arxiv-2612.06292.md)以相对长度/方向/端点误差检验指令，而非审美分。真实105对以卷尺和固定视点采集建立监督审计；在线评价由代理点选、单目深度和背景配准估算。成功率与成功子集误差分开，GT ruler是oracle控制条件，Agent ruler仍得到参考尺与GT比例。Table2 RulerEdit成功93/105、GPT-Image-2 98/105；成功子集长度误差2.41%/15.51%，测量自身median 1.50%。不能把自动测量当独立绝对真值。与EditJudge-Bench互补：事实是否发生→变化量是否准确；主survey见[空间控制](multi-reference-executable-scene-control.md)。
+
 ### 可控反事实编辑审计：EditJudge-Bench
 
 > 原记录：2026-11-13｜EditJudge-Bench：已归档论文的事实正确性审计接入（backfill）。
@@ -150,6 +155,8 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 
 ## Q5 任务效用
 复用[任务条件化采集选择](task-conditioned-capture-selection.md)及[任务导向RAW ISP](task-oriented-raw-isp.md)。任务反馈与动作价值、采集成本分离；不同任务的最优采集条件未必一致。当前仅为索引，不重新核验上述证据。
+
+[4Sight](../papers/arxiv-2612.04715.md)提供低光4D任务反例：Dark3R真实sRGB上ATE .097（原4RC）→.125（CID-Net预增强）→.059（4Sight），简单LoRA .055。指标是相机轨迹而非照片质量；不认为专用特征模块在真实ATE全面优于LoRA。增强图与任务特征为竞争路线；见[选择性恢复](selective-task-aware-restoration.md)。新增证据支持保留原始输入和简单适配基线；不升级主观IQA判断。
 
 ## H1 评价可靠性与校准
 评价失败来自视觉表征、读出、监督标签还是奖励可刷分？这是横向校准层，不是新的质量维度。
@@ -230,6 +237,7 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 每轮 Paper Watch 遇到与评价、Reward、GT有效性、偏好、任务效用或候选控制直接相关的合格新论文/实质更新/反证，先读取本Map及相关canonical survey，再按Q1–Q5/H1–H2定位；注明主目标和交叉链接、推理信息与离线监督、机制、输出粒度、用途、证据与边界。更新对应类别的竞争路线、比较表、判断、系统接口或反例，不按日期追加论文堆；仅支持旧判断则追加证据并注明条件。保留唯一canonical card/主survey，跨主题链接，不将全部图像论文强塞进Map。新机制确实无法归类时先说明分类缺口。遵循ARCHIVE_PROTOCOL与Paper Watch v3.2，使用当前SHA写入后读回；失败记pending，不改变原通知门槛或全主题覆盖。
 
 ### 变更记录
+- 2026-12-05：Q3 RulerBench相对尺寸测量与成功率/测量误差分离；Q5 4Sight RGB预增强的真实任务反例。均复用主专题与canonical卡片。
 - 2026-12-04 v0.4：A–E分类重排。
 - 2026-12-04 v0.5：Q1–Q5评价目标主轴，H1/H2横向层，增加多轴属性索引和Paper Watch维护规则；原九个证据小节保留，Q1/Q4/Q5当前以跨专题入口为主，非完整文献覆盖；未重新核验原文。
 
