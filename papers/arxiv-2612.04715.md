@@ -1,4 +1,4 @@
-# 4Sight: degradation-aware dynamic 3D reconstruction
+# 4Sight: Feed-Forward 4D Reconstruction in the Dark
 ID arxiv-2612.04715 | Ruirui Lin, Joanne Lin, David Bull, Nantheera Anantrasirichai | v1 submitted 2026-12-02 22:52 UTC; official new listing 2026-12-04 (after previous cutoff); earliest verified listing, earlier disclosures not exhaustive; first covered/checked 2026-12-05. T03 main T04/T01/X01; task-oriented feature recovery, evidence; GO-E / Counter-evidence + Boundary refinement. Original selected sections/tables checked; no independent reproduction.
 ## 回忆
 低光动态3D感知不一定应先恢复可看的RGB；对4D重建器的表征做退化条件化适配，输出深度、跟踪与相机运动，而非增强照片。
