@@ -16,6 +16,8 @@
 | 光谱条件化 CCM | 可见光 white point + 多通道 ALS | SPD 字典、virtual chart、per-shot CCM | [Beyond CCT](../papers/arxiv-2610.40175.md) 解决同色异谱引起的相机颜色匹配歧义；需要测量硬件和标定 |
 | RAW-guided 合成与通用增强 | 少量 RAW/多曝光条件 + RGB 数据 | 生成退化、保留目标 | [MESS](../papers/arxiv-2610.24680.md) 扩大训练数据；合成并不自动代表真实特定传感器信息 |
 
+| 多视角照明证据（非限低光） | 主RAW与辅助摄像头RAW | 共享特征、跨视角attention、主视角WB监督 | [Multi-Camera MIWB](../papers/arxiv-2612.05766.md)：额外视野/光谱信息；真实手机空间混合光未证 |
+
 ## 新证据与局限
 
 - CHROMA-MILL（首次 2026-11-03）：50 场景，4 标定光源，11 强度档，DSLR+手机；linear RAW 光源加权生成 convex-hull 混色和色度 GT。CTI-Retinexformer 对 DSLR 最佳级联约 +0.7 PSNR_L 与 -1.1 ΔE00；手机 PSNR_L 24.352 vs 最强列示级联 24.421，ΔE00 8.881 vs 9.327。不能说所有指标都胜出。
@@ -38,7 +40,15 @@
 
 CHROMA-MILL 的真实非均匀照明混合与 motion，3L-D 的外场光谱匹配，Beyond CCT 的 ALS 器件校准及手机端计算；独立作者/品牌跨设备重复。
 
+## 多视角照明证据：视野与光谱必须分开（2026-12-05）
+[Multi-Camera for Multi-Illuminant White Balance](../papers/arxiv-2612.05766.md) GO-E。旧判断：局部AWB靠主图光源线索或额外光谱测量。新增路线：从其他相机的较宽视场或不同光谱响应获得照明证据，不必融合输出RGB或精确像素配准。Abdelhamed CVPR21 双摄全局illumination估计是明确引用前序，LSMI ICCV21提供单灯差分真实混合光监督，ReMIWB ICCV25为单图WB融合基线；CHROMA-MILL与Beyond CCT是不同观测/监督条件的互补路线。
+离线：主辅RAW对应场景、目标主视角WB→共享卷积/log-chroma、联合patch attention→主视角监督。在线：固定可用主辅图→特征融合→主视角WB/illumination map→后续CCM/TM。无动作搜索或3A联合策略证明；若增加辅摄唤醒，应独立核算采集时序、带宽、功耗。
+Table1真实LSMI Nikon/Galaxy主视角对比ReMIWB 2.44→1.78° / 2.40→1.55°；655对跨设备拍摄非同步手机阵列。Table3 S25 Ultra 257场景771 RAW是单光源、设备AWB目标，ST单独1.61°→ST+T+W 1.41°；训练后去两辅助1.73°是缺失输入反例；最广主视角未获同等收益。164K参数不等于多视角attention成本固定。
+判断：辅助观测可能改善AWB可辨识性，但还不能把收益全归光谱差异或宣称手机多光源AWB已解决。不变：真实物理illumination GT与设备渲染偏好必须分开。最小实验固定主RAW/训练预算，宽FOV同谱、同FOV异谱、二者结合、无辅助四组，独立混合灯、运动、跨相机验证。关联[Capture Map C4/C2/CH1](task-conditioned-capture-selection.md)。代码/数据公开与端侧成本待核。
 ## References
+- https://arxiv.org/html/2612.05766v1
+- https://openaccess.thecvf.com/content/CVPR2021/html/Abdelhamed_Leveraging_the_Availability_of_Two_Cameras_for_Illuminant_Estimation_CVPR_2021_paper.html
+- https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Large_Scale_Multi-Illuminant_LSMI_Dataset_for_Developing_White_Balance_Algorithm_ICCV_2021_paper.html
 
 - [CHROMA-MILL](https://arxiv.org/abs/2611.04092v1)
 - [3L-D](https://arxiv.org/abs/2611.02695v1)
