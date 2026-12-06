@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-05",
+  "updated_on": "2026-12-06",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.",
@@ -7103,7 +7103,7 @@
     {
       "kind": "paper",
       "first_covered": "2026-12-04",
-      "checked_on": "2026-12-04",
+      "checked_on": "2026-12-06",
       "independent_replication": "not_performed",
       "source": "https://arxiv.org/abs/2612.03111v1",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.03111.md",
@@ -7135,7 +7135,7 @@
       "decision_key": "spatial_feature_flatness_model_specific_capture_quality",
       "decision_boundary": "abstract and selected evidence checked; no RAW, detection, generation or mobile end-to-end evidence; full tables need second pass",
       "canonical_survey": "LITERATURE_MAP.md",
-      "verification_scope": "arxiv_abstract_and_selected_pdf_pages_checked; no_independent_replication",
+      "verification_scope": "selected_sections_checked",
       "events": [
         {
           "type": "first_archive",
@@ -7143,12 +7143,19 @@
           "new_alert": true,
           "brief": "Recent_Papers_2026-12-04.md",
           "note": "New model-specific IQA framing; retained as PROBE pending full table audit."
+        },
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "note": "Rechecked v1 extracted original §3–5 Eq.1–8 Table1/Fig4/10 via alphaXiv fullText after HTML blocked; canonical card, Capture C5/CH2, IQA Q5/H1/H2 and Literature Map verified. Retain PROBE and original dates; appendix/online deployment pending.",
+          "brief": "archive/PAPER_WATCH_2026-12-06_daily.md"
         }
       ],
       "sync": {
         "github": "verified_written",
-        "github_content_commit": "1ca5ed51538e33d078a64f65e877514c18fc85ac",
-        "github_checked_on": "2026-12-04",
+        "github_content_commit": "1c33e2507e4205c63591b1e01d150d83b505a05d",
+        "github_checked_on": "2026-12-06",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA",
         "alphaxiv_checked_on": "2026-12-04",
