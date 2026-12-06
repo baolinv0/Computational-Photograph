@@ -14,7 +14,7 @@ ES-Suite v1: 66 模型六任务；36 个实景、15950 次采集；控制重拍�
 ## 完整方案回忆
 离线：同场景受控曝光/增益/光圈网格+任务GT+元数据→固定执行器逐候选评价→oracle诊断/训练或校准策略→独立场景与设备检验。在线：预览与传感器状态→可执行候选及有限采集预算→轻量统计或任务效用预测→一次/多次采集→冻结后端→输出与反馈。Agent 可选的决策层负责停机和预算，不是此论文验证的实现。目标为机器任务表现，不是主观摄影偏好。对照 AE、等预算熵和置信度、oracle；记录真实采集+控制+推理延迟和能耗。失败边界：动态场景、跨相机、跨任务/模型及相机实际生效时延。
 ## 下一步与覆盖缺口
-最小判别：固定候选池和预算、同一后端，比较 AE/entropy/confidence/oracle 并测每任务 regret；不自动扩张 AE–TM 或 3A 方案。Lens 和 Onzon 当前仅摘要级，后续补全文、控制变量公平性；ImageNet-ES、Lens、ES-Suite 同组，需独立研究、真实移动端和动态场景验证。PercepT 同批相关候选未深审。
+最小判别：固定候选池和预算、同一后端，比较 AE/entropy/confidence/oracle 并测每任务 regret；不自动扩张 AE–TM 或 3A 方案。Lens 和 Onzon 当前仅摘要级，后续补全文、控制变量公平性；ImageNet-ES、Lens、ES-Suite 同组，需独立研究、真实移动端和动态场景验证。PercepT 已补核原文正文，详见 C5；附录跨任务证据及真实部署待核。
 ## 研究趋势与竞争路线（2026-12-04 专项更新）
 这是问题演进而非单线技术继承。传统AE、任务驱动训练、在线适配、多曝光特征融合均可并行存在；ES-Suite是审计而非控制算法。
 
@@ -37,7 +37,7 @@ flowchart TD
 | [ImageNet-ES CVPR24](https://openaccess.thecvf.com/content/CVPR2024/html/Baek_Unexplored_Faces_of_Robustness_and_Out-of-Distribution_Covariate_Shifts_in_Environment_CVPR_2024_paper.html) | 环境/传感器受控重拍 | 识别鲁棒性审计 | 数据与评测 | Lens/ES-Suite同组前序，非独立复现 |
 | [Lens ICLR25](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ec14daa5c50745f83fb27f685f8dfc22-Abstract-Conference.html) | 冻结视觉模型、真实候选采集 | VisiT无标签置信度评分 | 在线自适应搜索 | 重复采集、评分有效性、场景变化 |
 | [ES-Suite 2026](../papers/arxiv-2612.03112.md) | 同场景不同设置、多个模型与任务标签 | 实际任务性能与GT辅助oracle | 有限预算测量与选优审计 | 固定焦距/对焦；非联合3A或主观摄影评价 |
-| [PercepT 2026](https://arxiv.org/abs/2612.03111)（待深审） | 冻结分类器中间特征、低通重建 | 空间平坦性预测识别可靠性 | 可早期评分 | 摘要级，跨任务效用、与熵的公平比较及动态采集待核 |
+| [PercepT 2026](../papers/arxiv-2612.03111.md)（PROBE） | 冻结分类器中间特征、低通残差 | 干净源图标定的空间平坦性与温度校准 | 已采候选早筛/全评分 | 正文已核；跨任务效用、动态采集及端侧总成本待证 |
 
 ### 判断与趋势
 1. 目标从人定义的亮度属性扩展到后端任务效用，但不是所有摄影任务都应改为机器视觉指标。
@@ -70,7 +70,7 @@ flowchart TD
 | C2 | 场景与观测状态表示 | 统计特征、共享语义特征、[多视角照明证据](low-light-raw-awb-illumination.md#多视角照明证据视野与光谱必须分开2026-12-05) | 光照、运动、深度、噪声、饱和、可观测性与时序 |
 | C3 | 采集策略与动作优化 | Neural AE、Lens | 规则、监督、RL、在线搜索、动作价值预测、联合控制 |
 | C4 | 多次观测与后端协同 | Neural Exposure Fusion、[Multi-Camera MIWB](../papers/arxiv-2612.05766.md) | 曝光/焦距/焦点等可行观测、融合、ISP与任务协同 |
-| C5 | 采集评价与反馈 | VisiT、PercepT（待深审）、ES-Suite | 当前预测可靠性、动作效用、选择遗憾、oracle；评价机制链接[IQA Map Q5/H1/H2](artifact-grounded-reward-and-verification.md) |
+| C5 | 采集评价与反馈 | VisiT、[PercepT](../papers/arxiv-2612.03111.md)、ES-Suite | 当前预测可靠性、动作效用、选择遗憾、oracle；评价机制链接[IQA Map Q5/H1/H2](artifact-grounded-reward-and-verification.md) |
 | CH1 | 横向：数据与因果审计 | ImageNet-ES、ES-Suite | 受控采集、同场景配对、真实标签、跨任务/设备、反证 |
 | CH2 | 横向：效率与部署 | ES-Suite | 真实采集/切换/推理成本、稳定性、动态场景、硬件限制 |
 
@@ -79,6 +79,9 @@ flowchart TD
 ### C2/C4/CH1 增量：多摄补充观测，而非多图输出融合（2026-12-05）
 [Multi-Camera MIWB](../papers/arxiv-2612.05766.md)以主摄AWB为目标、辅助视野与异光谱响应为额外观测，训练主视角WB监督、在线共享编码与跨视角attention，未学习启停或曝光/焦点动作，未验证生效时序与成本。S25U单光源元数据目标、固定主摄与缺失视图实验不能证明真实手机空间混合光收益；164K参数也不等于多摄端到端轻量。旧判断：扩大后端表征/优化控制；新增：状态本身可增加观测证据，先分离主摄视野与光谱差异，再考虑候选控制。主技术综合见[AWB专题](low-light-raw-awb-illumination.md)。无已验证联合3A接口。
 
+### C5/CH2：模型特征早筛与真实动作效用（2026-12-06 历史补核）
+[PercepT](../papers/arxiv-2612.03111.md)与Lens/ES-Suite同组互补：像素熵在采集前向之前可得，MSP需完整前向，ATS以中间激活校准logits，PercepT以局部高频残差的平坦区域比例做早筛或温度缩放。目标由冻结分类器的正确性定义；输入是已经采集的候选，无新动作、生效时序或采集策略学习。离线1000干净源图标定，GT只用于审计；在线早期block评分→固定池排序→保留候选完成分类，主动重拍/预算/停止策略尚未实现。正文§5：FE/Succeed等权65.95%，比ATS高2.23pp；自然比例前10% blocks 72.29% vs完整MSP 71.12%，batch32评分延迟-82.68%，非完整系统成本。旧判断：后验置信度不等于动作效用；新增：中间层可为已采候选提供廉价排序信号，不能预测未执行动作，也不能创造正确候选。保留熵和简单特征统计基线；残差中位数与flat area在验证AUROC仅差0.13pp，先检验复杂统计是否必要。真实多任务/相机与动态部署未证，非3A迁移证据。评价机制链接[IQA Q5/H1/H2](artifact-grounded-reward-and-verification.md)。
+ 
 ### 联动规则
 Paper Watch 广覆盖发现→批判评审→canonical card→本专题对应类别的路线、证据、判断与方案更新→LITERATURE_MAP/registry事件及读回回执。凡实质贡献涉及采集目标、状态表示、动作控制、任务相关反馈、多观测协同、数据审计或部署，均检查是否影响本专题；不以AE关键词或作者为唯一条件，也不收录仅把相机作为固定输入的论文。
 每项记录：主类别/交叉类别、稳定子问题、任务目标及定义者、状态与可用信息、可控动作及生效时序、训练监督/在线反馈、策略与执行方式、候选及预算、强基线、实质增量、原文证据与核验级别、成立条件及失败边界、旧判断→新判断、canonical链接。区分可达性/可发现性/可选择性，oracle不等于部署策略，当前质量不等于动作价值，机器任务效用不等于摄影偏好。
