@@ -157,7 +157,9 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
         "notion": "hub_indexed",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff"
       },
       "authors": "Mehmet Emre Andıran; Zhuoqian Yang; Liying Lu; Mathieu Salzmann; Sabine Süsstrunk",
       "main_theme": "T02",
@@ -665,7 +667,9 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
         "notion": "hub_indexed",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff"
       },
       "authors": "Alkim Domeke; Michael Kühr; Roman Gilliatt; Mohammad Hamad; Sebastian Steinhorst; Bing Li; Long Cheng; Mert D. Pesé",
       "main_theme": "T01",
@@ -768,7 +772,9 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
         "notion": "hub_indexed",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff"
       },
       "authors": "Zhengguo Li; Chaobing Zheng; Wei Wang",
       "main_theme": "T01",
@@ -2387,7 +2393,9 @@
         "alphaxiv_folder": "HDR",
         "notion": "hub_indexed_verified",
         "camerapaper": "pending_company_metadata_check_if_applicable",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff"
       },
       "authors": "Caixin Wang; Qingrui Wang; Jie Zhang; Ralph Etienne-Cummings",
       "main_theme": "T01",
@@ -2887,7 +2895,9 @@
         "alphaxiv_folder": "HDR",
         "notion": "not_modified_in_this_run",
         "camerapaper": "not_modified_in_this_run",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff"
       },
       "authors": "Yapeng Meng; Yuguo Chen; Xiangru Chen; Shaojun Xu; Xuezhen Wang; Lijian Wang; Zheyu Yang; Yihan Lin; Luping Shi; Rong Zhao",
       "main_theme": "T01",
@@ -3658,7 +3668,12 @@
         "camerapaper": "not_modified_in_this_run",
         "alphaxiv_folder": "HDR",
         "notation": "canonical-card-survey-map-and-alphaxiv-membership-readback-verified-2026-11-12",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "3f1836b80cb8077caa471ee84bf8bbe2e567ac80",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "value_type": "曝光等变的VAE前表示",
       "review_history": [
@@ -4291,7 +4306,12 @@
         "camerapaper": "not_applicable",
         "alphaxiv_folder": "HDR",
         "notation": "2026-11-14 canonical card and surveys reread; alphaXiv membership reread",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "ab0c7335f2a92f0c55b43f54751168d99f3ce5ae",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "value_type": "未知TMO下的后验偏差",
       "review_history": [
@@ -7273,7 +7293,9 @@
         "alphaxiv_folders": [
           "HDR"
         ],
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff"
       },
       "review_history": [
         {
@@ -7889,8 +7911,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "717d36ef18a41e522c43e04ef9760b402bc5d80d",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Exposure Bracketing Is All You Need For A High-Quality Image",
       "authors": "Zhilu Zhang; Shuohao Zhang; Renlong Wu; Zifei Yan; Wangmeng Zuo",
@@ -7951,8 +7978,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "9c92b820698255f1fa487414af228a08523e4f5f",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "HDRFlow: Real-Time HDR Video Reconstruction with Large Motions",
       "authors": "Gangwei Xu; Yujin Wang; Jinwei Gu; Tianfan Xue; Xin Yang",
@@ -8013,8 +8045,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "424adcb29c45401b5c26ef38411346f4735c88ac",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Generating Content for HDR Deghosting from Frequency View",
       "authors": "Tao Hu; Qingsen Yan; Yuankai Qi; Yanning Zhang",
@@ -8074,8 +8111,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "bc2d17d4c0af85059a1e5320ee5efc78d334bb2b",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Towards Real-World HDR Video Reconstruction: A Large-Scale Benchmark Dataset and A Two-Stage Alignment Network",
       "authors": "Yong Shu; Liquan Shen; Xiangyu Hu; Mengyao Li; Zihao Zhou",
@@ -8136,8 +8178,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "3e100b0f343cb48b58f22b4b266611010ac9d33b",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Exposure Completing for Temporally Consistent Neural High Dynamic Range Video Rendering",
       "authors": "Jiahao Cui; Wei Jiang; Zhan Peng; Zhiyu Pan; Zhiguo Cao",
@@ -8198,8 +8245,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "924924dead3a2080df8bb18090c5a342af5cdeef",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "SAFNet: Selective Alignment Fusion Network for Efficient HDR Imaging",
       "authors": "Lingtong Kong; Bo Li; Yike Xiong; Hao Zhang; Hong Gu; Jinwei Chen",
@@ -8260,8 +8312,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "0a62d17eac5c51dc34fa229232f556763ab37018",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "UltraFusion: Ultra High Dynamic Imaging using Exposure Fusion",
       "authors": "Zixuan Chen; Yujin Wang; Xin Cai; Zhiyuan You; Zheming Lu; Fan Zhang; Shi Guo; Tianfan Xue",
@@ -8321,7 +8378,11 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "Retinex-MEF: Retinex-based Glare Effects Aware Unsupervised Multi-Exposure Image Fusion",
       "authors": "Haowen Bai; Jiangshe Zhang; Zixiang Zhao; Lilun Deng; Yukun Cui; Shuang Xu",
@@ -8381,8 +8442,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "da924b7b19e39d8839554e86358f29d9ec8b1697",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "S2R-HDR: A Large-Scale Rendered Dataset for HDR Fusion",
       "authors": "Yujin Wang; Jiarui Wu; Yichen Bian; Fan Zhang; Tianfan Xue",
@@ -8443,7 +8509,11 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "AFUNet: Cross-Iterative Alignment-Fusion Synergy for HDR Reconstruction via Deep Unfolding Paradigm",
       "authors": "Xinyue Li; Zhangkai Ni; Wenhan Yang",
@@ -8500,7 +8570,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "DeAltHDR: Learning HDR Video Reconstruction from Degraded Alternating Exposure Sequences",
       "authors": "Shuohao Zhang; Zhilu Zhang; Rongjian Xu; Xiaohe Wu; Wangmeng Zuo",
@@ -8559,8 +8633,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "3d5050088d4466ac86d03260c45a7300c61102c8",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "F2HDR: Two-Stage HDR Video Reconstruction via Flow Adapter and Physical Motion Modeling",
       "authors": "Huanjing Yue; Dawei Li; Shaoxiong Tu; Jingyu Yang",
@@ -8618,7 +8697,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "LRHDR: Learning Representation-enhanced HDR Video Reconstruction",
       "authors": "Chenzhuo Liao; Xin Chen; Bingchen Li; Yu Meng; Tao Yue; Xuemei Hu",
@@ -8678,7 +8761,11 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "HDRAgent: An Agentic Framework for Multi-Exposure HDR Imaging",
       "authors": "Weiyu Zhou; Tao Hu; Yijian Wang; Xiaogang Xu; Ruixing Wang; Qingsen Yan",
@@ -8737,7 +8824,11 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "There and Back Again: A Flexible-Frame Transformer for Multi-Exposure Fusion",
       "authors": "Lishen Qu; Yao Liu; Shihao Zhou; Jie Liang; Hui Zeng; Lei Zhang; Jufeng Yang",
@@ -8797,8 +8888,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "111d3d7f093117682f0af9aab97bf828418cd515",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "ApexHDR: Alternating-Pattern Exposure HDR Video Reconstruction via Cross-Exposure Guided Interpolation and Denoising",
       "authors": "Haowen Bai; Lilun Deng; Yukun Cui; Rui Gong; Qihao Zhao; Konrad Schindler; Kim-Hui Yap; Zixiang Zhao",
@@ -8858,8 +8954,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "328cde2994d597979ddd99987e4558c74848cc56",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "MELD: Efficient Semantic-Aware Multi-Exposure Fusion via Large-Model Distillation",
       "authors": "Jianfeng Ding; Linfeng Tang; Hao Zhang; Xunpeng Yi; Muhang Cheng; Huabing Zhou; Zhongyuan Wang; Jiayi Ma",
@@ -8916,8 +9017,13 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "acd9265f58f2c26dc0f2f61cfcc82cdf65a906e7",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Deep Video Inverse Tone Mapping Based on Temporal Clues",
       "authors": "Yuyao Ye; Ning Zhang; Yang Zhao; Hongbin Cao; Ronggang Wang",
@@ -8976,8 +9082,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "8816e61500b93482293e78e8a223eac9b8c73e98",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Bracket Diffusion: HDR Image Generation by Consistent LDR Denoising",
       "authors": "Mojtaba Bemana; Thomas Leimkühler; Karol Myszkowski; Hans-Peter Seidel; Tobias Ritschel",
@@ -9036,8 +9147,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "abdc5f6a1207f67c35adc56d0b23b3958deed803",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Intrinsic Single-Image HDR Reconstruction",
       "authors": "Sebastian Dille; Chris Careaga; Yağız Aksoy",
@@ -9094,7 +9210,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "Learning Gain Map for Inverse Tone Mapping",
       "authors": "Yinuo Liao; Yuanshen Guan; Ruikang Xu; Jiacheng Li; Shida Sun; Zhiwei Xiong",
@@ -9153,8 +9273,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "35d2eeabfc96e4c7aa1a74b3c70cf29b44c1fe0b",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "LEDiff: Latent Exposure Diffusion for HDR Generation",
       "authors": "Chao Wang; Zhihao Xia; Thomas Leimkühler; Karol Myszkowski; Xuaner Zhang",
@@ -9211,8 +9336,13 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "613efac73c92799f38c9273bbe0962a013fccf88",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "HDR Image Generation via Gain Map Decomposed Diffusion",
       "authors": "Yuanshen Guan; Ruikang Xu; Yinuo Liao; Mingde Yao; Lizhi Wang; Zhiwei Xiong",
@@ -9270,8 +9400,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "6c7e1c07587ca908e2588cc62aabfcb28fbe0377",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "RealRep: Generalized SDR-to-HDR Conversion via Attribute-Disentangled Representation Learning",
       "authors": "Li Xu; Siqi Wang; Kepeng Xu; Gang He; Lin Zhang; Weiran Wang; Yu-Wing Tai",
@@ -9331,8 +9466,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "235bab6c47d6e9112aff7f9291a955bb40ee5d44",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "X2HDR: HDR Image Generation in a Perceptually Uniform Space",
       "authors": "Ronghuan Wu; Wanchao Su; Kede Ma; Jing Liao; Rafał K. Mantiuk",
@@ -9392,8 +9532,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "2982872232be74eb23dbd65cde103115feaf6c89",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "DiffHDR: Re-Exposing LDR Videos with Video Diffusion Models",
       "authors": "Zhengming Yu; Li Ma; Mingming He; Leo Isikdogan; Yuancheng Xu; Dmitriy Smirnov; Pablo Salamanca; Dao Mi; Pablo Delgado; Ning Yu; Julien Philip; Xin Li; Wenping Wang; Paul Debevec",
@@ -9460,8 +9605,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "27d1ca937881496897f1d6ce99f14073a7a9ef04",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "HDR Video Generation via Latent Alignment with Logarithmic Encoding (LumiVid)",
       "authors": "Naomi Ken Korem; Mohamed Oumoumad; Omer Hagage; Amir Gam; Matan Ben Yosef; Harel Cain; Urska Jelercic; Ofir Bibi; Yaron Inger; Or Patashnik; Daniel Cohen-Or",
@@ -9518,8 +9668,13 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "eba8d7d7e6d2967fa9356bd3d2243173bd37ddbd",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "FastGaMer: Efficient GainMap Learning for Practical Inverse Tone Mapping",
       "authors": "Yuanshen Guan; Ruikang Xu; Chang Chen; Yinuo Liao; Dehua Song; Fenglong Song; Zhiwei Xiong",
@@ -9578,8 +9733,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "70b188c3832ce751cc4730375ce8d0fbf1dd96d9",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "ExpoCM: Exposure-Aware One-Step Generative Single-Image HDR Reconstruction",
       "authors": "Aoyu Liu; Zhen Liu; Ziyi Wang; Dian Chen; Bing Zeng; Shuaicheng Liu",
@@ -9639,8 +9799,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "64014964255a984ad61fdbeb281605fc9c975f32",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Generating HDR Video from SDR Video",
       "authors": "SaiKiran Tedla; Francesco Banterle; Trevor Canham; Karanpreet Raja; David B. Lindell; Kiriakos N. Kutulakos; Jiacheng Li; Feiran Li; Daisuke Iso",
@@ -9700,8 +9865,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "04849d09bc7f671792aada95081a84b123b356ac",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Recurrent Dynamic Range Extension",
       "authors": "Sebastian Dille; Keru Fu; S. Mahdi H. Miangoleh; Yağız Aksoy",
@@ -9761,8 +9931,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "964a78b48f54327cffcbbe0911d32358479ab551",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "UniHDR: Universal HDR Reconstruction from a Single Image",
       "authors": "Xiaopan Chu; Guanzhou Ji; Zheng Zheng",
@@ -9820,8 +9995,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "2f2129ca77d6f4af3d85eac74f317fa85772ae1b",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Lucky High Dynamic Range Smartphone Imaging",
       "authors": "Baiang Li; Ruyu Yan; Ethan Tseng; Zhoutong Zhang; Adam Finkelstein; Jiawen Chen; Felix Heide (Princeton University / Adobe)",
@@ -9880,8 +10060,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "5c4af41a285b00265e42d10b80bc3805829d39d3",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Single-shot HDR using conventional image sensor shutter functions and optical randomization",
       "authors": "Xiang Dai; Kyrollos Yanny; Kristina Monakhova; Nicholas Antipa",
@@ -9941,8 +10126,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "18e8da633712c8eee87f1998918dc21b3fb19889",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "High Dynamic Range Video Reconstruction from Single-Exposure Raw Sequences",
       "authors": "Tao Zhang; Peixian Su; Xingyu Gao; Yunhao Zou; Yu Lu; Zunjie Zhu; Bolun Zheng; Ying Fu; Chenggang Yan",
@@ -10002,8 +10192,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "dbc2db2627c9617006cc7e0feeeb4cc553386b89",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "EventHDR: from Event to High-Speed HDR Videos and Beyond",
       "authors": "Yunhao Zou; Ying Fu; Tsuyoshi Takatani; Yinqiang Zheng",
@@ -10062,8 +10257,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "aeb8a388274a5b8eb3f326110f5405d87819638f",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Event-assisted 12-stop HDR Imaging of Dynamic Scene",
       "authors": "Shi Guo; Zixuan Chen; Ziran Zhang; Yutian Chen; Gangwei Xu; Tianfan Xue",
@@ -10119,7 +10319,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "Event-guided HDR Reconstruction with Diffusion Priors",
       "authors": "Yixin Yang; Jiawei Zhang; Yang Zhang; Yunxuan Wei; Dongqing Zou; Jimmy S. Ren; Boxin Shi",
@@ -10177,8 +10381,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "1e2457084e2d614efecabcb8b6b94372c3727699",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Event Cameras Meet SPADs for High-Speed, Low-Bandwidth Imaging",
       "authors": "Manasi Muglikar; Siddharth Somasundaram; Akshat Dave; Edoardo Charbon; Ramesh Raskar; Davide Scaramuzza",
@@ -10234,8 +10443,13 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "835c10d017855d5dae323781d0c4d3fc8b1d16f5",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Development of 3D-Stacked 1Megapixel Dual-Time-Gated SPAD Image Sensor with Simultaneous Dual Image Output Architecture for Efficient Sensor Fusion",
       "authors": "Kazuma Chida; Kazuhiro Morimoto; Naoki Isoda; Hiroshi Sekine; et al. (Canon)",
@@ -10290,7 +10504,11 @@
       "sync": {
         "alphaxiv": "historical_anchor_not_resaved",
         "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "Lighting Every Darkness with 3DGS: Fast Training and Real-Time Rendering for HDR View Synthesis",
       "authors": "Xin Jin; Pengyi Jiao; Zheng-Peng Duan; Xingchao Yang; Chun-Le Guo; Bo Ren; Chongyi Li",
@@ -10346,7 +10564,11 @@
       "sync": {
         "alphaxiv": "historical_anchor_not_resaved",
         "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "HDRSplat: Gaussian Splatting for High Dynamic Range 3D Scene Reconstruction from Raw Images",
       "authors": "Shreyas Singh; Aryan Garg; Kaushik Mitra",
@@ -10405,8 +10627,13 @@
           "IQA"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "842bf70f580a4e04434e51c973141a1710a38e6e",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "ColorVideoVDP: A visual difference predictor for image, video and display distortions",
       "authors": "Rafał K. Mantiuk; Param Hanji; Maliha Ashraf; Yuta Asano; Alexandre Chapiro",
@@ -10462,8 +10689,13 @@
       "sync": {
         "alphaxiv": "historical_anchor_not_resaved",
         "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "e5948de430cd1b6ba059f0058b55ab739810fc3a",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Perceptual Assessment and Optimization of HDR Image Rendering",
       "authors": "Peibei Cao; Rafał K. Mantiuk; Kede Ma",
@@ -10522,8 +10754,13 @@
           "HDR"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "00e0d7406e4f89af145bf4f1ae8716be6ff817d1",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Learning Differential Pyramid Representation for Tone Mapping",
       "authors": "Qirui Yang; Yinbo Li; Yihao Liu; Peng-Tao Jiang; Fangpu Zhang; Qihua Cheng; Huanjing Yue; Jingyu Yang",
@@ -10581,8 +10818,13 @@
           "ISP"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "46d877f922a35680c909495f48ba2dbc4a66405a",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Real-Time Scene-Adaptive Tone Mapping for High-Dynamic Range Object Detection",
       "authors": "Gongzhe Li; Linwei Qiu; Peibei Cao; Fengying Xie; Xiangyang Ji; Qilin Sun",
@@ -10639,8 +10881,13 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "cd5cdcdf55e5712e43ba12bf2254ac63a1f0a78f",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Neural Exposure Fusion for High-Dynamic Range Object Detection",
       "authors": "Emmanuel Onzon; Maximilian Bömer; Fahim Mannan; Felix Heide",
@@ -10695,7 +10942,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "A Perceptually Optimized and Self-Calibrated Tone Mapping Operator",
       "authors": "Peibei Cao; Chenyang Le; Yuming Fang; Kede Ma",
@@ -10749,8 +11000,13 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "13866a5f393913b673131ce43ca61964370020e5",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Adapting Quality Metrics to Tone Mapping",
       "authors": "Kenneth Chen; Dongyeon Kim; Yuta Asano; Alexandre Chapiro; Qi Sun; Rafał K. Mantiuk",
@@ -10805,8 +11061,13 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "87b046033ec94e841b74f1fe7d6dcf76bb418d18",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "HDR-VLM: HDR-Domain Adaptation of VLMs and Preference-Aligned Quality Assessment for HDR Video Color Grading",
       "authors": "Hao Yuan; Jiabin Zhang; Yajing Wu; Ruixuan Pang; Jing Li",
@@ -10862,8 +11123,13 @@
           "IQA"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback",
-        "github": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github": "verified_written",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_content_sha": "02ce0c3c896198129d66599c5fdfb9c368c799f6",
+        "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github_checked_on": "2026-12-06"
       },
       "title": "Seeing Beyond 8bits: Subjective and Objective Quality Assessment of HDR-UGC Videos",
       "authors": "Shreshth Saini; Bowen Chen; Neil Birkbeck; Yilin Wang; Balu Adsumilli; Alan C. Bovik",
@@ -10922,7 +11188,11 @@
           "IQA"
         ],
         "alphaxiv_checked_on": "2026-12-06",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "HDRSDR-VQA: A Subjective Video Quality Dataset for HDR and SDR Comparative Evaluation",
       "authors": "Bowen Chen; Cheng-han Lee; Yixu Chen; Zaixi Shang; Hai Wei; Alan C. Bovik",
@@ -10978,7 +11248,11 @@
       "sync": {
         "alphaxiv": "historical_anchor_not_resaved",
         "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "HDR or SDR? A Subjective and Objective Study of Scaled and Compressed Videos",
       "authors": "Joshua P. Ebenezer; Zaixi Shang; Yixu Chen; Yongjun Wu; Hai Wei; Sriram Sethuraman; Alan C. Bovik",
@@ -11034,7 +11308,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "CHUG: Crowdsourced User-Generated HDR Video Quality Dataset",
       "authors": "Shreshth Saini; Alan C. Bovik; Neil Birkbeck; Yilin Wang; Balu Adsumilli",
@@ -11088,7 +11366,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "BrightRate: Quality Assessment for User-Generated HDR Videos",
       "authors": "Shreshth Saini; Bowen Chen; Yilin Wang; Neil Birkbeck; Balu Adsumilli; Alan C. Bovik",
@@ -11142,7 +11424,11 @@
       "sync": {
         "alphaxiv": "pending_verified_arxiv_alias",
         "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
-        "github_survey_sync": "pending_readback"
+        "github_survey_sync": "verified_indexed",
+        "github_survey_checked_on": "2026-12-06",
+        "github_survey_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+        "github": "verified_indexed",
+        "github_index_sha": "f563be9cd235ffeb7da1e35942dcf1c18be7a898"
       },
       "title": "Dataset and Metric for Quality Assessment of HDR Tone Mapping: Detail Visibility, Color Naturalness, and Overall Quality",
       "authors": "Q. Jiang; X. Li; X. Wang; Z. Wang; G. Zhai（官方元数据缩写）",
@@ -11820,7 +12106,13 @@
       "existing_cards_corrected": 2,
       "new_alert": false,
       "source": "archive/RESEARCH_2026-12-06_HDR.md",
-      "sync": "pending_readback"
+      "sync": "verified_written_and_readback",
+      "github_content_commit": "cb457675522a2ee978c5cafa7a52d3c068ea41ff",
+      "verified_files": 60,
+      "camera_content_commit": "e8a2b40d6a2984150db30d7c9ede22509574a0be",
+      "camera_verified_files": 4,
+      "alphaxiv_new_saved": 35,
+      "alphaxiv_membership_verified": true
     }
   ]
 }

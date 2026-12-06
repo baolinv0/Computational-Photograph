@@ -41,11 +41,18 @@
 
 ## 持久化与回执
 
-- Computational-Photograph：主图、40卡、2旧卡、数据taxonomy、相关surveys、总图、入口与registry；状态pending_remote_write_and_readback。
-- CameraPaper：原局部TM五范式插入FastGaMer/DPRNet/MELD的证据位置，knowledge与当日日志联动；不改品牌论文统计，状态pending_remote_write_and_readback。
+- Computational-Photograph：主图、40卡、2旧卡、数据taxonomy、相关surveys、总图、入口与registry；状态verified_written_and_readback（60个文件逐项内容与blob SHA匹配）。
+- CameraPaper：原局部TM五范式插入FastGaMer/DPRNet/MELD的证据位置，knowledge与当日日志联动；不改品牌论文统计，状态verified_written_and_readback（4个文件逐项内容与blob SHA匹配）。
 - alphaXiv：先查membership再保存，35个缺失收藏已实际添加并逐ID回查；HDR31、IQA3、ISP1。HDRAgent、FreeMEF、CodedHDR已有membership并保留；没有修改Reading/Completed或已有分类；未写长笔记。
 - 没有可核arXiv别名的官方/DOI条目为pending_verified_arxiv_alias，不猜ID；历史上下文锚点不因本轮重复添加收藏。
 
 ## 未完成项
 
 精确最早日及匿名稿身份（FastGaMer等）；GMNet/HDRMovieformer全文访问与部分E1候选；ReITMv1-v2、ExposureInterpolationv1-v4和LumiVid全部实验差分；跨相机、全链能耗与独立复现。完整backlog位于主图，缺口不包装成已核结果。技术正文只含公开材料，未读取或披露私人项目状态。
+
+### 实际GitHub回执
+
+- Computational-Photograph内容提交：[cb45767](https://github.com/baolinv0/Computational-Photograph/commit/cb457675522a2ee978c5cafa7a52d3c068ea41ff)；60个变更文件已通过默认分支逐项fetch读回，内容和SHA匹配。
+- CameraPaper内容提交：[e8a2b40](https://github.com/baolinv0/CameraPaper/commit/e8a2b40d6a2984150db30d7c9ede22509574a0be)；4个变更文件已逐项读回，内容和SHA匹配。
+- 两库均基于读取的当前head构造commit，并以expected_sha更新main，force=false；未覆盖并发变更。
+- 本回执只更新同步状态，技术结论与首次公开/覆盖日期不因同步改变。非arXiv别名、E1全文和完整版本差分仍按上文pending。
