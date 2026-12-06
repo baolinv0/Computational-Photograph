@@ -134,7 +134,7 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 **2026-12-05｜多摄照明证据（Bridge + Boundary refinement）**：[Multi-Camera MIWB](papers/arxiv-2612.05766.md)把额外视野和异光谱响应作为主摄局部AWB的上下文；164K参数，不做像素级配准/输出融合。真实LSMI跨设备混合光与S25U单光源元数据实验不能互换；主[照明专题](surveys/low-light-raw-awb-illumination.md)，连接[Capture C2/C4/CH1](surveys/task-conditioned-capture-selection.md)。
 
 **2026-12-04｜任务条件化采集选择（Boundary/Counter-evidence）**：[ES-Suite](papers/arxiv-2612.03112.md) 将同场景多设置、冻结后端、GT oracle、实际采集成本纳入统一测量。当前预测可靠性≠下一次采集的选择效用；在定位/grounding，confidence 的正确性判别优于像素熵却未改善平均选帧。保留传统 AE 基线，分开 oracle ceiling、selector regret 和完整成本。[专题](surveys/task-conditioned-capture-selection.md)；不将机器视觉结论外推人类摄影或联合3A。
-研究路线补齐（2026-12-04，历史整理）：传统AE／Neural AE CVPR21（离线任务监督）／Neural Exposure Fusion CVPR24（多曝光特征利用）／ImageNet-ES CVPR24（受控采集基准）／Lens ICLR25（冻结模型在线适配）／PercepT 2026（中间特征评分，摘要级）与ES-Suite（效用和成本审计）。这些是并行路线与部分同组延续，不构成线性继承或独立共识。动作条件化价值预测是待验证方向；完整路线图、比较及最小实验见上述专题。
+研究路线补齐（2026-12-04，历史整理）：传统AE／Neural AE CVPR21（离线任务监督）／Neural Exposure Fusion CVPR24（多曝光特征利用）／ImageNet-ES CVPR24（受控采集基准）／Lens ICLR25（冻结模型在线适配）／PercepT 2026（中间特征评分，12-06正文补核）与ES-Suite（效用和成本审计）。这些是并行路线与部分同组延续，不构成线性继承或独立共识。动作条件化价值预测是待验证方向；完整路线图、比较及最小实验见上述专题。
 
 
 **2026-11-24：目标相关重建。** [Dem2TA](papers/arxiv-2611.27209.md) 在 SegDem 预训练基础上，用 reconstruction+语义/任务表征对齐适配 Demosaic，再冻结前端优化局部渲染。Table4 IoU 联合无对齐77.379→对齐80.023；两阶段与同时训练仅0.105差。小模型PSNR下降、任务IoU增加，说明指标不等价，不说明下降PSNR导致提升。新增独立[任务导向 RAW ISP](surveys/task-oriented-raw-isp.md) 路线，与人眼照片目标分离；保留固定重建强基线。
@@ -614,7 +614,7 @@ v0.1 建立时直接访问上述几篇 arXiv 页面未取得内容，当时没�
 - [CodedHDR](papers/arxiv-2612.00855.md)（GO-E）把双曝光SME RAW、噪声/饱和likelihood与冻结扩散先验组合；真实IMX378数据可跑，但4090仍需24秒至4分钟/帧。技术决策是优先设计测量，再压缩求解器。
 - [JDD-PRO](papers/arxiv-2612.01004.md)（Update/GO-E）把JDD从固定去噪点改为亮度噪声保留、色度噪声压制的连续控制；本周新增公开代码/数据，不重标为新研究。端侧sensor-to-display成本和自动ω仍缺。
 - [Manufactured Matches](papers/arxiv-2612.01644.md)（GO-E/Counter-evidence）证明参考引导修复会在开放集识别制造候选身份；恢复前端必须用陌生人FPIR验收，多帧真实观测与单图生成细节分开。
-- [PercepT](papers/arxiv-2612.03111.md)（PROBE）把IQA定义成目标模型在物理capture shift下的可识别性；早期特征有门控信号，但RAW/ISP、检测和端侧收益尚未证。
+- [PercepT](papers/arxiv-2612.03111.md)（PROBE）把IQA定义成目标模型在物理capture shift下的可识别性；早期特征有门控信号；12-06经原文提取文本复核，前10% blocks在自然场景比例下选择72.29% vs MSP 71.12%，评分延迟不等于完整系统成本。RAW/ISP、跨任务与端侧收益尚未证。见[Capture C5](surveys/task-conditioned-capture-selection.md)及[IQA Q5/H1/H2](surveys/artifact-grounded-reward-and-verification.md)；历史补核非新作。
 - [CALICO](papers/arxiv-2612.03945.md)（GO-E/Bridge）校准异构世界模型连接残差，解释搜索为何放大局部小误差；对影像Agent是可迁移机制，不是直接相机证据。
 - [ScaleSR](papers/arxiv-2612.01466.md)既有正文与专题已于12-03建立，本轮仅补registry与周快照，不重复正文。
 
