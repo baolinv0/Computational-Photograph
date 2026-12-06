@@ -131,6 +131,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T01｜采集与成像物理
 
+**HDR 路线补齐（2026-12-06，backfill）：** [HDR全局图](HDR/HDR_Papers_and_IQA.md)补足光学/空间曝光编码、事件/SPAD、真实RAW、包围曝光及交替曝光。LuckyHDR将输出约束为实际曝光像素组合，CodedHDR将测量likelihood引入生成反演，ApexHDR先构造可融合候选；这些分别改变观测、执行和中间状态，不合并为一种算法收益。RawHDRV顺序包围GT、S2R渲染域差距和真实端侧成本同步进入数据/部署边界。与[Capture Map](surveys/task-conditioned-capture-selection.md)及CameraPaper物理采集专题互联。
+
+
 **2026-12-05｜多摄照明证据（Bridge + Boundary refinement）**：[Multi-Camera MIWB](papers/arxiv-2612.05766.md)把额外视野和异光谱响应作为主摄局部AWB的上下文；164K参数，不做像素级配准/输出融合。真实LSMI跨设备混合光与S25U单光源元数据实验不能互换；主[照明专题](surveys/low-light-raw-awb-illumination.md)，连接[Capture C2/C4/CH1](surveys/task-conditioned-capture-selection.md)。
 
 **2026-12-04｜任务条件化采集选择（Boundary/Counter-evidence）**：[ES-Suite](papers/arxiv-2612.03112.md) 将同场景多设置、冻结后端、GT oracle、实际采集成本纳入统一测量。当前预测可靠性≠下一次采集的选择效用；在定位/grounding，confidence 的正确性判别优于像素熵却未改善平均选帧。保留传统 AE 基线，分开 oracle ceiling、selector regret 和完整成本。[专题](surveys/task-conditioned-capture-selection.md)；不将机器视觉结论外推人类摄影或联合3A。
@@ -164,6 +167,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 **判断**：模型表示、已有知识迁移和按指令命中区域是不同能力，不能把榜单或3D深度基准迁移成光度区域编辑的证据。**不变**：保持目标区域成功与未编辑区泄漏双独立指标。**系统**：离线大规模多任务数据/奖励训练或深度先验+逐层探针训练；在线源图+指令/参考→编辑器→独立空间保护检验；外部Agent仅负责动作/候选，不被上述研究证明已集成。详见[编辑执行器训练与几何专题](surveys/editor-understanding-and-geometry-training.md)。
 
 ### T02｜影调、颜色、意图与参考
+
+**HDR 目标与表示（2026-12-06，backfill/correction）：** [HDR图C/D路线](HDR/HDR_Papers_and_IQA.md#route-comparison)区分场景辐射、显示HDR、MEF观看图和任务渲染；MELD的生成教师→网格投影目标不是辐射GT。FastGaMer/DPRNet/MELD提供低分辨率决策与原生像素执行的不同实例。LumiVid当前v2为ACEScct/LTX-2.5，LogC3只对应v1；旧Dark Matters比较不外推到当前v2。具体表示保留[原canonical survey](surveys/vae-aware-hdr-representation.md)。
+
 **2026-11-21 新增**[AesDistill生成审美教师蒸馏](papers/arxiv-2611.25635.md)连接[摄影目标/属性/编辑器survey](surveys/photo-attribute-targets-and-editor-control.md)：目标来源由专家单一参考扩展到多教师外观分布；自动审美高分不能当真实偏好共识，需单独人评和结构保持。
 
 
@@ -181,7 +187,7 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 **2026-11-11 光照可控性分支**：[DynOLAT](papers/arxiv-2611.11210.md) 不直接由单个目标环境图生成整段人像视频，而是在 LightStage 动态 OLAT paired data 上训练同一视频多入射方向的响应基，再按目标 HDR 环境图在线**线性光域重组**；与 [Lux Post Facto](https://openaccess.thecvf.com/) / HumanOLAT / UniRelight 属于相邻/竞争的动态重照明路线，与 [Paste2Place](papers/arxiv-2611.09387.md) 只有 source-anchored bridge 的共同抽象，**非经证实直接继承**。**旧→新**：只比较新光照外观是否合理→增加控制方向/相对强度的可测接口。**不变**：准确光谱、局部曝光量、实时手机部署尚未验证；101 基、57帧1088p在 8×A100 下生成约26.89分钟，不能等同实时编辑。路线、采集和对照：[动态人像 OLAT relighting 专题](surveys/lighting-conditioned-portrait-video-relighting.md)。
 
-**2026-11-12 T02 增量：** [Dark Matters](papers/arxiv-2611.13504.md) 把 HDR 视频生成的表示接口前移到 frozen VAE 之前，使用 exposure-equivariant EquivFlow 保留 deep-dark chroma。与 LumiVid 的 LogC3、DiffHDR 的 Log-Gamma 是竞争表示路线；尚不能据此改写确定性 TM。详见 [VAE-Aware HDR Representation survey](surveys/vae-aware-hdr-representation.md)。
+**2026-11-12 T02 增量：** [Dark Matters](papers/arxiv-2611.13504.md) 把 HDR 视频生成的表示接口前移到 frozen VAE 之前，使用 exposure-equivariant EquivFlow 保留 deep-dark chroma。与 LumiVid v1 的 LogC3、DiffHDR 的 Log-Gamma 是竞争表示路线（2026-12-06校正：LumiVid v2已改ACEScct，不外推该比较）；尚不能据此改写确定性 TM。详见 [VAE-Aware HDR Representation survey](surveys/vae-aware-hdr-representation.md)。
 
 
 **2026-11-14｜T02/T03 三个不同控制对象（2 New + 1 substantive Update）：**
@@ -279,6 +285,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 **判断变化（New route / Boundary refinement）**：从「更好群体美学分数」细分为 crowd MOS / 单图个人美学 / 同场景编辑候选偏好。**不变**：物理色差、结构事实、编辑任务完成必须单独验收；Judge 的准确分数不自动意味着用户候选池可选择性提高。**离线**：冻结特征 + 非测试用户群监督 → 人群先验 → 独立同场景渲染偏好采集；**在线**：个人 K 条评分 → 后验权重 → 候选排序/保留原图；Agent 只调用评价接口，非已经验证的联合修图框架。详见[个人偏好与渲染评价 living survey](surveys/personalized-aesthetic-preference-and-rendering.md)。
 
 ### T04｜IQA、Reward 与偏好决策
+
+**HDR评价接口（2026-12-06，历史补齐）：** [显示条件专题](surveys/display-viewing-conditioned-visual-quality.md)横比ColorVideoVDP、HDRQA与跨显示TM适配；[IQA Map](surveys/artifact-grounded-reward-and-verification.md)将HDR-VLM/HDR-Q分到偏好/感知质量，并区分推理信息、离线标签与Q1保真。HDR主图保留评价与候选控制的边界，不因新评分器默认改变用户瓶颈。
+
 
 #### 2026-12-03｜T04/T01/T03：无GT邻帧保真评价的物理可辨识性
 
@@ -528,6 +537,8 @@ Topic ID / 稳定问题：
 
 ## 变更记录
 
+- 2026-12-06：指定HDR 2024–至今调研，64项分级记录、40项canonical卡补齐，补A/B采集融合与D/E渲染评价；纠正LumiVid版本、Dark指标与候选跟进归因。见[HDR主图](HDR/HDR_Papers_and_IQA.md)和[研究/归档记录](archive/RESEARCH_2026-12-06_HDR.md)。非每日64项New。
+
 - 2026-11-29：SIA 历史补齐，T02/T06 选择性视觉类比新增专题；非新通知。
 
 - 2026-11-26：新增 MAGPIE、HazeFlux 两项v1原文证据；新增多参考可执行空间控制独立专题并更新高效生成恢复专题。详见 [当日日更记录](archive/PAPER_WATCH_2026-11-26_daily.md)。
@@ -619,3 +630,4 @@ v0.1 建立时直接访问上述几篇 arXiv 页面未取得内容，当时没�
 - [ScaleSR](papers/arxiv-2612.01466.md)既有正文与专题已于12-03建立，本轮仅补registry与周快照，不重复正文。
 
 周度入口：[Recent_Papers_2026-12-04.md](Recent_Papers_2026-12-04.md)。
+

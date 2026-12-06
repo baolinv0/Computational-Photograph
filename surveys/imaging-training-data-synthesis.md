@@ -120,6 +120,14 @@ InvISP 是需要额外条件的分支：它共同设计前向和逆向 ISP。把
 
 有引用不等于实现继承；发表更早也不等于直接前作。SynLLIE 与 ISP-driven LLIE 作者和机制重叠，其正式扩展关系未核实，不能按两份独立证据重复计票。
 
+### HDR的教师目标与物理目标分开（2026-12-06 backfill）
+
+[MELD](../papers/arxiv-2612.03783.md)让大模型先给外观，再投影到联合曝光网格，从实际源像素重新渲染原生分辨率伪目标，在线只需缩略图控制器与局部仿射执行。与此前“直接生成候选再审核”相比，增加的是受限执行表示对目标的约束；这是综合机制比较，不据此宣称直接继承。投影减少几何漂移，但目标仍带教师偏好及算子表示偏置；自家PGT上的PSNR不能充当独立物理保真证据。输出为观看MEF图，不是scene-radiance HDR。
+
+HDR数据路线同时保留[Real-HDRV](../papers/arxiv-2405.00244.md)的分步运动/包围实采、[S2R-HDR](../papers/arxiv-2504.07667.md)的动态渲染与域适配、[RawHDRV](../papers/arxiv-2609.27274.md)的顺序七曝光融合目标。[GM-Diffusion](../papers/doi-10.1109-ICCV51701.2025.01629.md)的数据阶段先LoRA适配VAE预测gain map，经亮度/色域退化返回SDR自监督，再生成训练三元组；这也是伪目标构造，不能写成真实HDR GT或全流程冻结VAE。详细来源/成立条件插入[既有HDR数据分类](../HDR/HDR_Data_Taxonomy.md)，跨路线判断见[HDR主图](../HDR/HDR_Papers_and_IQA.md)。
+
+**判断更新：** 更强教师和更可控投影都能提高训练目标可用性，但物理观测真实性、目标偏好和模型训练效用必须分别审计。原有数据合成路线保持，新增受约束教师投影这一具体接口；与现有用户方案是否相容尚未实测。
+
 ## 历史工作矩阵
 
 这里的“目标”优先指用于该阶段学习的监督；必须结合阶段理解，不能把生成器监督和最终学生目标混成一个 GT。
@@ -319,3 +327,4 @@ The underwater literature provides three distinct supervision/evidence routes th
 [Dark-Zero](../papers/arxiv-2611.41583.md)（GO-E / Bridge+Boundary refinement；主T05，次T03/T01/X01/T06）。旧路线：固定物理参数分布随机退化、以真实视频/RAW拟合真实退化（RawMoment，互补而非同任务）、冻结生成先验（MR. Illuminate CVPR26，不需训练低照恢复器）。新路线根据当前恢复器的短期学习收益更新退化策略；直接改造 AdaptiveISP 2024 的顺序控制器，原摘要核验，作者明确引用。Learning to Simulate / learning-progress curriculum 亦是机制前序，尚需深读。
 
 离线：正常COCO RGB→逆sRGB→曝光/噪声/gamma/色增益四算子与顺序→合成低照→固定次数Solver更新→同对相对PSNR增益→PPO调策略。在线仅均值预处理+固定Solver一步；无在线Agent。Table3 DarkIR 三seed LOL full22.8392 vs uniform21.7617、frozen pretrained22.0461、absolute reward22.1020 dB；fixed与full LPIPS .1604/.1602几乎相同。**判断**：动态合成有条件增量，但PPO并非已证必要；同对训练后PSNR非独立真实验证收益，易奖励记忆/可学样本；逆sRGB非RAW、共享噪声随机变量不等价独立shot/read。400×600 FLOPs估计非端到端实测。强简单对照固定算子/预算，均匀 vs 分桶学习进展重采样，并用冻结真实验证集检查泛化。保留原物理数据合同和真实域评估，不自动扩张已有项目。原文 https://arxiv.org/html/2611.41583v1 ；前序 https://arxiv.org/abs/2410.22939 ；竞争 https://openaccess.thecvf.com/content/CVPR2026/html/Cho_MR._Illuminate_Zero-Shot_Low-Light_Image_Enhancement_with_Diffusion_Prior_CVPR_2026_paper.html 。
+

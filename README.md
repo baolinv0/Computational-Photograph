@@ -1,5 +1,7 @@
 # Computational-Photograph｜计算摄影研究库
 
+> **HDR 2024–至今文献地图（2026-12-06）**：[观测→重建→显示→评价的五路线总图](HDR/HDR_Papers_and_IQA.md)，含64项分级核验记录、数据/GT、部署条件和完整方案；复用已有HDR与专题正文。
+
 > **2026-11-27 周度增量：** [RAWPrism](papers/arxiv-2611.34359.md)（三任务RAW融合）、[PreciseRef](papers/arxiv-2611.33455.md)（精确信息恢复/错参考泄露）、[JarvisAura](papers/arxiv-2611.32299.md)（可编辑参考调色参数）、[PreserveReward](papers/arxiv-2611.34446.md)、[SPGSR](papers/arxiv-2611.34418.md)、[SPIRE](papers/arxiv-2611.34828.md)；[周快照](Recent_Papers_2026-11-27.md)。
 
 > **2026-11-26 Paper Watch：** [MAGPIE](papers/arxiv-2611.32462.md)（可执行3D代理与生成器适配）、[HazeFlux](papers/arxiv-2611.32632.md)（四步去雾与源空间旁路）；[本轮 Topic Update](archive/PAPER_WATCH_2026-11-26_daily.md) · [新专题：多参考空间控制](surveys/multi-reference-executable-scene-control.md)。
@@ -263,4 +265,5 @@
 - [critical-paper-research](skills/critical-paper-research/)：L1 论文快速筛选、L2 批判性深度审查、L3 可证伪研究计划；支持最近前作反查、实验归因、ISP/计算摄影部署专项与证据分级。
 - [CameraPaper 研究方法库](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/research-methodology/paper-review-framework.md)：跨论文的审查框架与经验 R01–R06。
 - 运行时安装与仓库归档是两个不同动作；参见 [Skill 安装说明](skills/critical-paper-research/README.md)。
+
 

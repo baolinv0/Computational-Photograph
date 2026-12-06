@@ -10,6 +10,17 @@
 | RAW-Adapter | RAW→感知模型 | 输入适配与任务表征 | 不必将可展示RGB作为唯一中介；本轮只核验路线摘要 |
 | SegDem | Bayer→RGB | 语义相关重建特征 | 2608.07916，Dem2TA 明确使用前序预训练基础；其余历史消融待全文补齐 |
 | Dem2TA | Bayer→demosaic→WB/CCM/gamma→局部tone/color/detail→任务 | 前端重建、表征对齐、后端参数 | 重建GT、DINO、任务表征与任务损失；两阶段训练 |
+## HDR前端的两条任务路线（2026-12-06 backfill）
+
+| 路线 | 输入→输出 | 控制/监督 | 证据与条件 |
+|---|---|---|---|
+| [Neural Exposure Fusion, CVPR2024](../papers/official-cvpr2024-neural-exposure-fusion.md) | 多曝光LDR→语义特征→检测 | local cross-attention，检测损失 | 真正增加了曝光观测；应与同输入信息的简单融合/特征融合比较，不输出摄影HDR |
+| [Real-Time Scene-Adaptive TM, NeurIPS2025](../papers/arxiv-2608.30400.md) | HDR RAW→神经光度归一化→局部TM→检测 | scale-equivariant无bias网络、任务损失 | RoD/RhoVision为同sensor跨场景；Jetson AGX Orin FP16 Lite 4096×2160约22ms，不含完整采集/显示/编码 |
+
+**旧判断→新证据→现在判断：** 任务相关前端不仅能改重建/ISP参数，也可选择保留多曝光特征作为中间表示。两条路线与Dem2TA共享任务目标，输入和优化位置不同，关系为竞争/互补（综合推断）。人眼保真、未知任务、跨传感器仍保留独立基线。NeurIPS2025公开早于其2026-08-31 arXiv上传；LEGACY已记录2026-09-03覆盖，不重新计新。
+
+在线分别是“多曝光→任务特征”和“RAW→任务渲染”，离线均要匹配任务标签、backbone、数据量和优化预算。不自动添加Agent。跨采集与显示接口见[HDR总图](../HDR/HDR_Papers_and_IQA.md)，与[Capture Map](task-conditioned-capture-selection.md)连接Q5但不宣称已闭环控制曝光。
+
 ## 证据与判断
 [Dem2TA](../papers/arxiv-2611.27209.md) v1 Table4：下游仅适配77.262、联合无对齐77.379、表征对齐80.023、完整81.152 IoU；主要证据支持表征对齐，不是阶段划分本身（同步完整81.047）。Table3 S模型重建PSNR44.2218→42.7870、IoU77.064→80.495；下游也变化，不等于降低PSNR导致任务提升。Table2 100真实RAW、1112人工复核SAM3 masks、box prompts，TA-ISP同前端82.890→83.519 IoU；不是通用检测/人眼质量/部署证据。
 旧判断：先得到最忠实RGB再适配任务。新证据：在目标已知、联合训练且有监督时，任务相关重建表征可产生增量；传统重建目标仍是照片、人眼保真、未知任务的重要基线。尚非跨团队共识。
@@ -21,3 +32,6 @@
 - https://arxiv.org/abs/2608.07916 （SegDem，前序身份与摘要）
 - https://arxiv.org/abs/2509.13762 （TA-ISP，前序身份与摘要）
 - AdaptiveISP / RAW-Adapter 历史原文消融、真实跨相机与任务目标转移待核验；不作为本轮新增。
+
+
+- 2026-12-06 HDR backfill原始来源：CVF2024 Onzon NEF；NeurIPS2025 Li等task-oriented TM，方法与实验选节已核，链接及条件见两张canonical卡。

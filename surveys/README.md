@@ -64,6 +64,11 @@
 - [可执行空间控制](multi-reference-executable-scene-control.md)：[RulerEdit](../papers/arxiv-2612.06292.md)，量化相对尺寸目标与专用控制；[IQA Map](artifact-grounded-reward-and-verification.md)连接Q3/Q5。
 - [检索与归档记录](../archive/PAPER_WATCH_2026-12-05_daily.md)。
 
+
+## HDR 跨路线主入口（2024–2026，2026-12-06补齐）
+
+[HDR 文献地图](../HDR/HDR_Papers_and_IQA.md)复用原有HDR正文，按采集/融合/缺失信息/显示目标/评价组织64项记录。它负责跨路线比较；[VAE表示](vae-aware-hdr-representation.md)、[未知TMO](blind-video-inverse-tone-mapping.md)、[显示评价](display-viewing-conditioned-visual-quality.md)、[手机与事件部署](mobile-isp-and-event-hdr-efficiency.md)、[RAW 3D](low-light-raw-neural-rendering.md)继续维护各自技术综合。历史backfill、版本纠错与新研究分开，非64项New。
+
 ## 专题
 
 ### 2026-12-03 补充｜同场景参考可靠性与候选早退
@@ -124,7 +129,7 @@
 ## 2026-11-12 新建与更新
 
 - [Low-Light RAW Neural Rendering](low-light-raw-neural-rendering.md) — T03/T01：RawNeRF、LE3D、From Chaos to Clarity、HDRSplat 与 RetinexGS 的 RAW 3DGS 竞争路线。
-- [VAE-Aware HDR Representation](vae-aware-hdr-representation.md) — T02/T03：LumiVid LogC3、DiffHDR Log-Gamma、Dark Matters EquivFlow 的冻结 VAE 前表示路线。
+- [VAE-Aware HDR Representation](vae-aware-hdr-representation.md) — T02/T03：LumiVid v1 LogC3（v2改ACEScct）、DiffHDR Log-Gamma、Dark Matters EquivFlow 的冻结 VAE 前表示路线。
 - [LR-Anchored Real-ISR Preference Optimization](lr-anchored-real-isr-preference-optimization.md) — T04/T03：DSPO、DiffusionNFT 与 LucidNFT 的 reward / preference / LR-faithfulness 路线。
 - 更新 [高效生成式恢复](efficient-generative-restoration.md)：补入 DVFace v2 的 one-step 视频人脸实测成本。
 - 更新 [低光与颜色 IQA](low-light-iqa-and-gt-validity.md)：补入 LucidNFT v4 的 reward-independent human study。
@@ -179,3 +184,4 @@
 | T06 Agent与控制 | [AgenticIR（CameraPaper唯一主综述）](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) · [多参考控制/AUTOREF](multi-reference-executable-scene-control.md) · [多轮编辑保真](multi-turn-editing-preservation.md) · [选择性恢复与任务效用](selective-task-aware-restoration.md) |
 | X01 效率与部署 | [高效生成恢复](efficient-generative-restoration.md) · [移动ISP与端侧效率](mobile-isp-and-event-hdr-efficiency.md) · [扩散缓存预测](diffusion-inference-caching-forecasting.md) |
 跨主题连接以具体论文贡献为准；本表是导航归组而非排他分类。未在表中列出的专题仍由动态索引纳入。维护要求见 [执行协议](../archive/PAPER_WATCH_V3.md)。此次只整理入口与规则，不声称重新核验历史文献。
+

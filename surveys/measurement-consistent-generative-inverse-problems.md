@@ -29,6 +29,12 @@ FFHQ HDR（clip factor 2）PSNR：DAPS 27.48、SITCOM 28.13、FANO 29.88 dB；FA
 
 判断更新：之前「增加数据一致性约束可能有利」，现在追加「数据一致性优化的变量选择和 prior distribution 几何可以成为独立失败原因」。不变：测量 consistency 不能恢复未采集的真实细节，也不证明 sensor RAW、曝光/GT 实体成立条件；移动实时后端仍以确定性轻量算子为优先对照。
 
+### HDR：已知编码测量与未知响应锚定不是同一个约束（2026-12-06）
+
+[CodedHDR](../papers/arxiv-2612.00855.md)的空间长短曝光RAW增加真实观测，再用曝光/噪声相关likelihood与饱和下界约束冻结先验；相对普通单曝光的收益含输入信息优势。真实27视频无配对HDR GT，桌面采样仍需秒至分钟/帧。[UniHDR](../papers/arxiv-2611.40149.md)针对已有单图估响应并按噪声选择latent锚定；错误响应假设会使约束有害，不能把估计operator当已知物理模型。两者与本页的后验约束共享抽象机制，非直接继承声明。
+
+**判断更新：** “有数据一致性”不足以比较方法；需写明新增测量、operator可知性、饱和信息和噪声模型。未测缺失区的真实性不能由似然一致自动证明。HDR系统比较与真实成本保留[HDR主地图](../HDR/HDR_Papers_and_IQA.md)，本页作为T03桥接。
+
 ## 完整方案
 **目标**：已知 A 下的可信 x；非目标：替代未知相机 CCM/AWB/Tone Mapping 风格映射。
 **在线**：y+校准 A+噪声 law→预训练生成先验→选择 (a) stepwise guide，(b) annealed x/ε search，或 (c) operator-trained posterior flow→x_hat→测量一致性 + GT fidelity/LPIPS/结构验证。对 A mismatch 的偏差另作敏感性评估。
@@ -43,3 +49,4 @@ DAPS、SITCOM、DiffRGD、INO、BAM、Dual Flow 的完整 matched-budget 复审�
 - [FANO 2611.08923v1](https://arxiv.org/abs/2611.08923v1) · [详细卡](../papers/arxiv-2611.08923.md)
 - [Dual Flow](../papers/arxiv-2611.05843.md) · [BAM](../papers/arxiv-2609.39660.md)
 - [既有高效生成式恢复](efficient-generative-restoration.md)
+

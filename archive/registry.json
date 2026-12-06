@@ -131,7 +131,7 @@
       "earliest_source": "indexed_arxiv_metadata",
       "source_version": null,
       "first_covered": "2026-10-01",
-      "checked_on": "2026-10-03",
+      "checked_on": "2026-12-06",
       "verification_scope": "indexed_primary_abstract_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2609.39624.md",
@@ -143,14 +143,51 @@
           "date": "2026-10-03",
           "brief": "2026-10-01",
           "new_alert": false
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
         "github": "written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
-        "notion": "hub_indexed"
-      }
+        "notion": "hub_indexed",
+        "github_survey_sync": "pending_readback"
+      },
+      "authors": "Mehmet Emre Andıran; Zhuoqian Yang; Liying Lu; Mathieu Salzmann; Sabine Süsstrunk",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "value_type": "退化分布覆盖与双侧clipping恢复",
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v1",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2609.39624.md",
+      "record_status": "canonical_card"
     },
     {
       "id": "arxiv-2609.37732",
@@ -602,7 +639,7 @@
       "earliest_source": "arxiv_v1",
       "source_version": "v1",
       "first_covered": "2026-10-09",
-      "checked_on": "2026-10-09",
+      "checked_on": "2026-12-06",
       "verification_scope": "selected_sections_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2609.37742.md",
@@ -614,14 +651,50 @@
           "date": "2026-10-09",
           "brief": "2026-10-09",
           "new_alert": true
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
         "github": "written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
-        "notion": "hub_indexed"
-      }
+        "notion": "hub_indexed",
+        "github_survey_sync": "pending_readback"
+      },
+      "authors": "Alkim Domeke; Michael Kühr; Roman Gilliatt; Mohammad Hamad; Sebastian Steinhorst; Bing Li; Long Cheng; Mert D. Pesé",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "control",
+        "audit"
+      ],
+      "canonical_survey": "surveys/task-conditioned-capture-selection.md",
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "value_type": "跨曝光照明稳定性反证/融合可靠性审计",
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v1",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2609.37742.md",
+      "record_status": "canonical_card"
     },
     {
       "id": "product-oppo-find-x10-global-preview",
@@ -669,7 +742,7 @@
       "earliest_source": "arxiv_v1",
       "source_version": "v1",
       "first_covered": "2026-10-16",
-      "checked_on": "2026-10-16",
+      "checked_on": "2026-12-06",
       "verification_scope": "selected_sections_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2610.18733.md",
@@ -681,14 +754,50 @@
           "date": "2026-10-16",
           "brief": "2026-10-16",
           "new_alert": true
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
         "github": "written",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
-        "notion": "hub_indexed"
-      }
+        "notion": "hub_indexed",
+        "github_survey_sync": "pending_readback"
+      },
+      "authors": "Zhengguo Li; Chaobing Zheng; Wei Wang",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "control",
+        "audit"
+      ],
+      "canonical_survey": "surveys/task-conditioned-capture-selection.md",
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "PROBE",
+      "value_type": "采集前空间曝光控制",
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v2, 2026-10-16",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2610.18733.md",
+      "record_status": "canonical_card"
     },
     {
       "id": "arxiv-2610.14630",
@@ -2244,13 +2353,13 @@
       "title": "HIVE-Diff: High Frame Rate HDR Video Reconstruction from a Single LDR Frame and Events",
       "aliases": [],
       "kind": "paper",
-      "topic": "T01",
+      "topic": "HDR",
       "source": "https://arxiv.org/abs/2611.03465v1",
       "earliest_public_verified": "2026-11-02",
       "earliest_source": "arxiv_v1_paper_header",
       "source_version": "v1",
       "first_covered": "2026-11-05",
-      "checked_on": "2026-11-05",
+      "checked_on": "2026-12-06",
       "verification_scope": "selected_original_paper_methods_results_limitations_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.03465.md",
@@ -2263,6 +2372,13 @@
           "new_alert": false,
           "brief": "2026-11-05 catch-up",
           "note": "First public during 2026-10-25–11-05 suspension gap; explicitly user-requested recovery. No claim of first publication today; prior dated paper-watch notification history separately checked as available."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
@@ -2270,8 +2386,38 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
         "notion": "hub_indexed_verified",
-        "camerapaper": "pending_company_metadata_check_if_applicable"
-      }
+        "camerapaper": "pending_company_metadata_check_if_applicable",
+        "github_survey_sync": "pending_readback"
+      },
+      "authors": "Caixin Wang; Qingrui Wang; Jie Zhang; Ralph Etienne-Cummings",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "PROBE",
+      "value_type": "单参考LDR+event的HDR时间扩展",
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v1",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2611.03465.md",
+      "record_status": "canonical_card"
     },
     {
       "id": "arxiv-2611.04811",
@@ -2713,7 +2859,7 @@
       "earliest_source": "arxiv_v1",
       "source_version": "v1",
       "first_covered": "2026-11-07",
-      "checked_on": "2026-11-07",
+      "checked_on": "2026-12-06",
       "verification_scope": "selected_sections_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.07665.md",
@@ -2726,6 +2872,13 @@
           "new_alert": true,
           "brief": "Paper Watch v3.2 2026-11-07",
           "note": "New 2026-11-05 arXiv v1 in 2026-11-06 cs.CV list; compared against prior successful 2026-11-06 report and registry. Technical selected sections verified; author's data not independently replicated."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
@@ -2733,8 +2886,38 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
         "notion": "not_modified_in_this_run",
-        "camerapaper": "not_modified_in_this_run"
-      }
+        "camerapaper": "not_modified_in_this_run",
+        "github_survey_sync": "pending_readback"
+      },
+      "authors": "Yapeng Meng; Yuguo Chen; Xiangru Chen; Shaojun Xu; Xuezhen Wang; Lijian Wang; Zheyu Yang; Yihan Lin; Luping Shi; Rong Zhao",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "value_type": "CVS互补采集+视频生成重建",
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v1",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2611.07665.md",
+      "record_status": "canonical_card"
     },
     {
       "id": "arxiv-2611.07543",
@@ -3426,24 +3609,25 @@
       "main_theme": "T02",
       "secondary_themes": [
         "T03",
+        "T05",
         "X01"
       ],
       "system_roles": [
-        "target",
+        "representation",
         "execution",
-        "training",
-        "evaluation"
+        "training"
       ],
       "map_change": [
-        "New route"
+        "Boundary refinement",
+        "Bridge"
       ],
-      "verdict": "GO",
+      "verdict": "PROBE",
       "source": "https://arxiv.org/abs/2611.13504v1",
       "earliest_public_verified": "2026-11-10",
       "earliest_source": "arxiv_v1_public_record_earlier_non_arxiv_publication_not_exhaustively_verified",
       "source_version": "v1",
       "first_covered": "2026-11-12",
-      "checked_on": "2026-11-12",
+      "checked_on": "2026-12-06",
       "verification_scope": "full_paper_methods_vae_tests_main_results_and_ablations_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.13504.md",
@@ -3458,6 +3642,13 @@
           "earliest_public_date": "2026-11-10",
           "brief": "2026-11-12 Paper Watch v3.2 Topic Update",
           "note": "First arXiv v1 2026-11-10 03:16 UTC; appeared in the 2026-11-11 cs.CV new listing. Full paper and VAE/encoding ablations checked; no independent replication."
+        },
+        {
+          "type": "correction",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
@@ -3466,8 +3657,20 @@
         "notion": "not_modified_in_this_run",
         "camerapaper": "not_modified_in_this_run",
         "alphaxiv_folder": "HDR",
-        "notation": "canonical-card-survey-map-and-alphaxiv-membership-readback-verified-2026-11-12"
-      }
+        "notation": "canonical-card-survey-map-and-alphaxiv-membership-readback-verified-2026-11-12",
+        "github_survey_sync": "pending_readback"
+      },
+      "value_type": "曝光等变的VAE前表示",
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v1",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2611.13504.md",
+      "record_status": "canonical_card"
     },
     {
       "id": "arxiv-2603.05947",
@@ -4037,29 +4240,27 @@
       "topic": "HDR",
       "main_theme": "T02",
       "secondary_themes": [
-        "T01",
         "T03",
-        "T05"
+        "T05",
+        "X01"
       ],
       "system_roles": [
-        "observation_model",
-        "target",
-        "training",
         "execution",
-        "evaluation"
+        "state",
+        "training"
       ],
       "map_change": [
-        "New route",
-        "Boundary refinement"
+        "Boundary refinement",
+        "Bridge"
       ],
-      "verdict": "GO",
+      "verdict": "PROBE",
       "source": "https://arxiv.org/abs/2611.15146v1",
       "earliest_public_verified": "2026-11-11",
       "earliest_source": "arxiv_v1_2026-11-11_07:36UTC_earlier_public_material_not_exhaustively_checked",
       "source_version": "v1",
       "first_public_new_listing_verified": "2026-11-13",
       "first_covered": "2026-11-14",
-      "checked_on": "2026-11-14",
+      "checked_on": "2026-12-06",
       "verification_scope": "arxiv_v1_html_related_work_training_operator_grid_ablation_boundaries_checked",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.15146.md",
@@ -4074,6 +4275,13 @@
           "earliest_public_date": "2026-11-11",
           "brief": "Paper Watch v3.2 Topic T02/T03",
           "note": "New v1 on previously uncovered 2026-11-13 public listing. Different problem interface from Dark Matters frozen-VAE color encoding; original results only."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
@@ -4082,8 +4290,20 @@
         "notion": "not_attempted",
         "camerapaper": "not_applicable",
         "alphaxiv_folder": "HDR",
-        "notation": "2026-11-14 canonical card and surveys reread; alphaXiv membership reread"
-      }
+        "notation": "2026-11-14 canonical card and surveys reread; alphaXiv membership reread",
+        "github_survey_sync": "pending_readback"
+      },
+      "value_type": "未知TMO下的后验偏差",
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v2 2026-11-16 (raw PDF header); v1 earliest date from existing record and primary-indexed metadata, version diff not fully audited",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2611.15146.md",
+      "record_status": "canonical_card"
     },
     {
       "id": "arxiv-2611.14608",
@@ -6988,7 +7208,7 @@
     {
       "kind": "paper",
       "first_covered": "2026-12-04",
-      "checked_on": "2026-12-04",
+      "checked_on": "2026-12-06",
       "independent_replication": "not_performed",
       "source": "https://arxiv.org/abs/2612.00855v1",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.00855.md",
@@ -7002,26 +7222,28 @@
       "main_theme": "T01",
       "secondary_themes": [
         "T03",
-        "T05"
+        "T05",
+        "X01"
       ],
       "system_roles": [
-        "sensor capture",
-        "physical inverse solver",
-        "HDR video"
+        "capture",
+        "execution",
+        "data",
+        "training"
       ],
       "map_change": [
-        "New route",
-        "System-boundary evidence"
+        "Boundary refinement",
+        "Bridge"
       ],
       "verdict": "GO-E",
-      "value_type": "commercial SME sensor plus physics-grounded diffusion HDR",
+      "value_type": "空间复用曝光RAW+测量一致生成反演",
       "earliest_public_verified": "2026-12-02",
       "earliest_source": "arXiv v1 submitted 2026-12-01 03:42 UTC; earlier public source search not exhaustive",
       "arxiv_v1_first_submitted": "2026-12-01",
       "source_version": "v1",
       "decision_key": "coded_dual_exposure_raw_saturation_bound_diffusion_likelihood",
       "decision_boundary": "27 real videos lack HDR GT; 24 seconds to 4 minutes per frame on RTX 4090; adjacent frame flow for video",
-      "canonical_survey": "LITERATURE_MAP.md",
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
       "verification_scope": "full_arxiv_v1_main_and_supplement_plus_official_code_data_readme_checked; not_independently_replicated",
       "events": [
         {
@@ -7030,6 +7252,13 @@
           "new_alert": true,
           "brief": "Recent_Papers_2026-12-04.md",
           "note": "New arXiv v1 with runnable code and released IMX378 coded RAW data."
+        },
+        {
+          "type": "supporting_evidence",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Existing first_covered and public-date evidence retained."
         }
       ],
       "sync": {
@@ -7038,10 +7267,24 @@
         "github_checked_on": "2026-12-04",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR",
-        "alphaxiv_checked_on": "2026-12-04",
+        "alphaxiv_checked_on": "2026-12-06",
         "notion": "hub_indexed_verified",
-        "notion_checked_on": "2026-12-04"
-      }
+        "notion_checked_on": "2026-12-04",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "github_survey_sync": "pending_readback"
+      },
+      "review_history": [
+        {
+          "checked_on": "2026-12-06",
+          "scope": "selected_sections_checked",
+          "source_version": "v1",
+          "note": "Original selected sections or official material reread for HDR survey; previous numeric claims not automatically inherited."
+        }
+      ],
+      "canonical_card": "papers/arxiv-2612.00855.md",
+      "record_status": "canonical_card"
     },
     {
       "kind": "paper",
@@ -7626,9 +7869,3319 @@
         "alphaxiv_folder": "Agent",
         "alphaxiv_checked_on": "2026-12-05"
       }
+    },
+    {
+      "id": "arxiv-2401.00766",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Exposure Bracketing Is All You Need For A High-Quality Image",
+      "authors": "Zhilu Zhang; Shuohao Zhang; Renlong Wu; Zifei Yan; Wangmeng Zuo",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "degradation-aware-multi-exposure-restoration",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2401.00766",
+      "source_version": "v5 (2025-01-24)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-01-01",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-01-01",
+      "publication": "ICLR 2025",
+      "decision_key": "degradation-aware-multi-exposure-restoration",
+      "decision_boundary": "作者明确需按传感器噪声特点定制训练；手机采集示例不是手机端推理证据。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2401.00766.md",
+      "canonical_card": "papers/arxiv-2401.00766.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2403.03447",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "HDRFlow: Real-Time HDR Video Reconstruction with Large Motions",
+      "authors": "Gangwei Xu; Yujin Wang; Jinwei Gu; Tianfan Xue; Xin Yang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "alternating-exposure-task-oriented-alignment",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2403.03447",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-03-06",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-03-06",
+      "publication": "CVPR 2024",
+      "decision_key": "alternating-exposure-task-oriented-alignment",
+      "decision_boundary": "桌面GPU模型链计时，不含完整曝光采集/编码；训练数据增加贡献与结构贡献分开。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2403.03447.md",
+      "canonical_card": "papers/arxiv-2403.03447.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2404.00849",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Generating Content for HDR Deghosting from Frequency View",
+      "authors": "Tao Hu; Qingsen Yan; Yuankai Qi; Yanning Zhang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "multi-exposure-generative-prior",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2404.00849",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-04-01",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-04-01",
+      "publication": "CVPR 2024",
+      "decision_key": "multi-exposure-generative-prior",
+      "decision_boundary": "Table4时间仅DM子模块；速度相对早期整图diffusion，不能当完整部署时延。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2404.00849.md",
+      "canonical_card": "papers/arxiv-2404.00849.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2405.00244",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Towards Real-World HDR Video Reconstruction: A Large-Scale Benchmark Dataset and A Two-Stage Alignment Network",
+      "authors": "Yong Shu; Liquan Shen; Xiangyu Hu; Mengyao Li; Zihao Zhou",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "hdr-video-data-and-domain-gap",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2405.00244",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-04-30",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-04-30",
+      "publication": "CVPR 2024",
+      "decision_key": "hdr-video-data-and-domain-gap",
+      "decision_boundary": "并非连续动态同时HDR真值；短曝光栈内近静态、人工移动的运动和模糊分布有边界；首传UTC4月30日，北京5月1日。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2405.00244.md",
+      "canonical_card": "papers/arxiv-2405.00244.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2407.13309",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Exposure Completing for Temporally Consistent Neural High Dynamic Range Video Rendering",
+      "authors": "Jiahao Cui; Wei Jiang; Zhan Peng; Zhiyu Pan; Zhiguo Cao",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "temporal-exposure-completion",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2407.13309",
+      "source_version": "v2 (2024-08-04)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-07-18",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-07-18",
+      "publication": "ACM Multimedia 2024",
+      "decision_key": "temporal-exposure-completion",
+      "decision_boundary": "插值得到的候选不是实际同时曝光；真实遮挡、全曝光缺失信息仍难恢复。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2407.13309.md",
+      "canonical_card": "papers/arxiv-2407.13309.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2407.16308",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "SAFNet: Selective Alignment Fusion Network for Efficient HDR Imaging",
+      "authors": "Lingtong Kong; Bo Li; Yike Xiong; Hao Zhang; Hong Gu; Jinwei Chen",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "selective-alignment-and-explicit-fusion",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2407.16308",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-07-23",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-07-23",
+      "publication": "ECCV 2024",
+      "decision_key": "selective-alignment-and-explicit-fusion",
+      "decision_boundary": "vivo作者署名已核，不等于手机产品采用；没有从A30数据推导手机速度。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2407.16308.md",
+      "canonical_card": "papers/arxiv-2407.16308.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2501.11515",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "UltraFusion: Ultra High Dynamic Imaging using Exposure Fusion",
+      "authors": "Zixuan Chen; Yujin Wang; Xin Cai; Zhiyuan You; Zheming Lu; Fan Zhang; Shi Guo; Tianfan Xue",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T04",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "target",
+        "data",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "generative-exposure-fusion",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2501.11515",
+      "source_version": "v4 (2025-04-23)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2025-01-20",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2025-01-20",
+      "publication": "CVPR 2025",
+      "decision_key": "generative-exposure-fusion",
+      "decision_boundary": "Introduction 明确输出 tone-mapped LDR 而非 linear HDR；具体 gamut/编码未核验；短曝光没有有效信息时生成仍不可靠；软参考允许结构偏移。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2501.11515.md",
+      "canonical_card": "papers/arxiv-2501.11515.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2503.07235",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "Retinex-MEF: Retinex-based Glare Effects Aware Unsupervised Multi-Exposure Image Fusion",
+      "authors": "Haowen Bai; Jiangshe Zhang; Zixiang Zhao; Lilun Deng; Yukun Cui; Shuang Xu",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T04",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "target",
+        "data",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "controllable-multi-exposure-rendering",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2503.07235",
+      "source_version": "v2 (2025-08-01)",
+      "verification_scope": "abstract_checked",
+      "earliest_public_verified": "2025-03-10",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2025-03-10",
+      "publication": "ICCV 2025",
+      "decision_key": "controllable-multi-exposure-rendering",
+      "decision_boundary": "不能把可控曝光/眩光模型等同物理场景radiance恢复；精细数值和跨域待读。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2503.07235",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2504.07667",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "S2R-HDR: A Large-Scale Rendered Dataset for HDR Fusion",
+      "authors": "Yujin Wang; Jiarui Wu; Yichen Bian; Fan Zhang; Tianfan Xue",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "synthetic-hdr-data-and-sim-to-real",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2504.07667",
+      "source_version": "v2 (2026-02-14)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2025-04-10",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2025-04-10",
+      "publication": "ICLR 2026",
+      "decision_key": "synthetic-hdr-data-and-sim-to-real",
+      "decision_boundary": "额外数据规模和域适配不能混成纯架构收益；渲染真实性/真实传感器噪声仍有域差。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2504.07667.md",
+      "canonical_card": "papers/arxiv-2504.07667.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2506.23537",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "AFUNet: Cross-Iterative Alignment-Fusion Synergy for HDR Reconstruction via Deep Unfolding Paradigm",
+      "authors": "Xinyue Li; Zhangkai Ni; Wenhan Yang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "iterative-alignment-fusion",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2506.23537",
+      "source_version": "v2 (2025-07-05)",
+      "verification_scope": "abstract_checked",
+      "earliest_public_verified": "2025-06-30",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2025-06-30",
+      "publication": "ICCV 2025",
+      "decision_key": "iterative-alignment-fusion",
+      "decision_boundary": "数学展开形式本身不保证真实场景可靠或推理收敛；需精读对照。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2506.23537",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "official-openreview-buzIPnGxA8",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "DeAltHDR: Learning HDR Video Reconstruction from Degraded Alternating Exposure Sequences",
+      "authors": "Shuohao Zhang; Zhilu Zhang; Rongjian Xu; Xiaohe Wu; Wangmeng Zuo",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "degradation-aware-alternating-exposure-video",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://openreview.net/forum?id=buzIPnGxA8",
+      "source_version": "ICLR 2026 official project; anonymous PDF excerpt",
+      "verification_scope": "official_project_and_abstract_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "publication": "ICLR 2026; 2025匿名稿已存在但精确首公开日未闭环",
+      "decision_key": "degradation-aware-alternating-exposure-video",
+      "decision_boundary": "精确首公开日和完整实验尚未核；不从标题或其他论文比较表继承数值。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-official-openreview-buzIPnGxA8",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2603.14920",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "F2HDR: Two-Stage HDR Video Reconstruction via Flow Adapter and Physical Motion Modeling",
+      "authors": "Huanjing Yue; Dawei Li; Shaoxiong Tu; Jingyu Yang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "hdr-task-adapted-motion",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2603.14920",
+      "source_version": "v2 (2026-03-18)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-03-16",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-03-16",
+      "publication": "CVPR 2026",
+      "decision_key": "hdr-task-adapted-motion",
+      "decision_boundary": "flow标签由MemFlow在HDRGT上估计，不是直接实测运动；桌面速度低于HDRFlow，不能称统一最优。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2603.14920.md",
+      "canonical_card": "papers/arxiv-2603.14920.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "official-cvpr2026-lrhdr",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "LRHDR: Learning Representation-enhanced HDR Video Reconstruction",
+      "authors": "Chenzhuo Liao; Xin Chen; Bingchen Li; Yu Meng; Tao Yue; Xuemei Hu",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "temporal-completion-and-cross-exposure-representation",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://github.com/C11en/LRHDR",
+      "source_version": "official implementation README (2026-12-06 checked)",
+      "verification_scope": "official_code_readme_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "publication": "CVPR 2026",
+      "decision_key": "temporal-completion-and-cross-exposure-representation",
+      "decision_boundary": "原文与最早日期待核；冻结FILM仍计成本；不能照搬ApexHDR表代替原文。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-official-cvpr2026-lrhdr",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2606.09110",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "Agent",
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "HDRAgent: An Agentic Framework for Multi-Exposure HDR Imaging",
+      "authors": "Weiyu Zhou; Tao Hu; Yijian Wang; Xiaogang Xu; Ruixing Wang; Qingsen Yan",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T01",
+        "T02",
+        "T04"
+      ],
+      "system_roles": [
+        "policy",
+        "execution",
+        "evaluation"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "agentic-hdr-strategy-selection",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2606.09110",
+      "source_version": "v1 (PDF header)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-06-08",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-06-08",
+      "publication": "arXiv 2026",
+      "decision_key": "agentic-hdr-strategy-selection",
+      "decision_boundary": "未见完整API/工具端到端时延、等预算best-of-N、单独反馈消融；不能把0.1–0.3dB增益完全归Agent。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2606.09110",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2606.27905",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "There and Back Again: A Flexible-Frame Transformer for Multi-Exposure Fusion",
+      "authors": "Lishen Qu; Yao Liu; Shihao Zhou; Jie Liang; Hui Zeng; Lei Zhang; Jufeng Yang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T04",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "target",
+        "data",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "variable-frame-multi-exposure-fusion",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2606.27905",
+      "source_version": "v2 (2026-06-29)",
+      "verification_scope": "abstract_checked",
+      "earliest_public_verified": "2026-06-26",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-06-26",
+      "publication": "ECCV 2026",
+      "decision_key": "variable-frame-multi-exposure-fusion",
+      "decision_boundary": "输入数量灵活不等于成本随帧数不增加；大运动配准和显示目标真值待深审。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2606.27905",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2612.00878",
+      "kind": "paper",
+      "first_covered": "2026-12-04",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "ApexHDR: Alternating-Pattern Exposure HDR Video Reconstruction via Cross-Exposure Guided Interpolation and Denoising",
+      "authors": "Haowen Bai; Lilun Deng; Yukun Cui; Rui Gong; Qihao Zhao; Konrad Schindler; Kim-Hui Yap; Zixiang Zhao",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "temporal-exposure-completion-and-guided-denoising",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.00878",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-12-01",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-12-01",
+      "publication": "arXiv 2026",
+      "decision_key": "temporal-exposure-completion-and-guided-denoising",
+      "decision_boundary": "Table5 720p969GFLOPs排除warp/DCN且无实测时延；真实连续动态/闪烁/手机未证；12-04周报已有WATCH，不是新发现。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.00878.md",
+      "canonical_card": "papers/arxiv-2612.00878.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2612.03783",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "MELD: Efficient Semantic-Aware Multi-Exposure Fusion via Large-Model Distillation",
+      "authors": "Jianfeng Ding; Linfeng Tang; Hao Zhang; Xunpeng Yi; Muhang Cheng; Huabing Zhou; Zhongyuan Wang; Jiayi Ma",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T04",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "target",
+        "data",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "teacher-projected-mef-and-native-affine-rendering",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2612.03783",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_and_supplement_checked",
+      "earliest_public_verified": "2026-12-02",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-12-02",
+      "publication": "arXiv 2026",
+      "decision_key": "teacher-projected-mef-and-native-affine-rendering",
+      "decision_boundary": "MEF显示RGB不是radiance HDR；消融PSNR对自家PGT，主结果NR/审美/融合指标；部分基线关闭配准，非大运动定论；无手机实测。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.03783.md",
+      "canonical_card": "papers/arxiv-2612.03783.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "official-cvf2024-vitmtc",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Deep Video Inverse Tone Mapping Based on Temporal Clues",
+      "authors": "Yuyao Ye; Ning Zhang; Yang Zhao; Hongbin Cao; Ronggang Wang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "state",
+        "training"
+      ],
+      "canonical_survey": "surveys/blind-video-inverse-tone-mapping.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "普通SDR视频中的时间观测",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://openaccess.thecvf.com/content/CVPR2024/papers/Ye_Deep_Video_Inverse_Tone_Mapping_Based_on_Temporal_Clues_CVPR_2024_paper.pdf",
+      "source_version": "CVF accepted paper",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "CVPR 2024 proceedings primary checked; earliest public day not resolved.",
+      "publication": "CVPR 2024",
+      "decision_key": "普通SDR视频中的时间观测",
+      "decision_boundary": "邻帧可能提供当前帧没有的观测，但不是主动曝光包围；若全程同一区域饱和仍不可辨识；真实LDR视频缺配对HDR GT。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/official-cvf2024-vitmtc.md",
+      "canonical_card": "papers/official-cvf2024-vitmtc.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2405.14304",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Bracket Diffusion: HDR Image Generation by Consistent LDR Denoising",
+      "authors": "Mojtaba Bemana; Thomas Leimkühler; Karol Myszkowski; Hans-Peter Seidel; Tobias Ritschel",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "生成曝光栈与跨曝光一致性",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2405.14304v2",
+      "source_version": "v2 2025-03-18",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-05-23",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-05-23",
+      "publication": "Eurographics / Computer Graphics Forum 2025",
+      "decision_key": "生成曝光栈与跨曝光一致性",
+      "decision_boundary": "曝光栈由模型生成，不增加独立场景测量；多采样链的时间/显存随brackets增长；一致性不足以证明实际radiance正确。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2405.14304.md",
+      "canonical_card": "papers/arxiv-2405.14304.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2409.13803",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Intrinsic Single-Image HDR Reconstruction",
+      "authors": "Sebastian Dille; Chris Careaga; Yağız Aksoy",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "可解释分解与回归",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2409.13803v1",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-09-20",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-09-20",
+      "publication": "ECCV 2024",
+      "decision_key": "可解释分解与回归",
+      "decision_boundary": "Intrinsic分解是学习推断并非可直接观测真值；GT拟合的光度/CRF对齐使指标不能直接等同在线绝对radiance精度。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2409.13803.md",
+      "canonical_card": "papers/arxiv-2409.13803.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "official-openreview-GtHRhpgpzB",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "Learning Gain Map for Inverse Tone Mapping",
+      "authors": "Yinuo Liao; Yuanshen Guan; Ruikang Xu; Jiacheng Li; Shida Sun; Zhiwei Xiong",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "结构化Gain Map与显示HDR",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/43d2b7fbee8431f7cef0d0afed51c691-Abstract-Conference.html",
+      "source_version": "official accepted paper metadata and official repository",
+      "verification_scope": "abstract_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "ICLR2025 official proceedings; OpenReview public reviews exist in Nov2024, but original submission public timestamp not resolved.",
+      "publication": "ICLR 2025",
+      "decision_key": "结构化Gain Map与显示HDR",
+      "decision_boundary": "单通道gain首先解决亮度目标；手机生成GM是处理管线目标，不自动等于场景辐射GT；目前证据范围不能升级为全文审查。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-official-openreview-GtHRhpgpzB",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2412.14456",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "LEDiff: Latent Exposure Diffusion for HDR Generation",
+      "authors": "Chao Wang; Zhihao Xia; Thomas Leimkühler; Karol Myszkowski; Xuaner Zhang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "surveys/vae-aware-hdr-representation.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "潜空间曝光分解与生成",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2412.14456v2",
+      "source_version": "v2 2025-01-06",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-12-19",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-12-19",
+      "publication": "CVPR 2025",
+      "decision_key": "潜空间曝光分解与生成",
+      "decision_boundary": "偏好/FID是生成自然度证据，不是丢失细节真实性；作者明确未模拟输入噪声和压缩伪影；后验融合输入和生成结果的合同与强测量一致性不同。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2412.14456.md",
+      "canonical_card": "papers/arxiv-2412.14456.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "doi-10.1109-ICCV51701.2025.01629",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "HDR Image Generation via Gain Map Decomposed Diffusion",
+      "authors": "Yuanshen Guan; Ruikang Xu; Yinuo Liao; Mingde Yao; Lizhi Wang; Zhiwei Xiong",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "surveys/vae-aware-hdr-representation.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "Gain Map生成与伪目标",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://openaccess.thecvf.com/content/ICCV2025/papers/Guan_HDR_Image_Generation_via_Gain_Map_Decomposed_Diffusion_ICCV_2025_paper.pdf",
+      "source_version": "CVF accepted paper",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "ICCV2025 official accepted proceedings checked; earlier project/preprint date not resolved.",
+      "publication": "ICCV 2025",
+      "decision_key": "Gain Map生成与伪目标",
+      "decision_boundary": "没有真实HDR监督的数据构造是设计的HDR目标，不是实测scene-radiance GT；HDRTV1K数值不证明一般摄影高光真实性。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/doi-10.1109-ICCV51701.2025.01629.md",
+      "canonical_card": "papers/doi-10.1109-ICCV51701.2025.01629.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2505.07322",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "RealRep: Generalized SDR-to-HDR Conversion via Attribute-Disentangled Representation Learning",
+      "authors": "Li Xu; Siqi Wang; Kepeng Xu; Gang He; Lin Zhang; Weiran Wang; Yu-Wing Tai",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "state",
+        "training"
+      ],
+      "canonical_survey": "surveys/blind-video-inverse-tone-mapping.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "未知退化/渲染风格的条件化回归",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2505.07322v4",
+      "source_version": "v4 2026-05-15; title changed from Style Disentangled Representation Learning",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2025-05-12",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2025-05-12",
+      "publication": "AAAI 2026",
+      "decision_key": "未知退化/渲染风格的条件化回归",
+      "decision_boundary": "未知退化泛化局限于所测HDRTV基准；显示参考PQ/BT.2020目标与scene-linear辐射恢复有不同合同；跨相机物理校准/在线时序尚非论文证明。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2505.07322.md",
+      "canonical_card": "papers/arxiv-2505.07322.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2602.04814",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "X2HDR: HDR Image Generation in a Perceptually Uniform Space",
+      "authors": "Ronghuan Wu; Wanchao Su; Kede Ma; Jing Liao; Rafał K. Mantiuk",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "surveys/vae-aware-hdr-representation.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "冻结VAE的感知均匀表示",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2602.04814v2",
+      "source_version": "v2 2026-10-28",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-02-04",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-02-04",
+      "publication": "NeurIPS 2026 spotlight",
+      "decision_key": "冻结VAE的感知均匀表示",
+      "decision_boundary": "PU编码与数据亮度标度相关；RAW条件不能直接当未知ISP SDR条件；生成高光仍不可独立验证；per-image方法不能从单帧质量推出视频时序。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2602.04814.md",
+      "canonical_card": "papers/arxiv-2602.04814.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2604.06161",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "DiffHDR: Re-Exposing LDR Videos with Video Diffusion Models",
+      "authors": "Zhengming Yu; Li Ma; Mingming He; Leo Isikdogan; Yuancheng Xu; Dmitriy Smirnov; Pablo Salamanca; Dao Mi; Pablo Delgado; Ning Yu; Julien Philip; Xin Li; Wenping Wang; Paul Debevec",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "surveys/vae-aware-hdr-representation.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "视频生成先验与radiance inpainting",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2604.06161v3",
+      "source_version": "v3 2026-08-31",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-04-07",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-04-07",
+      "publication": "ECCV 2026",
+      "decision_key": "视频生成先验与radiance inpainting",
+      "decision_boundary": "HDRI相机运动不是完整动态物体GT；真实无GT视频的MUSIQ/CLIPIQA等不证明保真；14B模型和多步采样无手机部署证明。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2604.06161.md",
+      "canonical_card": "papers/arxiv-2604.06161.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2604.11788",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        },
+        {
+          "type": "material_update",
+          "date": "2026-12-06",
+          "source_update_date": "2026-10-07",
+          "new_alert": false,
+          "note": "Historical v1 LogC3 to v2 ACEScct/LTX-2.5/dual-canvas changes checked; not a newly released December version; full experimental diff pending."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "HDR Video Generation via Latent Alignment with Logarithmic Encoding (LumiVid)",
+      "authors": "Naomi Ken Korem; Mohamed Oumoumad; Omer Hagage; Amir Gam; Matan Ben Yosef; Harel Cain; Urska Jelercic; Ofir Bibi; Yaron Inger; Or Patashnik; Daniel Cohen-Or",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "surveys/vae-aware-hdr-representation.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "冻结VAE的log表示与纯视频条件转换",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2604.11788v2",
+      "source_version": "v2 2026-10-07; v1 2026-04-13 also checked",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-04-13",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-04-13",
+      "publication": "arXiv preprint",
+      "decision_key": "冻结VAE的log表示与纯视频条件转换",
+      "decision_boundary": "不能拿v1 LogC3比较结果推出v2 ACEScct优劣；真实SDR无GT分数和偏好不等于实际radiance正确；未见整套手机E2E成本。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2604.11788.md",
+      "canonical_card": "papers/arxiv-2604.11788.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "official-cvf2026-fastgamer",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "FastGaMer: Efficient GainMap Learning for Practical Inverse Tone Mapping",
+      "authors": "Yuanshen Guan; Ruikang Xu; Chang Chen; Yinuo Liao; Dehua Song; Fenglong Song; Zhiwei Xiong",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "可部署的结构化颜色Gain Map",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Guan_FastGaMer_Efficient_GainMap_Learning_for_Practical_Inverse_Tone_Mapping_CVPR_2026_paper.pdf",
+      "source_version": "CVF accepted paper",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "CVPR2026 official PDF checked. Similar anonymous 2025 OpenReview GMLUT manuscript found; identity/earliest date not conclusively merged.",
+      "publication": "CVPR 2026",
+      "decision_key": "可部署的结构化颜色Gain Map",
+      "decision_boundary": "V100速度不是手机NPU/E2E/能耗；Indigo目标是特定摄影渲染结果；GT色域/亮度目标未必等于可唯一恢复scene radiance；表2和表3个别real PQ小数有差异勿过度精确拼表。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/official-cvf2026-fastgamer.md",
+      "canonical_card": "papers/official-cvf2026-fastgamer.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2605.02464",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "ExpoCM: Exposure-Aware One-Step Generative Single-Image HDR Reconstruction",
+      "authors": "Aoyu Liu; Zhen Liu; Ziyi Wang; Dian Chen; Bing Zeng; Shuaicheng Liu",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "区域条件化的一步生成",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2605.02464v1",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-05-04",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-05-04",
+      "publication": "CVPR 2026",
+      "decision_key": "区域条件化的一步生成",
+      "decision_boundary": "相对1000-step DDPM/50-step DDIM的巨大加速不能等同胜过强轻量回归；PSNR-μ与L*a*b*指标不是HDR显示全协议；原文三mask并非每个指标均最好。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2605.02464.md",
+      "canonical_card": "papers/arxiv-2605.02464.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2605.14703",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Generating HDR Video from SDR Video",
+      "authors": "SaiKiran Tedla; Francesco Banterle; Trevor Canham; Karanpreet Raja; David B. Lindell; Kiriakos N. Kutulakos; Jiacheng Li; Feiran Li; Daisuke Iso",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "state",
+        "training"
+      ],
+      "canonical_survey": "surveys/blind-video-inverse-tone-mapping.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "生成线性曝光视频栈再融合",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2605.14703v2",
+      "source_version": "v2 2026-09-02",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-05-14",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-05-14",
+      "publication": "SIGGRAPH Asia 2026",
+      "decision_key": "生成线性曝光视频栈再融合",
+      "decision_boundary": "合成bracket不是实测bracket；3倍tokens/更多显存；固定−4EV仍可饱和、极暗处可能无可用生成信号；仅短clip不能代表长视频稳定。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2605.14703.md",
+      "canonical_card": "papers/arxiv-2605.14703.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2609.13135",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Recurrent Dynamic Range Extension",
+      "authors": "Sebastian Dille; Keru Fu; S. Mahdi H. Miangoleh; Yağız Aksoy",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "逐EV受限域预测",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2609.13135v1",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-09-11",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-09-11",
+      "publication": "SIGGRAPH Asia 2026",
+      "decision_key": "逐EV受限域预测",
+      "decision_boundary": "新增EV依旧来自先验，重复扩张也会累积颜色/高光错误；不应把循环次数直接视为真实新增传感器动态范围。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2609.13135.md",
+      "canonical_card": "papers/arxiv-2609.13135.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2611.40149",
+      "kind": "paper",
+      "first_covered": "2026-12-02",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "UniHDR: Universal HDR Reconstruction from a Single Image",
+      "authors": "Xiaopan Chu; Guanzhou Ji; Zheng Zheng",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "测量区域锚定与选择性生成",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2611.40149v1",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-11-29",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-11-29",
+      "publication": "arXiv preprint; Northeastern University",
+      "decision_key": "测量区域锚定与选择性生成",
+      "decision_boundary": "SI-HDR只有29%场景启用锚（强噪声），总榜领先不能全归锚定；camera曲线和oracle曲线仍有明显差距；全局CRF不足表示local ISP；高光生成非唯一真值、无手机时延。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2611.40149.md",
+      "canonical_card": "papers/arxiv-2611.40149.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2604.19976",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Lucky High Dynamic Range Smartphone Imaging",
+      "authors": "Baiang Li; Ruyu Yan; Ethan Tseng; Zhoutong Zhang; Adam Finkelstein; Jiawen Chen; Felix Heide (Princeton University / Adobe)",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "真实手机曝光包围/观测约束对齐与融合/轻量部署",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2604.19976",
+      "source_version": "v1, 2026-04-21",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-04-21",
+      "earliest_source": "最早本轮核验的arXiv v1为2026-04-21；2026-07会议/期刊为发表，不作新首发。近期回填，非本轮新公开论文。",
+      "arxiv_v1_first_submitted": "2026-04-21",
+      "publication": "ACM TOG 45(4), SIGGRAPH 2026; DOI 10.1145/3811374",
+      "decision_key": "真实手机曝光包围/观测约束对齐与融合/轻量部署",
+      "decision_boundary": "主要覆盖刻意持稳的静态/小运动场景；大局部运动仍ghosting。凸组合阻止直接任意像素合成，但错配、预处理、高光恢复仍可出错，不能等同真实保真保证。手机时间是单次merge，不含完整burst采集/RAW处理/TM；高分辨率仍与HDRFlow相近速度，参数更少不自动更快。原生相机HEIC和手动ACR显影不是同pipeline盲评；变化ISO、flare/PSF与强旋转未充分建模。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2604.19976.md",
+      "canonical_card": "papers/arxiv-2604.19976.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2506.22426",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Single-shot HDR using conventional image sensor shutter functions and optical randomization",
+      "authors": "Xiang Dai; Kyrollos Yanny; Kristina Monakhova; Nicholas Antipa",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "空间编码单次采集/光学与反演联合系统",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2506.22426",
+      "source_version": "v2, 2025-09-12",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2025-06-27",
+      "earliest_source": "arXiv v1早于TOG 2025-09-10在线发表；2026会议展示不能另计新论文。",
+      "arxiv_v1_first_submitted": "2025-06-27",
+      "publication": "ACM TOG 44(5), 2025；SIGGRAPH 2026 presentation不是新首发",
+      "decision_key": "空间编码单次采集/光学与反演联合系统",
+      "decision_boundary": "1.25英寸实验光纤、光效率/串扰/损坏纤维及标定误差限制紧凑部署；TV仍需填补未测像素；单次采集仍有曝光期模糊。73dB不是通用14-bit有效位数或量产手机证明。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2506.22426.md",
+      "canonical_card": "papers/arxiv-2506.22426.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2609.27274",
+      "kind": "paper",
+      "first_covered": "2026-09-25",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "High Dynamic Range Video Reconstruction from Single-Exposure Raw Sequences",
+      "authors": "Tao Zhang; Peixian Su; Xingyu Gao; Yunhao Zou; Yu Lu; Zunjie Zhu; Bolun Zheng; Ying Fu; Chenggang Yan",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "data",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "恒曝光RAW视频的跨通道和跨帧互补",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2609.27274",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-09-23",
+      "earliest_source": "论文表II内部标Ours2025，不能用来证明2025已公开；本次可核验原文首传2026-09-23，GitHub更早公开内容仍待查。",
+      "arxiv_v1_first_submitted": "2026-09-23",
+      "publication": "arXiv 2026",
+      "decision_key": "恒曝光RAW视频的跨通道和跨帧互补",
+      "decision_boundary": "GT是顺序包围曝光融合并筛除失配，动态目标并非同时曝光辐射真值；恒曝光所有邻帧持续饱和区仍依赖先验。原文表I把交替曝光输出帧率概括为1/3过强，不能据此否定所有全帧率HDRFlow式方法。未核完整分辨率runtime，因此不继承0.25s。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2609.27274.md",
+      "canonical_card": "papers/arxiv-2609.27274.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2409.17029",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "EventHDR: from Event to High-Speed HDR Videos and Beyond",
+      "authors": "Yunhao Zou; Ying Fu; Tsuyoshi Takatani; Yinqiang Zheng",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "event-only HDR视频与真实配对采集数据",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2409.17029",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-09-25",
+      "earliest_source": "CVPR2021前作及2023代码/数据早已公开；2024是方法与数据扩展，不把全套EventHDR视为首次发明。",
+      "arxiv_v1_first_submitted": "2024-09-25",
+      "publication": "TPAMI 2024 online / 47(1), 2025 issue",
+      "decision_key": "event-only HDR视频与真实配对采集数据",
+      "decision_boundary": "事件只观测强度变化，绝对亮度/颜色仍存在不可辨识性；网络关键帧机制不是增加外部真实HDR观测。共轴三相机GT设备与部署时event-only输入应分开。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2409.17029.md",
+      "canonical_card": "papers/arxiv-2409.17029.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2412.14705",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Event-assisted 12-stop HDR Imaging of Dynamic Scene",
+      "authors": "Shi Guo; Zixuan Chen; Ziran Zhang; Yutian Chen; Gangwei Xu; Tianfan Xue",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "事件辅助大曝光差多帧HDR对齐融合",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2412.14705",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-12-19",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-12-19",
+      "publication": "arXiv 2024",
+      "decision_key": "事件辅助大曝光差多帧HDR对齐融合",
+      "decision_boundary": "12-stop指曝光跨度，不是全部场景可恢复范围或传感器实测DR。作者Limitations明确未专门解决高EV长曝光运动模糊；分光双相机采集复杂。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2412.14705.md",
+      "canonical_card": "papers/arxiv-2412.14705.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "official-iccv-2025-hdrev-diff",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "Event-guided HDR Reconstruction with Diffusion Priors",
+      "authors": "Yixin Yang; Jiawei Zhang; Yang Zhang; Yunxuan Wei; Dongqing Zou; Jimmy S. Ren; Boxin Shi",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "每帧LDR+events的生成式HDR恢复",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://openaccess.thecvf.com/content/ICCV2025/html/Yang_Event-guided_HDR_Reconstruction_with_Diffusion_Priors_ICCV_2025_paper.html",
+      "source_version": "CVF camera-ready",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "首次可核验会议原文为ICCV2025；精确首次公开日和arXiv ID未确认，不猜日期。",
+      "publication": "ICCV 2025, pp.11787–11796",
+      "decision_key": "每帧LDR+events的生成式HDR恢复",
+      "decision_boundary": "生成高光不保证真实；与event-only/单参考N帧设置不能不标输入数量直接排名；本轮未核完整端到端延迟。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-official-iccv-2025-hdrev-diff",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2404.11511",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Event Cameras Meet SPADs for High-Speed, Low-Bandwidth Imaging",
+      "authors": "Manasi Muglikar; Siddharth Somasundaram; Akshat Dave; Edoardo Charbon; Ramesh Raskar; Davide Scaramuzza",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "event+SPAD异质传感融合与带宽控制",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2404.11511",
+      "source_version": "v2, 2025-06-20",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-04-17",
+      "earliest_source": "首次公开2024，2025期刊及v2非新的独立论文；本轮不宣称已做v1/v2差分。",
+      "arxiv_v1_first_submitted": "2024-04-17",
+      "publication": "TPAMI 2025",
+      "decision_key": "event+SPAD异质传感融合与带宽控制",
+      "decision_boundary": "传感器标定同步和阈值误差；高重建时间分辨并非实时处理吞吐，不能把减少SPAD读出外推整机功耗等比例下降；HDR为相邻信息获取路线，不应与摄影TM打单榜。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2404.11511.md",
+      "canonical_card": "papers/arxiv-2404.11511.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "doi-10.3390-s25216563",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Development of 3D-Stacked 1Megapixel Dual-Time-Gated SPAD Image Sensor with Simultaneous Dual Image Output Architecture for Efficient Sensor Fusion",
+      "authors": "Kazuma Chida; Kazuhiro Morimoto; Naoki Isoda; Hiroshi Sekine; et al. (Canon)",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/mobile-isp-and-event-hdr-efficiency.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "SPAD双时间门/像素存储与HDR读出",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://www.mdpi.com/1424-8220/25/21/6563",
+      "source_version": "Sensors 25(21),6563",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "一手期刊说明为IISW2025-06-02至05前作扩展，未定位确切首次全文公开日，故first_public=null而非猜6月2日。",
+      "publication": "IISW 2025-06前作；Sensors 2025-10-24扩展",
+      "decision_key": "SPAD双时间门/像素存储与HDR读出",
+      "decision_boundary": "119.5dB必须附10bit聚合与fps口径；1314.7fps是4bit×2输出不同条件，不能拼接。1053mW不是119.5dB模式整系统能耗；公司数据未公开，不代表消费手机部署。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/doi-10.3390-s25216563.md",
+      "canonical_card": "papers/doi-10.3390-s25216563.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2406.06216",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "historical_anchor_not_resaved",
+        "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "Lighting Every Darkness with 3DGS: Fast Training and Real-Time Rendering for HDR View Synthesis",
+      "authors": "Xin Jin; Pengyi Jiao; Zheng-Peng Duan; Xingchao Yang; Chun-Le Guo; Bo Ren; Chongyi Li",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "X01"
+      ],
+      "system_roles": [
+        "measurement",
+        "training",
+        "rendering"
+      ],
+      "canonical_survey": "surveys/low-light-raw-neural-rendering.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "多视角RAW→HDR 3DGS",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2406.06216",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-06-10",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-06-10",
+      "publication": "NeurIPS 2024",
+      "decision_key": "多视角RAW→HDR 3DGS",
+      "decision_boundary": "静态多视图场景优化，不是单帧ISP；跨曝光/噪声/几何条件重要。实时渲染不等于实时获得可渲染场景；本轮未核所有硬件时间条件，不继承4000×作通用结论。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2406.06216",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2407.16503",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "historical_anchor_not_resaved",
+        "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "HDRSplat: Gaussian Splatting for High Dynamic Range 3D Scene Reconstruction from Raw Images",
+      "authors": "Shreyas Singh; Aryan Garg; Kaushik Mitra",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "X01"
+      ],
+      "system_roles": [
+        "measurement",
+        "training",
+        "rendering"
+      ],
+      "canonical_survey": "surveys/low-light-raw-neural-rendering.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "多视图RAW 3DGS的预去噪/损失/栅格化",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2407.16503",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-07-23",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-07-23",
+      "publication": "BMVC 2024",
+      "decision_key": "多视图RAW 3DGS的预去噪/损失/栅格化",
+      "decision_boundary": "不是纯由多视角自行消噪，预去噪贡献和成本不能省略；不应将输出14bit标签直接等同实测有效DR；静态场景/单设备数据，120fps为已优化场景渲染。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2407.16503",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2401.11485",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "IQA"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "ColorVideoVDP: A visual difference predictor for image, video and display distortions",
+      "authors": "Rafał K. Mantiuk; Param Hanji; Maliha Ashraf; Yuta Asano; Alexandre Chapiro",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "display-conditioned-full-reference-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2401.11485",
+      "source_version": "v2 (2024-07-02)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-01-21",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-01-21",
+      "publication": "SIGGRAPH 2024",
+      "decision_key": "display-conditioned-full-reference-quality",
+      "decision_boundary": "需要可信参考和正确显示/视距配置；感知失真不等于场景radiance真实性，也不是创作型调色偏好的通用排序器。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2401.11485.md",
+      "canonical_card": "papers/arxiv-2401.11485.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2310.12877",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "historical_anchor_not_resaved",
+        "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Perceptual Assessment and Optimization of HDR Image Rendering",
+      "authors": "Peibei Cao; Rafał K. Mantiuk; Kede Ma",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "exposure-sliced-full-reference-hdr-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2310.12877",
+      "source_version": "v6 (2024-09-10)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2023-10-19",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2023-10-19",
+      "publication": "CVPR 2024（2023首传，历史锚点）",
+      "decision_key": "exposure-sliced-full-reference-hdr-quality",
+      "decision_boundary": "论文§6承认不描述暗显示器的低亮度敏感度变化；亮度对齐后的高质量分不证明绝对辐射准确。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2310.12877.md",
+      "canonical_card": "papers/arxiv-2310.12877.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2412.01463",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "HDR"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Learning Differential Pyramid Representation for Tone Mapping",
+      "authors": "Qirui Yang; Yinbo Li; Yihao Liu; Peng-Tao Jiang; Fangpu Zhang; Qihua Cheng; Huanjing Yue; Jingyu Yang",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "target",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "learned-local-tone-mapping",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2412.01463",
+      "source_version": "v2 (2025-10-22)",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2024-12-02",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2024-12-02",
+      "publication": "NeurIPS 2025",
+      "decision_key": "learned-local-tone-mapping",
+      "decision_boundary": "PSNR针对特定渲染目标，不能等同辐射重建；本轮未取得完整训练数据GT制作和全部端到端计时段，不继承摘要增益作为可部署结论。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2412.01463.md",
+      "canonical_card": "papers/arxiv-2412.01463.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2608.30400",
+      "kind": "paper",
+      "first_covered": "2026-09-03",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "ISP"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Real-Time Scene-Adaptive Tone Mapping for High-Dynamic Range Object Detection",
+      "authors": "Gongzhe Li; Linwei Qiu; Peibei Cao; Fengying Xie; Xiangyang Ji; Qilin Sun",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "evaluation",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/task-oriented-raw-isp.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "task-oriented-hdr-rendering",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/8c83381162f247df48f101b3aaa7c440-Abstract-Conference.html",
+      "source_version": "NeurIPS2025 official paper; arXiv v1 metadata",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "NeurIPS2025 official paper; exact earlier public day unresolved; 2026 arXiv is late upload.",
+      "publication": "NeurIPS 2025",
+      "decision_key": "task-oriented-hdr-rendering",
+      "decision_boundary": "RhoVision为同传感器不同场景而非跨传感器验证；模型/处理链计时不能扩大为含采集、显示、编码的总产品时延；检测提升不是摄影偏好。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2608.30400.md",
+      "canonical_card": "papers/arxiv-2608.30400.md",
+      "record_status": "canonical_card",
+      "arxiv_v1_first_submitted": "2026-08-31",
+      "earliest_public_year_verified": 2025
+    },
+    {
+      "id": "official-cvpr2024-neural-exposure-fusion",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Neural Exposure Fusion for High-Dynamic Range Object Detection",
+      "authors": "Emmanuel Onzon; Maximilian Bömer; Fahim Mannan; Felix Heide",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "evaluation",
+        "deployment"
+      ],
+      "canonical_survey": "surveys/task-oriented-raw-isp.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "task-oriented-multi-exposure-fusion",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://openaccess.thecvf.com/content/CVPR2024/html/Onzon_Neural_Exposure_Fusion_for_High-Dynamic_Range_Object_Detection_CVPR_2024_paper.html",
+      "source_version": "CVF camera-ready",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "CVPR2024官方原文；更早可公开材料未闭环",
+      "publication": "CVPR 2024",
+      "decision_key": "task-oriented-multi-exposure-fusion",
+      "decision_boundary": "更多曝光提供的信息与融合机制需分开；任务专用表征不能直接代替给人观看的HDR/SDR图像。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/official-cvpr2024-neural-exposure-fusion.md",
+      "canonical_card": "papers/official-cvpr2024-neural-exposure-fusion.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "doi-10.1109-TVCG.2025.3566377",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "A Perceptually Optimized and Self-Calibrated Tone Mapping Operator",
+      "authors": "Peibei Cao; Chenyang Le; Yuming Fang; Kede Ma",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "target",
+        "training"
+      ],
+      "canonical_survey": "HDR/HDR_Papers_and_IQA.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "perceptual-local-tone-mapping",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://doi.org/10.1109/TVCG.2025.3566377",
+      "source_version": "published abstract",
+      "verification_scope": "abstract_checked",
+      "earliest_public_verified": "2025-05-02",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "publication": "IEEE TVCG 2025",
+      "decision_key": "perceptual-local-tone-mapping",
+      "decision_boundary": "感知目标与自生成曝光栈不等于新增物理测量；摘要层不做性能归因。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-doi-10.1109-TVCG.2025.3566377",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "doi-10.1145-3799902.3811107",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Adapting Quality Metrics to Tone Mapping",
+      "authors": "Kenneth Chen; Dongyeon Kim; Yuta Asano; Alexandre Chapiro; Qi Sun; Rafał K. Mantiuk",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "cross-display-tone-mapping-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://kenchen10.github.io/projects/tmometric/index.html",
+      "source_version": "author version + official code",
+      "verification_scope": "selected_sections_and_official_code_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "SIGGRAPH2026官方版已公开，精确最早预印本日期未闭环",
+      "publication": "SIGGRAPH 2026",
+      "decision_key": "cross-display-tone-mapping-quality",
+      "decision_boundary": "这是有HDR参考和显示规格的感知再现评价，不能直接验证无GT生成高光，也不替代无参考审美偏好。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/doi-10.1145-3799902.3811107.md",
+      "canonical_card": "papers/doi-10.1145-3799902.3811107.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "official-cvpr2026-hdr-vlm",
+      "kind": "paper",
+      "first_covered": "2026-12-06",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "HDR-VLM: HDR-Domain Adaptation of VLMs and Preference-Aligned Quality Assessment for HDR Video Color Grading",
+      "authors": "Hao Yuan; Jiabin Zhang; Yajing Wu; Ruixuan Pang; Jing Li",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "preference-based-hdr-grading-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://openaccess.thecvf.com/content/CVPR2026/html/Yuan_HDR-VLM_HDR-Domain_Adaptation_of_VLMs_and_Preference-Aligned_Quality_Assessment_for_CVPR_2026_paper.html",
+      "source_version": "CVF camera-ready",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "CVPR2026官方原文；最早预印本日期未解析",
+      "publication": "CVPR 2026",
+      "decision_key": "preference-based-hdr-grading-quality",
+      "decision_boundary": "标签是相对SDR anchor的调色偏好，不是场景radiance GT；论文NR/偏好模型对FR指标的胜出不推翻后者在可信参考失真检测的用途；没有候选控制收益证明。",
+      "first_canonical_card": "2026-12-06",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/official-cvpr2026-hdr-vlm.md",
+      "canonical_card": "papers/official-cvpr2026-hdr-vlm.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2603.00938",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "IQA"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback",
+        "github": "pending_readback"
+      },
+      "title": "Seeing Beyond 8bits: Subjective and Objective Quality Assessment of HDR-UGC Videos",
+      "authors": "Shreshth Saini; Bowen Chen; Neil Birkbeck; Yilin Wang; Balu Adsumilli; Alan C. Bovik",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "no-reference-hdr-ugc-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2603.00938",
+      "source_version": "v1",
+      "verification_scope": "selected_sections_checked",
+      "earliest_public_verified": "2026-03-01",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2026-03-01",
+      "publication": "CVPR 2026 project / arXiv",
+      "decision_key": "no-reference-hdr-ugc-quality",
+      "decision_boundary": "MOS相关性与生成内容真实保真不同；CHUG/BrightRate/Beyond8Bits为重复作者/数据研究延续，不能算三条独立共识；未证明最优HDR候选可选择或可实时部署。",
+      "first_canonical_card": "2026-12-06",
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2603.00938.md",
+      "canonical_card": "papers/arxiv-2603.00938.md",
+      "record_status": "canonical_card"
+    },
+    {
+      "id": "arxiv-2505.21831",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folders": [
+          "IQA"
+        ],
+        "alphaxiv_checked_on": "2026-12-06",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "HDRSDR-VQA: A Subjective Video Quality Dataset for HDR and SDR Comparative Evaluation",
+      "authors": "Bowen Chen; Cheng-han Lee; Yixu Chen; Zaixi Shang; Hai Wei; Alan C. Bovik",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "cross-display-hdr-sdr-preference",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2505.21831",
+      "source_version": "v1",
+      "verification_scope": "abstract_and_official_project_checked",
+      "earliest_public_verified": "2025-05-27",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2025-05-27",
+      "publication": "arXiv 2025；正式版本需另核",
+      "decision_key": "cross-display-hdr-sdr-preference",
+      "decision_boundary": "偏好和内容交付质量数据，不能作为摄影物理GT；完整协议和数据可用子集需使用前检查。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2505.21831",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2304.13162",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "historical_anchor_not_resaved",
+        "alphaxiv_note": "Historical context or adjacent anchor, not duplicated solely for this survey.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "HDR or SDR? A Subjective and Objective Study of Scaled and Compressed Videos",
+      "authors": "Joshua P. Ebenezer; Zaixi Shang; Yixu Chen; Yongjun Wu; Hai Wei; Sriram Sethuraman; Alan C. Bovik",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Supporting evidence",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "value_type": "cross-display-hdr-sdr-preference",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://arxiv.org/abs/2304.13162",
+      "source_version": "v1",
+      "verification_scope": "abstract_and_official_project_checked",
+      "earliest_public_verified": "2023-04-25",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "arxiv_v1_first_submitted": "2023-04-25",
+      "publication": "IEEE TIP 2024（2023首传，历史锚点）",
+      "decision_key": "cross-display-hdr-sdr-preference",
+      "decision_boundary": "不能把HDR标签或更高峰值亮度直接当质量提升；对当前所有移动显示和新压缩格式的泛化待测。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-arxiv-2304.13162",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "official-icip2025-chug",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "CHUG: Crowdsourced User-Generated HDR Video Quality Dataset",
+      "authors": "Shreshth Saini; Alan C. Bovik; Neil Birkbeck; Yilin Wang; Balu Adsumilli",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "no-reference-hdr-ugc-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://github.com/shreshthsaini/CHUG",
+      "source_version": "official repository",
+      "verification_scope": "official_project_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "ICIP2025；精确最早公开日未闭环",
+      "publication": "ICIP 2025",
+      "decision_key": "no-reference-hdr-ugc-quality",
+      "decision_boundary": "众包显示条件与实验室标定不同；本轮不继承旧卡样本数量到已深审结论。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-official-icip2025-chug",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "official-wacv2026-brightrate",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "BrightRate: Quality Assessment for User-Generated HDR Videos",
+      "authors": "Shreshth Saini; Bowen Chen; Yilin Wang; Neil Birkbeck; Balu Adsumilli; Alan C. Bovik",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "no-reference-hdr-ugc-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://shreshthsaini.github.io/BrightVQ/",
+      "source_version": "official project",
+      "verification_scope": "official_project_and_abstract_checked",
+      "earliest_public_verified": null,
+      "earliest_source": "WACV2026官方版；精确最早公开日未闭环",
+      "publication": "WACV 2026",
+      "decision_key": "no-reference-hdr-ugc-quality",
+      "decision_boundary": "是同源HDR-UGC研究线的非大模型强基线；不能以模型大小代替跨集和显示条件验证。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-official-wacv2026-brightrate",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
+    },
+    {
+      "id": "doi-10.1109-TMM.2025.3535338",
+      "kind": "paper",
+      "first_covered": null,
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-06",
+          "new_alert": false,
+          "brief": "archive/RESEARCH_2026-12-06_HDR.md",
+          "note": "User-requested HDR 2024–present survey; methods/GT/cost contracts integrated into existing maps. Not a daily new-paper alert."
+        }
+      ],
+      "sync": {
+        "alphaxiv": "pending_verified_arxiv_alias",
+        "alphaxiv_note": "Official/DOI identity verified; save tool accepts arXiv/alphaXiv identifiers only; no guessed alias.",
+        "github_survey_sync": "pending_readback"
+      },
+      "title": "Dataset and Metric for Quality Assessment of HDR Tone Mapping: Detail Visibility, Color Naturalness, and Overall Quality",
+      "authors": "Q. Jiang; X. Li; X. Wang; Z. Wang; G. Zhai（官方元数据缩写）",
+      "aliases": [],
+      "topic": "HDR",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T02",
+        "T05"
+      ],
+      "system_roles": [
+        "evaluation",
+        "supervision",
+        "audit"
+      ],
+      "canonical_survey": "surveys/display-viewing-conditioned-visual-quality.md",
+      "map_change": [
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "multidimensional-tone-mapped-image-quality",
+      "checked_on": "2026-12-06",
+      "independent_replication": "not_performed",
+      "source": "https://doi.org/10.1109/TMM.2025.3535338",
+      "source_version": "published abstract",
+      "verification_scope": "abstract_checked",
+      "earliest_public_verified": "2025-01-27",
+      "earliest_source": "arXiv submission history or official publication metadata; earlier website disclosure not exhaustive; submission is not announcement time",
+      "publication": "IEEE TMM 2025",
+      "decision_key": "multidimensional-tone-mapped-image-quality",
+      "decision_boundary": "细节/自然色/总体偏好不是原场景真实性；完整训练划分和跨TMO/跨内容泛化待逐表审查。",
+      "first_canonical_card": null,
+      "coverage_note": "Exact first historical coverage not recovered. This survey integration date does not establish first discovery.",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-doi-10.1109-TMM.2025.3535338",
+      "canonical_card": null,
+      "record_status": "survey_index_only"
     }
   ],
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "records": [
     {
       "id": "arxiv-2611.24805",
@@ -8254,6 +11807,20 @@
         "notion": "hub_indexed",
         "notation": "2026-11-27 weekly hub section read back."
       }
+    }
+  ],
+  "maintenance_events": [
+    {
+      "date": "2026-12-06",
+      "type": "backfill",
+      "id": "hdr-survey-2024-to-2026-12-06",
+      "record_count": 64,
+      "new_registry_objects": 56,
+      "new_cards": 40,
+      "existing_cards_corrected": 2,
+      "new_alert": false,
+      "source": "archive/RESEARCH_2026-12-06_HDR.md",
+      "sync": "pending_readback"
     }
   ]
 }

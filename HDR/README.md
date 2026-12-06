@@ -1,8 +1,15 @@
 # HDR Research Index
 
-> Last checked: 2026-09-09
+> Literature map updated: 2026-12-06; older resource pages keep their own verification scope.
 
 This folder collects research resources for **SDR→HDR / inverse tone mapping, HDR video reconstruction, gain-map HDR, HDR-IQA/VQA, perceptual evaluation, generative HDR, and commonly used HDR datasets/benchmarks**.
+
+
+## HDR 全局文献地图（2024–2026-12-06）
+
+[主地图：观测、重建、显示与评价](HDR_Papers_and_IQA.md)沿用本目录既有入口，覆盖64项结构化记录，区分原文选节核验与摘要/项目核验。五条主线为真实采集、可靠融合、缺失信息推断、显示/任务渲染、质量评价；含完整系统接口、GT与成本条件、历史补齐和版本纠错。详细专题复用现有 surveys 与 CameraPaper。
+
+快速入口：[路线比较](HDR_Papers_and_IQA.md#route-comparison) · [论文索引](HDR_Papers_and_IQA.md#paper-index) · [数据协议](HDR_Data_Taxonomy.md) · [本轮覆盖与归档](../archive/RESEARCH_2026-12-06_HDR.md)。这次是指定调研与backfill，不把全部记录算作新增论文。
 
 ## 目录
 
@@ -150,3 +157,4 @@ When adding a new paper/project/dataset, record at minimum:
 - dataset scale and split;
 - open-source/data link and license if available;
 - direct comparability to the current Same-EV compressed SDR video setting.
+

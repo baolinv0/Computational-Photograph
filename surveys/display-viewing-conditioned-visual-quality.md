@@ -1,5 +1,5 @@
 # 显示与观看条件下的画质：从测量空间到观看者可见失真
-版本 v0.1｜2026-11-18｜主 T04；连接 T02、X01、Display
+版本 v0.2｜2026-12-06（HDR历史调研补齐）｜主 T04；连接 T02、X01、Display
 目录：[长期问题](#长期问题) · [竞争路线](#竞争路线) · [2026实质扩展](#2026实质扩展) · [完整方案](#完整方案) · [判断与缺口](#判断与缺口) · [References](#references)
 
 ## 长期问题
@@ -21,6 +21,21 @@
 - 作者报告视距变化为中等 effect size eta²=0.101，亮度更小 eta²=0.015；不能把 8× 平均亮度缩小误读成 peak HDR capability 8×降低（峰值 700/600cd/m²）。
 - 与作者 2024 QoMEX 的关联属于**作者明确自述的扩展**；与其他显示感知评价路线是竞争/互补，不把年份排序当直接继承。
 
+## HDR / Tone Mapping 的四类评价接口
+
+本轮重新阅读下列原论文方法、实验或实现选节；不重写HDR-VDC既有2026扩展的历史记录。其旧段中的具体显示亮度数字保留原核验日期，本轮未重新完成2024项目与2026论文的逐配置比对，使用前以对应协议为准。
+
+| 路线 | 在线信息 | 离线监督/审计真值 | 机制与输出 | 强基线与失败边界 |
+|---|---|---|---|---|
+| [ColorVideoVDP](../papers/arxiv-2401.11485.md) | FR HDR/SDR视频、显示光度/几何与观看距离 | 心理物理数据、JOD质量差异 | 亮色时空CSF与masking；JOD/失真图/distogram | 与HDR-VDP及通用FR比较；依赖标定，不判断无参考高光真实性 |
+| [HDRQA](../papers/arxiv-2310.12877.md) | FR HDR pair | 原LDR指标、HDR数据与人评验证 | inverse-display与曝光切片复用LDR评价，可补偿亮度偏移 | §6不涵盖暗显示器低亮度敏感度；对齐后的分数不是绝对radiance准确 |
+| [Adapting Quality Metrics to Tone Mapping](../papers/doi-10.1145-3799902.3811107.md) | HDR reference、SDR test及各自display model | 五个TM评价集的参考再现判断 | 光度域统一感知编码；ColorVideoVDP-tm改变绝对亮度敏感性 | 与TM专用/通用指标比较；适合参考再现，不等于无GT审美 |
+| [HDR-VLM](../papers/official-cvpr2026-hdr-vlm.md)、[HDR-Q](../papers/arxiv-2603.00938.md) | NR HDR视频 | 前者为调色偏好/JOD；后者为UGC MOS及HDR/SDR对比约束 | HDR域适配VLM / HDR-aware质量学习；scalar质量/偏好 | BrightRate等轻量基线仍必要；偏好标签不是radiance GT，未验证候选控制收益 |
+
+**判断更新：** 从“为HDR选择一个分数”改为先选择评价合同。物理正确性、显示条件下的失真可见度和调色偏好并行；HDR-VLM在创作调色数据优于某些FR指标，不足以否定FR在可信参考失真检测中的用途。HDR-Q/CHUG/BrightRate有作者与数据路线延续，不累计成多团队共识。主实验结果是作者证据，尚非独立复现。
+
+**系统接口：** 离线先定义参考、光度/显示条件与人评问题，按源内容划分训练/测试并留出设备；在线只提供模型实际可见信息。未知参考的生成HDR不能使用“FR准确”作为验收承诺。用于候选选择时还需固定候选池、预算和独立标签，单独测可选择性与regret；不从相关系数推导最优选择收益。见[IQA Map](artifact-grounded-reward-and-verification.md)与[HDR全局地图](../HDR/HDR_Papers_and_IQA.md#truth-and-evaluation)。
+
 ## 完整方案
 **离线：** 标定真实显示 photometry + 观看距离 → 多内容多码率/尺寸 → 主观配对 JOD → 对比物理观看条件模型与感知映射指标 → 跨设备与明亮环境验证。
 **在线：** 参考视频 + 压缩/重采样输出 + display setting/估计视距 → 显示 model + PU21 + PPS 或原生 CSF-VQA → 输出条件相关质量分 → （可选）编码码率/分辨率选择。这是设计接口，不是论文已经验证的真实移动产品。
@@ -36,3 +51,13 @@
 - [2024 QoMEX 原始工作](https://ieeexplore.ieee.org/document/10598289)
 - [HDR-VDC 项目/数据](https://www.cl.cam.ac.uk/research/rainbow/projects/hdr-vdc/)
 - [HDR-VDC 代码](https://github.com/gfxdisp/HDR-VDC)
+
+
+### 2026-12-06 历史补齐与来源
+
+- ColorVideoVDP：https://arxiv.org/abs/2401.11485 （Fig1/§5/Table2、官方实现）。
+- HDRQA：https://arxiv.org/abs/2310.12877 （2023首传、CVPR2024；§§3–6）。
+- TM metric：https://kenchen10.github.io/projects/tmometric/index.html （原文§§3–5和官方代码）。
+- HDR-VLM：CVPR2026原文§§3–6，见canonical卡。
+- Beyond8Bits：https://arxiv.org/abs/2603.00938 （§§5–6）。
+- 事件：backfill/Boundary refinement；没有把旧论文包装为本轮新公开。

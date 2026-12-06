@@ -17,6 +17,21 @@
 ---
 
 <a id="core-watchlist"></a>
+## 2026-12-06 按问题补齐的作者线索
+
+原Tier A/B/C保留为当时特定任务的阅读顺序，不充当全领域扫描优先级。HDR采集、融合、显示、任务与评价都独立保留检索覆盖；下面只据本轮论文署名/官方项目建立线索，不推定作者当前单位或企业部署。
+
+| 作者线索 | 持续问题 | 本轮一手入口 |
+|---|---|---|
+| Baiang Li / Ruyu Yan / Felix Heide / Jiawen Chen / Adam Finkelstein | 手机包围曝光、观测约束与部署 | [LuckyHDR](https://arxiv.org/abs/2604.19976)，Princeton/Adobe按论文署名 |
+| Yujin Wang / Tianfan Xue及HDRFlow合作者 | 大运动HDR、合成数据与域适配 | [HDRFlow](https://arxiv.org/abs/2403.03447)、[S2R-HDR](https://arxiv.org/abs/2504.07667) |
+| Zhilu Zhang / Shuohao Zhang / Wangmeng Zuo | 曝光包围、真实域联合恢复 | [BracketIRE](https://arxiv.org/abs/2401.00766)，DeAltHDR官方原文待补 |
+| Huanjing Yue / Jingyu Yang及合作者 | HDR对齐与分层渲染 | [F2HDR](https://arxiv.org/abs/2603.14920)、[DPRNet](https://arxiv.org/abs/2412.01463) |
+| Peiran Li / Christopher Metzler / Adithya Pediredla及合作者 | 编码测量、物理likelihood与生成反演 | [CodedHDR](https://arxiv.org/abs/2612.00855)及其引用的[光学随机化前序](https://arxiv.org/abs/2506.22426) |
+| Jianfeng Ding / Linfeng Tang / Jiayi Ma及合作者 | 多曝光融合、教师目标与受限执行 | [MELD](https://arxiv.org/abs/2612.03783) |
+
+完整问题—路线—证据位置见[HDR文献地图](HDR_Papers_and_IQA.md)。开放关键词发现与这些作者线索并行，不只跟已有团队。
+
 ## 1. Core Watchlist
 
 | Scholar / Team | Main affiliation / research line | HDR focus | Representative work | Why follow |
@@ -96,3 +111,4 @@ These authors are especially relevant when the project objective is **UGC HDR, c
 - “HDR reconstruction” can mean very different tasks: **single SDR→HDR inference**, **alternating/multi-exposure fusion**, **display-oriented inverse tone mapping**, or **generative HDR synthesis**. Do not compare methods across these settings without checking the input assumptions.
 - For same-EV compressed SDR video, alternating-exposure HDR papers are useful architectural references but are **not directly comparable** because they receive physically complementary exposures.
 - For mobile deployment, prioritize methods with explicit runtime/memory evidence and distinguish **temporal stabilization** from **temporal information recovery**.
+

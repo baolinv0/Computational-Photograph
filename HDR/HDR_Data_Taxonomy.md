@@ -1,6 +1,6 @@
 # HDR Data Taxonomy for SDR→HDR / Video HDR
 
-> Last checked: 2026-09-09  
+> Last checked: 2026-09-09；2026-12-06 增量核验 Real-HDRV / S2R-HDR / RawHDRV / MELD 的输入与 GT 边界，未重新核验本页其余历史数字。  
 > Scope: data construction for **SDR→HDR / inverse tone mapping / Video HDR**, with emphasis on the current project: **same-EV, 8-bit compressed SDR video from smart glasses → HDR on phone**.
 
 ## 目录
@@ -14,7 +14,9 @@
   - [3.2 Professional independent grading pair](#grading-pair)
   - [3.3 Physical camera SDR/HDR pair](#physical-pair)
 - [4. C类：真实多曝光输入 + HDR GT](#class-c)
+  - [4.1 采集输入与标签来源分别登记](#capture-label-audit)
 - [5. D类：真实 SDR + Pseudo HDR](#class-d)
+  - [5.1 相邻分支：MEF 显示参考不等于 Pseudo HDR](#mef-display-reference)
 - [6. 四类数据的真实性与适用性对比](#comparison)
 - [7. 当前项目建议的数据组合](#project-recommendation)
 - [8. 关键数据集示例](#examples)
@@ -90,7 +92,9 @@ S = D(H; \theta)
 | **Consumer HDR UGC** | 手机等消费设备直接拍摄 HLG / PQ HDR video | [**LIVE UGC-HDR**](https://live.ece.utexas.edu/research/LIVE_UGC_HDR/index.html)；[**CHUG**](https://arxiv.org/abs/2510.09879) ([Project](https://shreshthsaini.github.io/CHUG/)) | 内容分布接近日常拍摄、运动、曝光变化、真实 UGC | SDR counterpart 通常没有现成 GT | **很高：最接近眼镜/手机消费场景** |
 | **Professional / Multi-sensor HDR Capture** | 双机、多传感器或专用 HDR camera 直接捕获高动态范围视频 | [**HdM-HDR-2014**](https://www.hdm-stuttgart.de/vmlab/hdm-hdr-2014/) ([Paper](https://www.hdm-stuttgart.de/~froehlichj/hdm-hdr-2014/Paper_Jan%20Froehlich_Creating%20Cinematic%20Wide%20Gamut%20HDR-Video%20for%20the%20Evaluation%20of%20Tone%20Mapping%20Operators%20and%20HDR-Displays_SPIE-EI_2014.pdf))；[**LiU HDRv**](https://computergraphics.on.liu.se/hdrv_itn_liu/HDRv.php)；[MPI-HDRv](https://openaccess.thecvf.com/content/CVPR2024/html/Ye_Deep_Video_Inverse_Tone_Mapping_Based_on_Temporal_Clues_CVPR_2024_paper.html) | HDR 动态范围可信，可作为高质量 HDR mother data | 设备、场景分布偏实验 / cinematic | **很高：尤其适合 controlled temporal synthesis** |
 | **Multi-exposure HDR Reconstruction** | 同一场景拍摄不同曝光，再做对齐/融合得到 HDR | [Fairchild HDRPS](https://markfairchild.org/HDR.html) ([Paper](https://library.imaging.org/cic/articles/15/1/art00044))；[Kalantari17](https://cseweb.ucsd.edu/~viscomp/projects/SIG17HDR/) | HDR GT 与曝光物理关系清楚 | 动态场景可能有 motion / merge artifact；常见于 image | **中：适合单图/物理验证** |
-| **CG / Rendered HDR** | 渲染器直接输出 scene-linear HDR / EXR | Synthetic / CG datasets（当前未指定单一 canonical dataset） | GT 完全可控，容易覆盖极端场景 | 与真实 optics / ISP / sensor 分布差异大 | **中低：用于补 coverage，不宜单独证明泛化** |
+| **CG / Rendered HDR** | 渲染器直接输出 scene-linear HDR / EXR | [S2R-HDR](../papers/arxiv-2504.07667.md)（[原论文](https://arxiv.org/abs/2504.07667) / [官方项目](https://openimaginglab.github.io/S2R-HDR/)） | 可控制 HDR、运动、深度等监督并扩大覆盖 | 属于合成母数据，不能归为真实相机 HDR；仍有 optics / ISP / sensor 域差 | **条件价值：渲染预训练配合真实适配；不能单独证明实拍泛化** |
+
+**S2R-HDR 的分类补充（2026-12-06，backfill）：**它属于合成 HDR 母数据，区别于本节的真实拍摄母数据。官方论文/数据说明给出 UE5 生成的 1,000 段 × 24 帧，共 24,000 张 1920×1080 HDR，并提供 flow、depth、normal、albedo 等辅助量；linear HDR/EXR 是虚拟场景真值。主文 Tables 2–4 与 Appendix Tables 14–15 应按“数据规模、真实适配、网络机制”分别解读。尤其 Appendix Table 14 的 HDRFlow / DeepHDRVideo / PSNR-μ 对照中，仅 S2R 为 43.13，Vimeo+Sintel 为 43.25，S2R 后用 Real-HDRV 微调为 43.51；它支持混合训练和域适配的条件价值，不支持“合成数据普遍胜过真实数据”。完整比较复用 [canonical 卡](../papers/arxiv-2504.07667.md)。
 
 ### 代表性的真实 HDR mother data
 
@@ -455,6 +459,18 @@ HDR reference
 
 因此不能直接拿这类 benchmark 的 PSNR 与当前算法做公平比较。
 
+<a id="capture-label-audit"></a>
+### 4.1 采集输入与标签来源分别登记
+
+“使用真实相机”只回答样本来源；“HDR 标签如何获得”还需要检查是否同时曝光、是否允许场景状态停顿、是否经过对齐/融合及筛选。以下是 2026-12-06 的原文增量核验，主综述仍使用 [HDR 文献地图与评价](HDR_Papers_and_IQA.md)。
+
+| 数据/论文 | 模型看到的输入 | HDR 标签怎样建立 | 监督能证明什么 | 主要边界 |
+|---|---|---|---|---|
+| [Real-HDRV](../papers/arxiv-2405.00244.md)，CVPR 2024 | 由真实相机样本构成的交替曝光 LDR 视频 | Canon R6 Mark2；每个近静态场景状态拍 7 张不同曝光并融合，再人工移动相机/物体到下一状态；500 对序列、约 28,000 LDR 帧/4,000 HDR 标签（原文 §3） | 保留真实相机噪声/响应；同架构换数据的对照可以分析真实域训练价值 | staged capture，不是连续动态同时 HDR GT；栈内运动、运动模糊、闪烁和遮挡转变仍有边界 |
+| [RawHDRV](../papers/arxiv-2609.27274.md)，2026 | **同曝光** Bayer RAW 短序列，论文模型使用 3 帧 | IMX989 顺序采集 7 曝 EV−3…+3 并融合目标；400 段、2,455 对，单段 5–8 帧，10-bit 4096×3072；另有 10 段 IMX921 跨传感器测试（原文 §IV–V、Fig. 4、Tables IV/VII） | 研究 RAW 域多帧可靠观测互补及有限跨传感器迁移 | 这是**输入同曝光、标签用包围曝光**，不能归为线上交替曝光输入；顺序包围、融合及错位筛选不是动态同步真值 |
+
+两种协议都能提供有价值的实拍监督，却不应把“真实采集 + HDR reference”压缩成一个绝对的 physical GT 标签。索引至少分别记录 `inference_exposure_pattern`、`label_exposure_pattern`、`capture_temporal_protocol`、`fusion/filtering` 与 `cross_camera_test`。RawHDRV 的以上数字来自本轮原文核验的 [canonical 卡](../papers/arxiv-2609.27274.md)；未把其表中对交替曝光帧率的笼统归纳扩成通用结论。
+
 ---
 
 <a id="class-d"></a>
@@ -496,6 +512,20 @@ Pseudo HDR target
 - HDR target 不是严格 physical ground truth；
 - teacher bias / generator hallucination 会进入训练；
 - 必须标注为 `Pseudo / Teacher / Target Rendering`，不能写成 Scene GT。
+
+<a id="mef-display-reference"></a>
+### 5.1 相邻分支：MEF 显示参考不等于 Pseudo HDR
+
+[MELD](../papers/arxiv-2612.03783.md)（2026-12-02 v1）扩展了“教师外观→受限表示→训练目标”路线，但它的监督是 **MEF 的显示融合 reference**，不能因为输入是多曝光就登记成 HDR radiance GT。其离线链是 GPT-Image-2 教师外观 → 配准 → 双曝光 low-rank bilateral-grid 投影 → 从原始曝光像素在 native 分辨率重渲染 PGT；在线学生从缩略图预测网格，再对原分辨率双曝光 RGB 做局部 3×7 仿射融合（原文 §§3–4、补充 S1/S2）。
+
+| 属性 | MELD 已建立的证据 | 不应混入的含义 |
+|---|---|---|
+| 目标定义者 | 生成教师的曝光、颜色和影调偏好，经可渲染表示投影 | 实际场景辐射量或标定亮度 |
+| 内容来源 | 原始双曝光像素参与 native 分辨率仿射渲染 | 仿射系数、偏置与空间变化本身并非严格无幻觉证明 |
+| 训练监督 | 投影后的 teacher reference | 独立采集的物理 GT |
+| 评价 | Table 4 的 PSNR/色差是对投影 reference 的拟合；主表多为 NR/感知/审美/融合指标 | 真实 HDR 保真或所有运动条件的候选选择可靠性 |
+
+因此保留 `Teacher / Pseudo HDR` 给真正输出 HDR 的教师目标；为这类相邻分支增加 `Teacher-projected MEF Display Reference`。这项更新是 **Boundary refinement + Bridge**：保留 PGT 的工程价值，同时分清目标域、监督依据与最终可证明的结论。技术正文复用 [MELD 卡片](../papers/arxiv-2612.03783.md) 与 [HDR 主地图](HDR_Papers_and_IQA.md)。
 
 ---
 
@@ -672,6 +702,10 @@ Can prove real-camera generalization?
 - `Existing HDR Delivery`
 - `Synthetic HDR Target`
 - `Teacher / Pseudo HDR`
+- `Rendered Scene-linear HDR`（渲染场景真值，如 S2R-HDR；与实拍母数据区分）
+- `Staged Bracket-fused HDR Reference`（逐状态曝光包围融合，如 Real-HDRV）
+- `Sequential Bracket-fused RAW HDR Reference`（标签由顺序曝光得到；线上输入曝光模式另记）
+- `Teacher-projected MEF Display Reference`（如 MELD；不登记为物理 HDR GT）
 
 ### 最终项目数据策略
 
@@ -771,7 +805,19 @@ Real glasses SDR ↔ synchronized HDR reference
 
 - **Real-HDRV**  
   Paper: *Towards Real-World HDR Video Reconstruction: A Large-Scale Benchmark Dataset and A Two-Stage Alignment Network* — Shu et al., CVPR 2024.  
-  [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Shu_Towards_Real-World_HDR_Video_Reconstruction_A_Large-Scale_Benchmark_Dataset_and_CVPR_2024_paper.html)
+  [Paper](https://openaccess.thecvf.com/content/CVPR2024/html/Shu_Towards_Real-World_HDR_Video_Reconstruction_A_Large-Scale_Benchmark_Dataset_and_CVPR_2024_paper.html) · [canonical 卡](../papers/arxiv-2405.00244.md)；§3 的 staged capture 标签条件见本页 §4.1。
+
+- **S2R-HDR**  
+  Paper: *S2R-HDR: A Large-Scale Rendered Dataset for HDR Fusion* — Wang et al., arXiv 首传 2025-04-10；ICLR 2026，当前已读 v2。  
+  [Paper](https://arxiv.org/abs/2504.07667) · [官方项目](https://openimaginglab.github.io/S2R-HDR/) · [canonical 卡](../papers/arxiv-2504.07667.md)；渲染母数据，非真实相机 GT。
+
+- **RawHDRV**  
+  Paper: *High Dynamic Range Video Reconstruction from Single-Exposure Raw Sequences* — Zhang et al., 2026-09-23 v1。  
+  [Paper](https://arxiv.org/abs/2609.27274) · [canonical 卡](../papers/arxiv-2609.27274.md)；输入同曝光 RAW，标签用顺序包围曝光，见 §4.1。
+
+- **MELD（相邻 MEF 显示 PGT 分支）**  
+  Paper: *MELD: Efficient Semantic-Aware Multi-Exposure Fusion via Large-Model Distillation* — Ding et al., 2026-12-02 v1。  
+  [Paper](https://arxiv.org/abs/2612.03783) · [canonical 卡](../papers/arxiv-2612.03783.md)；监督为投影后的显示融合 reference，见 §5.1。
 
 - **Kalantari13 HDR Video**  
   Paper: *Patch-Based High Dynamic Range Video* — Kalantari et al., SIGGRAPH Asia / ACM TOG 2013.  
@@ -785,3 +831,8 @@ Real glasses SDR ↔ synchronized HDR reference
 4. [**HDRMovieformer**](https://ojs.aaai.org/index.php/AAAI/article/view/37578) — professional SDR/HDR grading / cinematic pair
 5. [**Real-HDRV**](https://openaccess.thecvf.com/content/CVPR2024/html/Shu_Towards_Real-World_HDR_Video_Reconstruction_A_Large-Scale_Benchmark_Dataset_and_CVPR_2024_paper.html) — real-data vs synthetic-data gap / capture-side HDR
 6. [**LumaFlux**](https://arxiv.org/abs/2604.02787) — large-scale HDR-source → diverse synthetic SDR data engine
+
+## 增量变更记录
+
+- **2026-12-06 · backfill / Boundary refinement：**补充 Real-HDRV 的逐状态采集、S2R-HDR 的渲染真值与真实适配、RawHDRV 的输入/标签曝光模式分离、MELD 的显示 PGT 边界。新增内容只覆盖公开论文；没有新增私人实验或项目状态。此次未逐项重新核验既有条目，旧数字不因本次编辑升级为已复核。
+

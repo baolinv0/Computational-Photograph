@@ -1,10 +1,12 @@
 # 端侧 ISP 与 Event-HDR：采集接口和硬件成本如何改变方案？
 
-版本 v0.2｜2026-11-13｜X01/T01/T03
+版本 v0.3｜2026-12-06｜X01/T01/T03
+
+目录：[一分钟回忆](#一分钟回忆) · [竞争方案](#竞争方案) · [观测与成本](#观测合同与完整成本2026-12-06-历史补齐) · [方案回忆](#方案回忆) · [判断](#判断) · [References](#references)
 
 ## 一分钟回忆
 
-**两个完全不同的路线问题**：现有 RAW→RGB 网络能否部署到真手机 GPU；一帧 LDR+事件流能否作为高时间分辨 HDR 的采集接口。它们不能按单项 PSNR 比出统一赢家，因为观测与成本不同。
+**先区分输入与执行合同**：现有 RAW→RGB 网络能否部署到真手机 GPU；多曝光手机采集能否用受约束的轻量融合保留真实观测；LDR+事件或其他传感器能否提供更密集的 HDR 信息。它们不能按单项 PSNR 比出统一赢家，因为观测、监督和成本不同。HDR跨路线主图复用 [HDR Papers and IQA](../HDR/HDR_Papers_and_IQA.md)，本页维护采集接口与完整执行成本。
 
 
 ### 2026-11-18｜移动端 DiT 推理必须按“算子—denoising—完整产品链”三层验收
@@ -39,10 +41,14 @@
 |---|---|---|
 | 手机 Bayer RAW→目标 RGB | 轻量 Learned ISP / 传统 ISP / 显式参数化 TM | 真实 GPU 时延、质量、内存、设备与分辨率 |
 | 通用 edge NPU（非手机 ISP） → 视觉任务输出 | [Edge NPU 三层基准](../papers/arxiv-2611.13563.md) | model-call 与 full E2E 的速度/精度/排名可能不同，不外推手机 |
-| 多帧 LDR/HDR burst → 多帧 HDR | 曝光包围+对齐融合 | 原始帧数、ghost、延迟 |
-| Event-only → HDR video | 利用时间对比度轨迹 | 全局亮度/颜色漂移，缺绝对 anchor |
+| 手机多曝光 RAW 派生线性RGB → 单帧 HDR | [LuckyHDR](../papers/arxiv-2604.19976.md)：AE包围+位移/凸组合权重预测 | 真实手机单次merge实测；运动、采集等待、RAW预处理、TM另计 |
+| 单次空间曝光编码 RAW → HDR | [CodedHDR](../papers/arxiv-2612.00855.md)：SME物理likelihood+冻结生成先验 | 测量多样性、空间欠采样、运动与桌面反演成本；真实视频无HDR GT |
+| Event-only → HDR video | [EventHDR](../papers/arxiv-2409.17029.md)：时间对比度轨迹与循环特征 | 全局亮度/颜色漂移，缺绝对 anchor；数据采集fps不是推理fps |
+| 多曝光 RGB + events → HDR | [Event-assisted 12-stop](../papers/arxiv-2412.14705.md)：跨曝光运动对齐与融合 | 多曝光提供强度、事件帮助运动；12stop是曝光跨度，长曝光模糊仍是边界 |
+| 每帧 LDR + events → HDR | [HDRev-Diff](https://openaccess.thecvf.com/content/ICCV2025/html/Yang_Event-guided_HDR_Reconstruction_with_Diffusion_Priors_ICCV_2025_paper.html)：事件图像条件生成 | 不能与只给一个LDR anchor的协议直接排名 |
 | **1 帧 LDR + events → N 帧 HDR** | [HIVE-Diff](../papers/arxiv-2611.03465.md) | 高时间率但生成先验不可观察性与成本 |
 | **长曝光RGB + 短曝光高时率差分 CVS → 视频/去模糊/HDR** | [CoGenRec](../papers/arxiv-2611.07665.md)，稀疏时空指导+video diffusion+detail VAE | 多观测硬件、时间同步、真实遮挡和完整端到端开销 |
+| 聚合 SPAD + events → 高时间率强度序列 | [Event Cameras Meet SPADs](../papers/arxiv-2404.11511.md)：光子强度anchor、事件变化、非线性去模糊与融合 | 异质传感标定、读出带宽、物理时间率与算法吞吐分别计量 |
 
 ## 新证据
 
@@ -89,6 +95,38 @@
 
 一手证据：[原文 §3–4](https://arxiv.org/html/2611.13563v1)。
 
+## 观测合同与完整成本（2026-12-06 历史补齐）
+
+本次是2024至今HDR专题回填与证据边界补齐，不是新论文通知。CodedHDR已于2026-12-04覆盖；HIVE-Diff/CoGenRec保留原事件和裁决。
+
+### 受约束融合进入真实手机执行，但参数与全链路时延仍要分开
+
+[LuckyHDR](../papers/arxiv-2604.19976.md)（Princeton/Adobe，2026-04-21 v1，TOG/SIGGRAPH2026，GO-E）只预测位移和非负归一化融合权重，输出为实际观测像素的凸组合。历史锚点是HDR+的观测融合与曝光包围；作者同时用HDRFlow/SAFNet等重训基线对照。真正的系统增量是可变帧数迭代、66K参数、覆盖曝光/噪声/运动的合成训练和手机执行。原文§4–5显示，强基线在同一训练数据上重训也消除许多伪影，因此收益不能全部归因新网络。
+
+其输入已由DNG去马赛克、highlight recovery及CCM转为线性sRGB，不能等同直接Bayer处理。在线是AE参考→包围曝光→短至长对齐/融合→HDR→显示TM；离线是SI-HDR→采集仿真→shift/weight训练。没有Agent控制层。凸组合限制输出来源，但错误对应关系、上游显影与全曝光裁剪仍可导致不真实结果；原文§6限定持稳、近静态/小运动条件，大局部运动仍有ghosting。
+
+**旧判断→新判断**：轻量模型若只有GFLOPs/桌面数字，不能推断手机可用→LuckyHDR补上真机单次merge证据→可列工程候选，但采集、RAW处理、TM、能耗与热稳态仍须完整profile。传统ISP/TM方案不因该论文自动替换。
+
+### 同一行数字必须属于同一测量模式
+
+| 论文/系统 | 这次重新核验的测量条件 | 支持的判断 | 尚不能推出 |
+|---|---|---|---|
+| LuckyHDR，原文§5.3 | iPhone17ProMax，合并2帧的一次迭代：512²/NPU 8.33ms；2048²/CPU+GPU 328ms | 两种分辨率/运行时的真实手机模型执行 | 全分辨率手机HDR实时；整burst采集、RAW和TM已计入 |
+| LuckyHDR，Table1–2 | A6000，3输入、1888×1280为62ms；4096²为430ms，HDRFlow为424ms | 小参数模型与高分辨率可执行性 | 参数少50倍等于快50倍；桌面数字等于手机表现 |
+| HIVE-Diff，Table5 | 512²，L40S，25 Euler，FP16，5×生成约1.79秒/输出帧 | 单anchor事件HDR生成的作者运行条件 | 事件高时间率等于网络实时；远离anchor不漂移 |
+| CodedHDR，原文§4–5 | RTX4090，1920×1056约24秒/帧，3870²约4分钟/帧；真实27视频无HDR GT | 商用SME RAW的物理约束反演原型 | 实时手机部署；NR分数证实真实高光/光度 |
+| Canon双时间门SPAD，Table1–2 | 119.5dB对应10bit聚合/20.54fps；1314.7fps属于另一4bit×2模式 | 实测芯片的不同读出折中 | 将最高DR、最高fps拼成一个共同运行点 |
+
+Canon芯片§3.5的1053mW又属于饱和照明dual-recharge条件，不能当119.5dB模式整机功耗。详见[硬件卡](../papers/doi-10.3390-s25216563.md)。Event-SPAD融合降低读出需求的研究也不自动证明整机等比例节能。原有Mobile AI/edge-NPU数字为原有核验记录，本次未重新扩大其核验范围。
+
+### 事件与编码路线：强度anchor、动态信息和生成补全分账
+
+EventHDR的key-frame机制在事件网络内部，并没有给在线输入添加外部HDR参考；其共轴双高速相机是采集训练/审计GT的设备。Event-assisted 12-stop用多曝光RGB锚定强度；HIVE-Diff只给一个LDR anchor，原文§6承认静态饱和且无事件区域靠prior，以及远离anchor的色亮漂移。CoGenRec的CVS是长曝光RGB与稀疏多bit时空差分，不能当成同一种event传感器；其diffusion消融对保真与感知统计的分离仍成立。
+
+CodedHDR的短曝光像素确实增加高光测量；饱和likelihood只给下界，双方都裁剪处仍靠prior。因而与single-LDR方法的优势首先包含观测条件变化，不能全部归功扩散。Dai等[GRR+光学随机化](../papers/arxiv-2506.22426.md)是其原文直接引用的2025前序，证明测量编码配简单TV也构成竞争路线；2026会议展示不改首次公开日期。
+
+**行动与覆盖缺口**：保留同输入、同曝光预算的传统/确定性融合强基线；先确认存在可用像素，再测对齐与选择是否找到它，最后测完整成本。不可观测区域要另报，真实无GT视频保留局部证据等级。LuckyHDR变化ISO/大运动/全链路功耗，事件跨相机标定与长序列漂移，SME真实HDRGT与快速反演仍待核。只在真实瓶颈明确后测试对应模块，不把这些论文组合成已验证系统。
+
 ## 方案回忆
 
 移动 ISP：传感器 RAW/metadata → 色彩/曝光/恢复网络 → GPU LiteRT/runtime → RGB output → GT fidelity、MOS、真实 end-to-end latency、带宽和热功耗。
@@ -105,4 +143,13 @@
 - [Mobile ISP 2026](https://arxiv.org/abs/2611.05008v1)
 - [HIVE-Diff](https://arxiv.org/abs/2611.03465v1)
 - [CoGenRec](https://arxiv.org/html/2611.07665v1)
+- [LuckyHDR v1：§3.2–6、Table1–2](https://arxiv.org/abs/2604.19976v1)；[官方项目](https://lucky-hdr.github.io/)
+- [CodedHDR v1：§4–5、真实视频与运行成本](https://arxiv.org/html/2612.00855v1)
+- [GRR/光学随机化 v2：§3–6及Appendix C](https://arxiv.org/html/2506.22426v2)
+- [EventHDR v1：§3–4](https://arxiv.org/abs/2409.17029v1)；[官方代码与历史关系](https://github.com/yunhao-zou/EventHDR)
+- [Event-assisted 12-stop v1：方法、实验及limitations](https://arxiv.org/abs/2412.14705v1)
+- [Event Cameras Meet SPADs v2](https://arxiv.org/abs/2404.11511v2)
+- [Canon双时间门SPAD：§2–3、Table1–2](https://www.mdpi.com/1424-8220/25/21/6563)
 - [既有 HDR data 入口](../HDR/HDR_Data_Taxonomy.md)
+
+核验记录：2026-12-06按上述原文选节回填，`selected_sections_checked`；数值均为作者报告，没有独立复现。最初v0.2及11月历史记录保留。新建卡、registry事件与远端同步由统一归档流程另行登记。

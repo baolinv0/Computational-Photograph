@@ -40,6 +40,11 @@
 | 4Sight | Q5；反证 | RGB序列；离线真实pose及合成深度/轨迹GT | 下游任务指标 | 评价增强是否有用 |
 | ES-Suite | Q5，跨专题 | 同场景采集候选；离线任务真值 | 任务性能及成本测量 | 采集决策 |
 | PercepT | Q5/H1/H2 | NR模型相关：已采图及冻结分类器中间特征/可选logits；离线干净参考统计与任务标签审计 | 低通残差平坦比例、秩聚合/温度校准；标量 | 同场景候选排序/提前筛选 |
+| ColorVideoVDP / HDRQA | Q2，连接Q1/H1 | FR HDR pair；前者另需显示/观看参数 | CSF/masking或曝光切片；离线心理物理/人评审计 | 再现失真、优化；不是无GT真实性 |
+| TM metric adaptation | Q2/H1，跨显示 | HDR reference＋SDR test＋两边显示模型 | 光度/感知域适配；离线参考再现人评 | TM再现评价、scalar；非通用审美 |
+| HDR-VLM | Q4/Q2 | NR HDR视频，HLG域 | 域适配＋偏好RL；离线相对SDR anchor配对/JOD | 调色偏好分；无候选控制证明 |
+| HDR-Q / Beyond8Bits | Q2/H1 | NR HDR视频 | HDR-aware encoder/HAPO；离线UGC MOS与对比监督 | UGC质量分；非radiance GT |
+| NEF / task-oriented TM | Q5 | 多曝光特征或HDR RAW及任务模型 | 任务损失；离线检测标签 | 任务前端/检测效果，不是摄影偏好 |
 
 信息依据须分开记录推理输入和离线监督/审计真值；FR/RR/NR仅用于适合的IQA协议，不把指令、参考风格、人类标签和GT混为一谈。另记录输出粒度（scalar/pairwise/listwise/ROI/map/checklist）、训练与推理成本、证据等级、失败边界。上述索引是综合分类而非新增论文核验。
 
@@ -58,8 +63,16 @@ flowchart TD
 ## Q1 保真性
 评价是否保持真实观测、结构、身份、颜色或物理测量，不等同视觉自然度。参见[测量一致性](measurement-consistent-generative-inverse-problems.md)、[物理光度保持](photometric-fidelity-and-cross-filter-super-resolution.md)以及下文Q3 PreserveReward。当前为跨专题入口，独立保真路线证据待增量补齐；不将RCD或身份距离当作真实细节证明。
 
+### HDR观测与显示参考的边界（2026-12-06 backfill）
+
+HDR必须区分场景线性radiance、已融合/调色参考及无GT生成区。CodedHDR增加测量，LuckyHDR约束像素来源，UniHDR约束可信区域，但这些约束均不自动形成独立真实性评价。Real-HDRV/RawHDRV的顺序包围融合目标、MELD教师投影目标不是同一种GT；详见[HDR数据协议](../HDR/HDR_Data_Taxonomy.md)与[HDR总图](../HDR/HDR_Papers_and_IQA.md)。
+
 ## Q2 感知质量
 图像看起来有多好，或者人更喜欢哪张？参考距离、MOS与pairwise偏好是不同测量合同。
+
+### HDR显示条件与质量目标
+
+[显示条件主专题](display-viewing-conditioned-visual-quality.md)现比较ColorVideoVDP、HDRQA、TM metric adaptation与HDR原生NR质量。前两者关注参考失真，TM适配关注跨显示再现，HDR-Q关注UGC MOS；输入参考和监督标签各不相同。HDRQA的亮度补偿可减少对再现意图的惩罚，也使高分不能直接证明绝对光度正确。主位置Q2，连接Q1/H1；不重复canonical正文。
 
 ### 参考三元组感知比较：Observer Model
 
@@ -154,6 +167,8 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ## Q4 美学与偏好
 复用[个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)作为详细专题。区分无缺陷、自然度、群体审美与个人偏好；本页仅维护跨专题索引，不重复正文。
 
+**HDR调色偏好：** [HDR-VLM](../papers/official-cvpr2026-hdr-vlm.md)的离线真值是相对SDR anchor的成对偏好/JOD；在线仅见HDR候选。HLG域适配和偏好训练是机制增量，但并未证明真实高光保真或固定候选池选择收益。与HDR-Q的UGC MOS不同；两者都不能直接替换Q1。
+
 ## Q5 任务效用
 复用[任务条件化采集选择](task-conditioned-capture-selection.md)及[任务导向RAW ISP](task-oriented-raw-isp.md)。任务反馈与动作价值、采集成本分离；不同任务的最优采集条件未必一致。当前仅为索引，不重新核验上述证据。
 
@@ -161,6 +176,8 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 
 **模型相关质量与提前选择：** [PercepT](../papers/arxiv-2612.03111.md)（PROBE，12-06历史补核）将特定分类器正确性作为目标，既非人类MOS、也非参考图保真。正文§5：13分类器同场景受控捕获，FE/Succeed等权选择65.95%，较ATS高2.23pp；自然比例前10% blocks 72.29% vs MSP 71.12%。评分延迟在batch32下降82.68%，但所选输入的最终分类仍需剩余网络。H1：比较中间特征空间信息与激活/最终置信度，非语言读出；H2：早筛已获得候选，不扩大候选可达性、不预测新动作。与ES-Suite互补且同组，不构成独立共识；需对照熵、简单特征统计、固定池oracle与完整成本，跨任务/摄影质量未证。主系统比较在[Capture C5](task-conditioned-capture-selection.md)。
  
+**HDR机器目标：** [NEF](../papers/official-cvpr2024-neural-exposure-fusion.md)输出多曝光任务特征，[task-oriented TM](../papers/arxiv-2608.30400.md)输出任务友好渲染。共同目标是检测效用，非摄影观感；两者按输入信息/训练/采集成本比较。task-oriented TM已是NeurIPS2025工作，2026arXiv晚上传不算新公开。详细系统保留[任务导向RAW ISP](task-oriented-raw-isp.md)。
+
 ## H1 评价可靠性与校准
 评价失败来自视觉表征、读出、监督标签还是奖励可刷分？这是横向校准层，不是新的质量维度。
 
@@ -217,6 +234,8 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 
 原文§4.1：同seed 54个held-out单元42个超ABSS（8显著）；§4.3 N=10人评偏好+0.12 z（CI .03–.21），首选12.4% vs random10%。§5明确反例：等预算生成2张完整图再用PickScore，未见指标全部持平或优于本法；无softmax SANA不适用，四步Turbo收益有限。**旧→新**：评价器不一定等到完整图像；但早期结构分数不能替代事实、属性、身份或保真检查。选择性≠可达性，缩减候选完成数也可能降低可发现性。离线同prompt全池+偏好拟合；在线候选并行部分去噪→剪枝→完成；Agent可选用作预算路由，最终独立验收。最小实验同seed/墙钟固定真IR候选全集，测试好候选误剪率、硬失败召回率和同预算完整两图+Judge对照。不改变现有评价或执行方案。v1原文 https://arxiv.org/html/2612.00114v1 ；官方repo有11-18/21历史提交，未确认当时是否公开，因此本次不把它当确定新作推送。
 
+**HDR候选控制边界（2026-12-06）：** 上述质量/偏好模型主要证明评分相关性或再现损失用途，尚未证明在固定候选预算下的选择遗憾、拒绝收益或曝光动作价值。HDRAgent等控制研究需另测同工具best-of-N与完整调用成本。先分可达性、可发现性、可选择性，不因新增HDR评分器而认定当前瓶颈在Judge。
+
 ## 完整方案
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
 **在线**：视频/原始prompt → artifact list→score→候选选择或提示修正；可训练生成器，但论文图像/视频推理与训练费用需分别统计。
@@ -240,6 +259,7 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 每轮 Paper Watch 遇到与评价、Reward、GT有效性、偏好、任务效用或候选控制直接相关的合格新论文/实质更新/反证，先读取本Map及相关canonical survey，再按Q1–Q5/H1–H2定位；注明主目标和交叉链接、推理信息与离线监督、机制、输出粒度、用途、证据与边界。更新对应类别的竞争路线、比较表、判断、系统接口或反例，不按日期追加论文堆；仅支持旧判断则追加证据并注明条件。保留唯一canonical card/主survey，跨主题链接，不将全部图像论文强塞进Map。新机制确实无法归类时先说明分类缺口。遵循ARCHIVE_PROTOCOL与Paper Watch v3.2，使用当前SHA写入后读回；失败记pending，不改变原通知门槛或全主题覆盖。
 
 ### 变更记录
+- 2026-12-06：HDR历史调研补齐Q1/Q2/Q4/Q5及H1/H2接口；推理信息与离线真值分列，显示条件主survey保留技术综合，非新增论文通知。
 - 2026-12-06：PercepT 已有卡片正文补核，Q5/H1/H2 与属性索引补入；保留PROBE，非新通知。
 - 2026-12-05：Q3 RulerBench相对尺寸测量与成功率/测量误差分离；Q5 4Sight RGB预增强的真实任务反例。均复用主专题与canonical卡片。
 - 2026-12-04 v0.4：A–E分类重排。
@@ -250,3 +270,4 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 - [VideoScore (2024)](https://arxiv.org/abs/2406.15252)
 - [NightIQA + CIE/GT 既有综合](low-light-iqa-and-gt-validity.md)
 - [CameraPaper AgenticIR已有survey](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)
+
