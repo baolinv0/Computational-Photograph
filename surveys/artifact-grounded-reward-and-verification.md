@@ -39,6 +39,7 @@
 | RulerBench | Q3/H1；空间目标 | FR/源图、指令、参考尺、候选；离线尺测/真实配对 | 单目3D度量与成功审计 | 编辑目标验收 |
 | 4Sight | Q5；反证 | RGB序列；离线真实pose及合成深度/轨迹GT | 下游任务指标 | 评价增强是否有用 |
 | ES-Suite | Q5，跨专题 | 同场景采集候选；离线任务真值 | 任务性能及成本测量 | 采集决策 |
+| PhotonJEPA | Q5（下游任务审计；非IQA模型） | 光子序列；离线任务标签、真实参考图伪标签 | 冻结表征＋任务probe；AP50/top-1/AUC | 直接感知与重建链比较，非照片保真 |
 | PercepT | Q5/H1/H2 | NR模型相关：已采图及冻结分类器中间特征/可选logits；离线干净参考统计与任务标签审计 | 低通残差平坦比例、秩聚合/温度校准；标量 | 同场景候选排序/提前筛选 |
 | ColorVideoVDP / HDRQA | Q2，连接Q1/H1 | FR HDR pair；前者另需显示/观看参数 | CSF/masking或曝光切片；离线心理物理/人评审计 | 再现失真、优化；不是无GT真实性 |
 | TM metric adaptation | Q2/H1，跨显示 | HDR reference＋SDR test＋两边显示模型 | 光度/感知域适配；离线参考再现人评 | TM再现评价、scalar；非通用审美 |
@@ -177,6 +178,8 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 **模型相关质量与提前选择：** [PercepT](../papers/arxiv-2612.03111.md)（PROBE，12-06历史补核）将特定分类器正确性作为目标，既非人类MOS、也非参考图保真。正文§5：13分类器同场景受控捕获，FE/Succeed等权选择65.95%，较ATS高2.23pp；自然比例前10% blocks 72.29% vs MSP 71.12%。评分延迟在batch32下降82.68%，但所选输入的最终分类仍需剩余网络。H1：比较中间特征空间信息与激活/最终置信度，非语言读出；H2：早筛已获得候选，不扩大候选可达性、不预测新动作。与ES-Suite互补且同组，不构成独立共识；需对照熵、简单特征统计、固定池oracle与完整成本，跨任务/摄影质量未证。主系统比较在[Capture C5](task-conditioned-capture-selection.md)。
  
 **HDR机器目标：** [NEF](../papers/official-cvpr2024-neural-exposure-fusion.md)输出多曝光任务特征，[task-oriented TM](../papers/arxiv-2608.30400.md)输出任务友好渲染。共同目标是检测效用，非摄影观感；两者按输入信息/训练/采集成本比较。task-oriented TM已是NeurIPS2025工作，2026arXiv晚上传不算新公开。详细系统保留[任务导向RAW ISP](task-oriented-raw-isp.md)。
+
+**Q5直接传感前端（2026-12-07 backfill）：** [PhotonJEPA](../papers/arxiv-2612.04983.md) 以任务准确率评价非重建式光子表示，真实检测/跟踪标签由干净参考生成。模拟检测类别合并，任务与通量单独拟合probe。它支持重建PSNR不应是机器任务唯一目标，但不证明新IQA或Reward可靠，也不证明候选选择收益；详细比较及预算条件见[任务导向前端](task-oriented-raw-isp.md#相邻传感表征绕过强度重建2026-12-07-backfill)。
 
 ## H1 评价可靠性与校准
 评价失败来自视觉表征、读出、监督标签还是奖励可刷分？这是横向校准层，不是新的质量维度。
