@@ -131,6 +131,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T01｜采集与成像物理
 
+**2026-12-07 历史补核：** [PhotonJEPA](papers/arxiv-2612.04983.md)（PROBE，Bridge/Boundary refinement）将高通量独立采样的特征监督转入训练期，在线稀疏SPAD直接编码；与早期Eulerian滤波/QNN监督感知竞争。固定光子曝光预算，动作识别与检测对时间覆盖/单帧信号的需求不同；不等于已学会曝光控制。预训练贡献显著，真实伪标签、任务/通量专用probe和端侧成本限制外推。详见[任务前端主专题](surveys/task-oriented-raw-isp.md)、[Capture C2/C4/CH1](surveys/task-conditioned-capture-selection.md)、[IQA Q5](surveys/artifact-grounded-reward-and-verification.md)。12-05已发现候选，12-07恢复原文核验，非新增提醒。
+
 **HDR 路线补齐（2026-12-06，backfill）：** [HDR全局图](HDR/HDR_Papers_and_IQA.md)补足光学/空间曝光编码、事件/SPAD、真实RAW、包围曝光及交替曝光。LuckyHDR将输出约束为实际曝光像素组合，CodedHDR将测量likelihood引入生成反演，ApexHDR先构造可融合候选；这些分别改变观测、执行和中间状态，不合并为一种算法收益。RawHDRV顺序包围GT、S2R渲染域差距和真实端侧成本同步进入数据/部署边界。与[Capture Map](surveys/task-conditioned-capture-selection.md)及CameraPaper物理采集专题互联。
 
 
