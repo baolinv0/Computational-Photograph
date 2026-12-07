@@ -172,6 +172,8 @@
 - 2026-12-02 [数据合成](imaging-training-data-synthesis.md)：Dark-Zero学习进展驱动的动态合成；[多参考控制](multi-reference-executable-scene-control.md)：AnyStitch历史补录、空间坐标与视觉证据的分离。
 
 
+- 2026-12-07 历史补核：[任务导向RAW ISP及相邻传感表征](task-oriented-raw-isp.md) PhotonJEPA，连接Capture C2/C4/CH1与IQA Q5；固定光子预算的任务相关观测分配、跨通量特征蒸馏、重建旁路；非新论文通知。
+
 ## 长期维护入口（动态路由，2026-12-04）
 以下为现有专题的按问题导航，不替代原有历史记录，不是白名单。Paper Watch 按本索引、总图和 CameraPaper 最新索引发现全部 canonical survey；新专题自动纳入。
 | 主题 | 主要专题入口 |
