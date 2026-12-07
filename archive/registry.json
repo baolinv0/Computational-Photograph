@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-06",
+  "updated_on": "2026-12-07",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -11465,6 +11465,67 @@
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/HDR/HDR_Papers_and_IQA.md#paper-doi-10.1109-TMM.2025.3535338",
       "canonical_card": null,
       "record_status": "survey_index_only"
+    },
+    {
+      "id": "arxiv-2612.04983",
+      "title": "PhotonJEPA: Self-Supervised Learning in Low Light with Single-Photon Cameras",
+      "authors": "Tzofi Klinghoffer; Siddharth Somasundaram; Paul Pu Liang; Ramesh Raskar",
+      "aliases": [
+        "PhotonJEPA"
+      ],
+      "kind": "paper",
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "sensor representation",
+        "training",
+        "task front end"
+      ],
+      "canonical_survey": "surveys/task-oriented-raw-isp.md",
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "value_type": "cross-flux shared sensor representation",
+      "source": "https://arxiv.org/abs/2612.04983v1",
+      "earliest_public_verified": "2026-12-03",
+      "earliest_source": "arXiv v1 submission; earlier evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-03",
+      "source_version": "v1",
+      "first_covered": "2026-12-05",
+      "first_canonical_card": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "verification_scope": "selected_sections_checked: arXiv v1 §§2–6, Tables 1–2, Figure 4",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.04983.md",
+      "canonical_card": "papers/arxiv-2612.04983.md",
+      "decision_key": "task_conditioned_photon_representation_without_intensity_reconstruction",
+      "decision_boundary": "Ideal simulated gray SPAD training; flux-specific labeled probes, real pseudo-labels; no active acquisition policy or mobile end-to-end cost",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-07",
+          "new_alert": false,
+          "brief": "archive/PAPER_WATCH_2026-12-07_daily.md",
+          "note": "12-05 candidate, prior source blocked; primary source now accessible. Main survey, Capture and IQA cross-links integrated; no new paper alert."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "fcff52599f5a7df49dc03303761ff8824d433027",
+        "github_survey_sync": "section_readback_verified",
+        "github_survey_commit": "c73f2c6f8a0094264e13cac0449d09f1d7017749",
+        "github_survey_note": "Main survey full-string comparison differed, new section and retained tail reread; exact whole-file equivalence not asserted.",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "notion": "not_requested"
+      }
     }
   ],
   "updated_at": "2026-12-06",
