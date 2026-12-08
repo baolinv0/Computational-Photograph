@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-07",
+  "updated_on": "2026-12-08",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -11525,6 +11525,110 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "ISP",
         "notion": "not_requested"
+      }
+    },
+    {
+      "id": "arxiv-2612.06741",
+      "title": "Choosing What to Adapt to: Camera Control for Test-Time Adaptation",
+      "authors": "Hongjun Suh; Young D. Kwon; Hyung-Sin Kim",
+      "aliases": [
+        "CAPTA"
+      ],
+      "kind": "paper",
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "T06",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "policy",
+        "evaluation",
+        "online adaptation"
+      ],
+      "map_change": [
+        "New route",
+        "Counter-evidence"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.06741v1",
+      "earliest_public_verified": "2026-12-04",
+      "earliest_source": "arxiv_v1_submission; public announcement 2026-12-07; earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-04",
+      "source_version": "v1",
+      "first_covered": "2026-12-08",
+      "checked_on": "2026-12-08",
+      "verification_scope": "v1_original_pdf_extracted_pp1_3_selected_checked_via_alphaXiv; official listing and mirror history; direct arXiv abs/html/pdf blocked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.06741.md",
+      "decision_key": "capture_selection_changes_online_adaptation_stream_not_only_current_prediction",
+      "decision_boundary": "Physical printed-image recaptures; stable lighting and post-capture corruptions; repeated scenes; no smartphone E2E or joint photography 3A",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-08",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-08_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "f34ac4ee4755c47213f6656680c9093b49103c3b",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "camera_paper": "pending_brand_metadata"
+      }
+    },
+    {
+      "id": "arxiv-2612.07327",
+      "title": "PairFlow: Joint Distribution-Guided Dataset Distillation for Image Restoration",
+      "authors": "Hwalmin Lee; Minkyung Kim; Jae-Young Yim; Jae-Young Sim",
+      "aliases": [
+        "PairFlow"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T05",
+      "secondary_themes": [
+        "T03",
+        "X01"
+      ],
+      "system_roles": [
+        "data",
+        "training"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "source": "https://arxiv.org/abs/2612.07327v1",
+      "earliest_public_verified": "2026-12-04",
+      "earliest_source": "arxiv_v1_submission; public announcement 2026-12-07; earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-04",
+      "source_version": "v1",
+      "first_covered": "2026-12-08",
+      "checked_on": "2026-12-08",
+      "verification_scope": "v1_html_method_tables1_4_appendixC_cost_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.07327.md",
+      "decision_key": "paired_data_condensation_via_joint_pixel_generation_and_product_kernel",
+      "decision_boundary": "Three RGB patch datasets; no new measured GT; generator upfront cost and equal-step comparison missing",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-08",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-08_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "2515c258160cd4b45ec187feb0f400a9a61916ad",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
       }
     }
   ],
