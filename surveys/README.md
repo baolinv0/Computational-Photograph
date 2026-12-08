@@ -1,5 +1,7 @@
 # 持续专题综述索引
 
+2026-12-08：T01 [Capture Map](task-conditioned-capture-selection.md) 加入采集–在线适配协同；T05 [成像训练数据](imaging-training-data-synthesis.md) 加入配对浓缩路线；[IQA Map](artifact-grounded-reward-and-verification.md) 交叉登记 CAPTA 的 Q5/H2。详见 [daily log](../archive/PAPER_WATCH_2026-12-08_daily.md)。
+
 更新：2026-12-02（4K专题v0.2：现状图、架构属性、系统证据与综述组织审计；既有专题继续保留）
 
 目录：[专题](#专题) · [维护原则](#维护原则)
