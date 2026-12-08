@@ -7,8 +7,8 @@
 | 任务驱动联合学习 | 采集、ISP 或后端任务损失 | Onzon CVPR21，历史原摘要核验；训练域和后端依赖 |
 | 在线候选探索 | 采集网格、预测置信度、统计量→选帧 | Lens ICLR25，历史原摘要核验；重复采集与模型执行有成本 |
 | 匹配采集审计 | 固定场景、多设置、同任务标签→oracle ceiling 与 selector regret | [ES-Suite](../papers/arxiv-2612.03112.md)，同作者 ImageNet-ES CVPR24 延伸；新多任务标注、实景及成本证据，非新控制算法 |
-摄影 HDR 的采集目标不同，复用 [CameraPaper 的采集—最终画质协同](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/capture-3a/capture-quality-co-design.md)；已有后端选择性恢复见 [selective-task-aware-restoration](selective-task-aware-restoration.md)，不重复正文。
 | 采集–在线适配协同 | 单次采集/场景；先搜索固定设置再提交并更新后端 | [CAPTA](../papers/arxiv-2612.06741.md)，固定后端最优≠适配后最优；稳定光照重拍协议 |
+摄影 HDR 的采集目标不同，复用 [CameraPaper 的采集—最终画质协同](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/capture-3a/capture-quality-co-design.md)；已有后端选择性恢复见 [selective-task-aware-restoration](selective-task-aware-restoration.md)，不重复正文。
 ## 证据与判断
 ES-Suite v1: 66 模型六任务；36 个实景、15950 次采集；控制重拍数据的 220 万关联并非独立场景。定位/grounding 上，置信度预测当前正确性较强，但平均采集选择未胜像素熵；不同模型、任务的最优采集不完全共享。GT oracle 只表示候选可达上限。五场景 K=27 Jetson 实测相对 AE：Lens+YOLO11m 1.4x 时延/1.5x 能耗，Lens+MaskDINO 7.7x/10.8x。不能直接外推手机或主观影像目标。作者实测而非独立复现。同组延续不是独立共识。
 旧判断：任务反馈可能改善采集。新判断：当前预测可靠性不等于下一动作的边际效用；必须把 selector regret、跨任务迁移与总成本分离。仍不变：观测物理约束及任务目标定义先于控制器。
