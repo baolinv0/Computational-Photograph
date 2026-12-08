@@ -131,6 +131,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T01｜采集与成像物理
 
+**2026-12-08｜[CAPTA](papers/arxiv-2612.06741.md) GO-E / New route + Counter-evidence。** 采集不只改变当前预测，也改变在线后端学习分布。固定设置的冻结模型优劣在适配后可能逆转（作者720组合18%），探测更精确仍可能降低全流准确率。Lens/ES-Suite同组延续；非真实动态手机部署，摄影目标不变。主[Capture Map C3/C5/CH1/CH2](surveys/task-conditioned-capture-selection.md)，连接IQA Q5/H2。
+
 **2026-12-07 历史补核：** [PhotonJEPA](papers/arxiv-2612.04983.md)（PROBE，Bridge/Boundary refinement）将高通量独立采样的特征监督转入训练期，在线稀疏SPAD直接编码；与早期Eulerian滤波/QNN监督感知竞争。固定光子曝光预算，动作识别与检测对时间覆盖/单帧信号的需求不同；不等于已学会曝光控制。预训练贡献显著，真实伪标签、任务/通量专用probe和端侧成本限制外推。详见[任务前端主专题](surveys/task-oriented-raw-isp.md)、[Capture C2/C4/CH1](surveys/task-conditioned-capture-selection.md)、[IQA Q5](surveys/artifact-grounded-reward-and-verification.md)。12-05已发现候选，12-07恢复原文核验，非新增提醒。
 
 **HDR 路线补齐（2026-12-06，backfill）：** [HDR全局图](HDR/HDR_Papers_and_IQA.md)补足光学/空间曝光编码、事件/SPAD、真实RAW、包围曝光及交替曝光。LuckyHDR将输出约束为实际曝光像素组合，CodedHDR将测量likelihood引入生成反演，ApexHDR先构造可融合候选；这些分别改变观测、执行和中间状态，不合并为一种算法收益。RawHDRV顺序包围GT、S2R渲染域差距和真实端侧成本同步进入数据/部署边界。与[Capture Map](surveys/task-conditioned-capture-selection.md)及CameraPaper物理采集专题互联。
@@ -335,6 +337,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T05｜数据与 Pseudo-GT
 
+**2026-12-08｜[PairFlow](papers/arxiv-2612.07327.md) PROBE / New route + Boundary refinement。** 已有真实配对→像素域联合生成浓缩对→双域JMMD→下游恢复训练，与真实coreset/显式退化/学习进展驱动合成并列。1% LOL收益，但D-HAZE极低比例随机胜出；前置生成器训练约14h，不能直接称节省总成本，不改善原GT真实性上限。见[成像训练数据](surveys/imaging-training-data-synthesis.md)。
+
 #### 2026-12-04｜T05/T03：已处理照片的恢复增强退化
 [CloserFace](papers/arxiv-2612.04102.md)（GO-E，Boundary refinement + Engineering maturity）在合成模糊噪声后加入已有恢复器，修正LQ而非改HQ；AfarFace 200源×5手机显示器重拍、HQ色亮校准，非现场真人配对。Table3同提示LPIPS .2493→.1975，固定数据去提示 .1976，主要增量来自数据。与RawMoment的物理时序和Dark-Zero的采样策略互补。保留源真实性与独立评价，见[成像数据合成](surveys/imaging-training-data-synthesis.md)。
 
@@ -538,6 +542,8 @@ Topic ID / 稳定问题：
 - Private project implementation/experiment status was not asserted; this run updated public literature only.
 
 ## 变更记录
+
+- 2026-12-08：CAPTA/PairFlow 两个 v1 新公告证据；更新 T01/T05 与相关专题/IQA 属性索引。详见 [daily log](archive/PAPER_WATCH_2026-12-08_daily.md)。
 
 - 2026-12-06：指定HDR 2024–至今调研，64项分级记录、40项canonical卡补齐，补A/B采集融合与D/E渲染评价；纠正LumiVid版本、Dark指标与候选跟进归因。见[HDR主图](HDR/HDR_Papers_and_IQA.md)和[研究/归档记录](archive/RESEARCH_2026-12-06_HDR.md)。非每日64项New。
 
