@@ -46,6 +46,14 @@
 Table2 Magic8 Pro固定LoFormer训练数据改换，MUSIQ 38.87→43.03；完整生成器自身48.20→49.09。真实Sony RealBlur LPIPS .2394 vs .2932，PSNR22.82 vs23.17；证据支持感知质量，不是事实细节全胜。
 离线视频筛选→模糊合成→RAW/GT→encoder与LoRA训练；在线RAW+物理元数据→条件生成→RGB。无Agent。当前判断：模拟运动的真实性与相机响应真实性要分开；训练数据跨模型收益值得保留，但同样本数/预算和独立事实保真尚不足。强简单基线固定骨干，用标准逆ISP+视频积分替换该数据链。Backlog：RSBlur全文、真实色彩/滚快门、等样本数与运动ROI真实性、代码/数据实际运行。原文 https://arxiv.org/html/2611.35700v1 ；RealBlur https://github.com/rimchang/RealBlur 。
 
+### 2026-12-08｜数据浓缩：联合合成配对，不是无GT生成
+[PairFlow](../papers/arxiv-2612.07327.md)（PROBE / New route + Boundary refinement）改变的是已有配对数据的训练效率，而不是目标真实性。比较三条竞争路线：
+| 路线 | 来源/控制 | 监督及主要边界 |
+|---|---|---|
+| 随机/coreset真实对 | 固定真实配对，按代表性选样 | 保留真实对应，不能生成新组合 |
+| Dark-Zero | 正常RGB+在线学习收益调节合成退化 | 学习进展不等于真实域泛化；不是数据浓缩 |
+| PairFlow | 已有对齐LQ/HQ→像素域联合flow→双域核JMMD选样 | 生成两边同时保持对应；原始GT有偏时无法纠正 |
+1% ConvIR LOL 随机18.63→19.73dB，AGAN28.21→28.41，D-HAZE15.99→16.11；同generator Minimax基线为19.15/28.32/14.96；0.5% D-HAZE随机胜出。联合引导Table3对LOL+1dB、其余仅+0.28/+0.24；Table4潜空间与像素比较混入架构差异。作者A100生成器约14h、3s/对；同epoch不是同steps，不能称全链训练加速。离线真实配对→联合生成浓缩集→普通恢复器训练；在线LQ→恢复器→输出，无Agent。旧→新：目标/退化分布真实性之外，配对联合分布与小样本学习效用可作为独立设计轴；原GT真实性上限不变。最小实验同样本量同训练steps比较随机真实对、双域特征分层coreset、合成对；用独立真实测试集并计14h前置成本的摊销。待核跨相机RAW、全量数据等算力、非分布匹配选样、真实配对一致性。原文 https://arxiv.org/html/2612.07327v1 ；Minimax CVPR24 https://openaccess.thecvf.com/content/CVPR2024/html/Gu_Efficient_Dataset_Distillation_via_Minimax_Diffusion_CVPR_2024_paper.html 。
 ## 问题与范围
 
 数据稀缺至少有四个来源：真实场景不够多、同场景退化覆盖不足、高质量目标定义困难、精确配对难以取得。增加图像数量只能直接缓解其中一部分。
