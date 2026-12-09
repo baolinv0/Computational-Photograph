@@ -53,6 +53,10 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 离线数据生成器、在线执行器、评价器和训练期教师可以是不同模型。把几篇论文放在不同模块里，不等于已经证明它们能直接拼成有效系统；未验证接口必须标明。
 
+## 2026-12-09 Topic Update
+- **T06/T02/T04/T05**：[MorEdit](papers/arxiv-2612.08699.md)，GO-E，Boundary refinement + Bridge。单图同类实例序数身份与当前画布分离；定位、分割、执行失败采用不同回退。非人对象子集优势显著收窄，同预算归因待验。[多轮编辑主专题](surveys/multi-turn-editing-preservation.md)，连接[IQA Map](surveys/artifact-grounded-reward-and-verification.md)和[多参考控制](surveys/multi-reference-executable-scene-control.md)。不等同AUTOREF多外部参考。
+- **T01/T03/T05/X01**：[EvECam](papers/arxiv-2612.10375.md)，GO-E，Bridge + Boundary refinement。稀疏交替曝光RGB端点与事件联合HDR时序重建，合成协议内事件消融有收益；真实HDR GT与同预算基线欠缺，非实时。[事件HDR主专题](surveys/mobile-isp-and-event-hdr-efficiency.md)，连接[Capture Map](surveys/task-conditioned-capture-selection.md)和[HDR总图](HDR/HDR_Papers_and_IQA.md)。不改变常规手机采集策略。
+
 ## 长期主题
 
 ### 2026-12-03 补充｜T03/T01：几何对应的训练期迁移与参考池真实性
