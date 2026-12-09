@@ -127,6 +127,18 @@ CodedHDR的短曝光像素确实增加高光测量；饱和likelihood只给下�
 
 **行动与覆盖缺口**：保留同输入、同曝光预算的传统/确定性融合强基线；先确认存在可用像素，再测对齐与选择是否找到它，最后测完整成本。不可观测区域要另报，真实无GT视频保留局部证据等级。LuckyHDR变化ISO/大运动/全链路功耗，事件跨相机标定与长序列漂移，SME真实HDRGT与快速反演仍待核。只在真实瓶颈明确后测试对应模块，不把这些论文组合成已验证系统。
 
+### 2026-12-09 增量：稀疏交替曝光 + 事件直接合成HDR视频
+[EvECam](../papers/arxiv-2612.10375.md)（T01，GO-E，Bridge + Boundary refinement）用2个已知曝光RGB端点与中间事件直接生成HDR时序；区别于Event-assisted 12-stop的事件对齐、HIVE-Diff单LDR锚点、HDRFlow稠密交替曝光。作者引用相关路线，比较不等同方法继承。
+
+| 观测/机制 | 证据（作者） | 边界 |
+|---|---|---|
+| 2/5 RGB帧EV−3/+2 + events | HdM-9/DML-10中间3帧 PSNR-mu 30.7/34.3 vs去events 27.9/30.8 | 合成事件、固定端点合同 |
+| 同模型去多模态RoPE | 23.4/26.0；拟合尺度后Q*-PSNR差距缩小 | 组合编码消融非单独曝光标签归因 |
+| 稠密HDRFlow（5帧RGB） | 41.6/45.9 | 输入信息不同，不能作为公平模型排名 |
+| 真实RGB+event分光器 | 两场景各4窗，留出曝光有效像素重投影 | 无完整HDR GT；12FPS RGB非算法实时 |
+
+离线：23训练场景、随机曝光、模拟事件、log-gamma HDR VAE、Wan DiT LoRA flow matching。在线：LDR端点+事件+曝光/时序/模态编码→30步重建→跨窗口重叠latent共享→HDR，约15秒/5帧窗（A40），不含真实完整传感链。旧判断“事件补时间信息，强度仍需anchor”保持；新增联合曝光融合与时间合成的可行性局部证据。双端等待、噪声/带宽、饱和静态区、同传感预算确定性基线待验。不是AE控制策略，常规无event手机暂不改方案。交叉见[Capture Map](task-conditioned-capture-selection.md)。
+
 ## 方案回忆
 
 移动 ISP：传感器 RAW/metadata → 色彩/曝光/恢复网络 → GPU LiteRT/runtime → RGB output → GT fidelity、MOS、真实 end-to-end latency、带宽和热功耗。
