@@ -28,6 +28,9 @@ RulerEdit PROBE：文本数字不必由生成器直接解释；规划层先构�
 同FLUX.2-klein 4B合成训练对照Table6，translation median px：text117.54/2D6.47/3D4.36；resizing38.07/9.38/5.95。主要增量先来自显式空间条件，再来自3D深度控制；不是所有收益由3D产生。Table2真实GT ruler成功93/105，GPT-Image-2 98/105，成功子集相对长度中位误差2.41%/15.51%；不同成功集需同时报告。Table3 Agent ruler 5.11% vs GT 2.41%，Agent仍获GT ratio和reference ruler，未验证任意用户指令。
 旧判断→新增：几何代理可控制布局→进一步将尺寸与位移变成相对可量化目标；不变：多参考身份、引用归属及非目标保真需单测。离线Blender配对训练专用editor；在线用户或Agent选点→深度lift→relative ruler→渲染控制→editor→独立测量验收；不能从单图得到绝对长度。若不确定深度应预览/拒绝而非强行编辑。最小实验同编辑器text/2D/3D/Agent ruler、真实测量GT、全样本误差和非目标一致性；不替换现有多参考Harness。交叉IQA Map Q3。来源 https://arxiv.org/html/2612.06292v1 。
 
+### 2026-12-09 交叉连接：参考绑定与序数身份不是同一个问题
+[MorEdit](../papers/arxiv-2612.08699.md)锁定单张原图中同类实例的序数身份，再在当前画布定位与执行；AUTOREF 处理多张外部参考与工具harness。两者共同抽象为“先确定引用对象，再组装可执行证据”，但输入合同与监督不同，非直接继承。类型化重定位/重分割/重编辑可作为多参考冲突修复的待验接口；现有多参考保真、绑定和成本证据不因此改变。主比较见[多轮编辑](multi-turn-editing-preservation.md)。
+
 ## 完整系统与行动
 目标由指令/引用关系定义；在线 parse→结构控制→候选→独立评价；离线从数据筛选/结构监督训练 adapter 或独立 harness 搜索；Agent 控制层独立记录 proxy 失败和 final output 失败。成本分别统计构造/校验/生成/人工，不能只报 generator。最小测试 fixed refs/target/seed/train budget，先无 proxy vs frozen proxy，再与适配、2D及等预算 sampling对照。若目标只涉及 texture/color，不使用几何 proxy。GO-E for structural composition only.
 ## 缺口
