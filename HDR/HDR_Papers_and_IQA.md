@@ -91,6 +91,8 @@ Apex 对 NECHDR 的延续有原文依据；其同曝光匹配、参考锚定插�
 
 事件分支按输入分开：EventHDR 是 event-only；Event-assisted 12-stop 用 RGB 包围曝光＋事件；HDRev-Diff 用 LDR＋事件；HIVE-Diff 用单张 LDR anchor＋整段事件。静态、饱和、无事件区域仍缺信息。事件采样频率、重建输出时间率和网络吞吐率必须分列。详见[手机 ISP 与事件 HDR 效率](../surveys/mobile-isp-and-event-hdr-efficiency.md)。
 
+**2026-12-09 A/B 增量**：[EvECam](../papers/arxiv-2612.10375.md) 在2个已知交替曝光RGB端点+事件下直接重建HDR时序（区别单LDR anchor和稠密RGB融合）。HdM-9/DML-10 PSNR-mu 30.7/34.3，对应去事件27.9/30.8；真实仅两场景留出LDR重投影，无HDR真值，A40约15s/5帧。新增联合重建证据，不改变事件相对变化不能替代绝对辐射锚点的判断。完整路线比较见[事件HDR专题](../surveys/mobile-isp-and-event-hdr-efficiency.md)。下方64项索引为此前快照，本条为增量入口。
+
 ### C：确定性恢复、生成补全与表示接口
 
 | 竞争路线 | 输入/监督/控制 | 真正增量与保留边界 |
