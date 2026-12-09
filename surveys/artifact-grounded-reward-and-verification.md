@@ -166,6 +166,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 **系统回忆**：离线源图+候选+指令+保真标签→匹配crop/双视野teacher→校准与梯度选择→学生reward；在线源图+候选+指令→保真评分，同时独立检验目标完成；Agent固定候选池→验收/拒绝/回滚（设计假设）。成本需区分教师训练/学生推理/RL editor训练；未核手机部署。行动：不替换既有Judge；最小实验固定候选池和模型，比较直接评分与crop+指令rubric，以真实人工偏好和局部事实标注作独立验收，同时记录 no-op 假阳性。
 原始依据：https://arxiv.org/html/2611.34446v1 (§3–4, Tables1–3)；CheckDistill、EditReward-Compass 本次原摘要核验，未重新核全文。
 
+### 2026-12-09：对象正确性与编辑联合验收（MorEdit，Q3/H1/H2）
+[MorEdit](../papers/arxiv-2612.08699.md)将对象身份、执行效果、保护约束与感知质量共同验收。推理依据为源图、当前候选、指令、目标区域（RR/源条件，不是理想HQ FR）；离线依据为ORIE原图对象/区域标注、人工QC及独立于运行QA的benchmark judge。区域与操作级输出驱动类型化回退。Compound all-goals 54.6%，非人类子集strict 58% vs MIRAGE56%；不能用编辑完成率替代联合成功率，也不能把系统增益单归Judge。等候选/预算的独立评价与排除敏感性仍待核。主专题见[多轮编辑](multi-turn-editing-preservation.md)。
+
 ## Q4 美学与偏好
 复用[个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)作为详细专题。区分无缺陷、自然度、群体审美与个人偏好；本页仅维护跨专题索引，不重复正文。
 
@@ -239,6 +242,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 原文§4.1：同seed 54个held-out单元42个超ABSS（8显著）；§4.3 N=10人评偏好+0.12 z（CI .03–.21），首选12.4% vs random10%。§5明确反例：等预算生成2张完整图再用PickScore，未见指标全部持平或优于本法；无softmax SANA不适用，四步Turbo收益有限。**旧→新**：评价器不一定等到完整图像；但早期结构分数不能替代事实、属性、身份或保真检查。选择性≠可达性，缩减候选完成数也可能降低可发现性。离线同prompt全池+偏好拟合；在线候选并行部分去噪→剪枝→完成；Agent可选用作预算路由，最终独立验收。最小实验同seed/墙钟固定真IR候选全集，测试好候选误剪率、硬失败召回率和同预算完整两图+Judge对照。不改变现有评价或执行方案。v1原文 https://arxiv.org/html/2612.00114v1 ；官方repo有11-18/21历史提交，未确认当时是否公开，因此本次不把它当确定新作推送。
 
 **HDR候选控制边界（2026-12-06）：** 上述质量/偏好模型主要证明评分相关性或再现损失用途，尚未证明在固定候选预算下的选择遗憾、拒绝收益或曝光动作价值。HDRAgent等控制研究需另测同工具best-of-N与完整调用成本。先分可达性、可发现性、可选择性，不因新增HDR评分器而认定当前瓶颈在Judge。
+
+### H2 增量：验收应决定回退接口而非只输出排序
+MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit，确定性controller掌握提交。评价正确性、搜索发现率、执行可达性仍须分离；同执行器同候选预算下与简单best-of-K比较是必要验证。
 
 ## 完整方案
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
