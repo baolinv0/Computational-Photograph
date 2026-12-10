@@ -76,6 +76,12 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 | T06 Agent、动作与闭环控制 | 在既定执行器下，如何找到有效动作并控制失败与成本？ | 固定链；单步直接模型；等预算候选选择；自适应工具；原图重试/就地编辑；学习动作后果 | 执行器能做到、搜索找得到、评价选得对须分开 |
 | X01 效率与训练部署（横向层） | 哪些能力在训练期获取，哪些计算必须在部署期保留？ | 蒸馏/量化；低分辨率控制+高分辨率执行；少步/多阶段；缓存；端云分工 | 训练成本、模型时延、完整产品成本分别算 |
 
+### 2026-12-10｜T03/T06/T04 与 X01/T02：修订动作效用和多参考执行成本
+
+- [ReViseSR](papers/arxiv-2612.12336.md) GO-E / Boundary refinement + Bridge；[选择性恢复](surveys/selective-task-aware-restoration.md)主专题，[IQA Map Q1/H2](surveys/artifact-grounded-reward-and-verification.md)连接。区域风险→同状态残差候选→动作条件强度，不是仅mask或最终Judge；同模型固定幅度在ScreenSR仍略优于完整PSNR，可靠区漂移和PSNR有权衡。增加动作控制的独立验证轴，不改变执行/发现/选择分离。
+- [DreamLite2](papers/arxiv-2612.12225.md) GO-E / Engineering maturity + Boundary refinement；[端侧部署](surveys/mobile-isp-and-event-hdr-efficiency.md)主专题，[多参考/AUTOREF](surveys/multi-reference-executable-scene-control.md)交叉。真实设备作者结果显示4步1024²单参考编辑iPhone 2.782s、Xiaomi 6.866s，4参考5.333s/44.975s。参考数成为成本控制变量；0.39B为DiT非完整模型；不证明手机ISP、4K、热稳态或Agent联合部署。
+- 其余AGPOSR、NAGDiff、CLEMENS、HalluciText（NeurIPS已接收，早期公开待核）、PhotoPeel、SARCache为候选/backlog，未升格新推荐。见[本轮日志](archive/PAPER_WATCH_2026-12-10_daily.md)。
+
 ### T02↔T06｜视觉示范中哪些变化应被迁移？（2026-11-29 历史 backfill）
 [选择性视觉类比迁移专题](surveys/selective-visual-analogy-transfer.md)：既有 RelationAdapter、VisualCloze、LoRWeB 用示范表达关系或动态适配；[SIA](papers/arxiv-2611.33894.md) 把完整示范与用户选定目标拆开，用 token 门控 ExLoRA 抑制禁用编辑。固定 AnaLoRA，Table2 Supp 1.93→7.81→7.85（无抑制/ExLoRA/再加CSV），保留准确率9.07→7.95→8.01；文本基线召回更高但视觉形式准确度较低（Appendix C）。判断：用户选择正确不等于执行器能忽略冲突参考；数据/适配收益仍需等预算隔离。GO-E / Boundary refinement，旧文非新增；与 AutoRef 的外层参考组织和 MAGPIE 的空间控制互补而非继承。在线示范三图+选择mask→适配执行；离线完整/子集监督。真实恢复、连续摄影属性及自动差异分解仍未验证，不替换既有路线。
 
