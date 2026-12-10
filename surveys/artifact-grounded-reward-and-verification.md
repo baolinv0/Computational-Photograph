@@ -16,7 +16,8 @@
 | ID | 评价目标 | 判定依据 | 代表工作与边界 |
 |---|---|---|---|
 | Q1 | 保真性 | 真实场景、源观测或可信参考 | PSNR、测量一致性、身份距离；观测一致不保证唯一真值 |
-| Q2 | 感知质量 | 可见缺陷、自然度与感知差异 | CloserFace RCD、ArtiVidRM、Observer Model；感知好不保证保真 |
+| Q2 | 感知质量 | 可见缺陷、自然度与感知差异 | Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线拟合光谱模拟、独立色卡审计 | 归一化rg色度；逐图配对、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
+| CloserFace RCD、ArtiVidRM、Observer Model；感知好不保证保真 |
 | Q3 | 目标一致性 | 指令、参考目标与授权约束 | EditJudge-Bench、PreserveReward；目标达成不等于偏好 |
 | Q4 | 美学与偏好 | 群体或个人审美选择 | [个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)；偏好标签也可能用于其他目标 |
 | Q5 | 任务效用 | 下游任务表现与成本 | [任务条件化采集选择](task-conditioned-capture-selection.md)；任务最优不等于照片最优 |
@@ -64,6 +65,8 @@ flowchart TD
 综合接口图，非已验证统一系统。
 
 ## Q1 保真性
+
+**颜色保真反例（2026-12-10）**：[校准光谱渲染](../papers/arxiv-2612.12895.md)（Q1主、H1关联）真实色卡而非主观标签；12网络在14个WB/来源组合中11显著优、140显著差，17不显著。推理依据为原图（Sea-thru另用实测range），离线参考是实测局部色卡或模拟物理量，非无GT通用Judge。RGBD信息优势、训练目标不同与域差须区分；PSNR与色度排序不互换，不能把WB校准当成照片风格。主综合见[GT有效性](low-light-iqa-and-gt-validity.md)。
 评价是否保持真实观测、结构、身份、颜色或物理测量，不等同视觉自然度。参见[测量一致性](measurement-consistent-generative-inverse-problems.md)、[物理光度保持](photometric-fidelity-and-cross-filter-super-resolution.md)以及下文Q3 PreserveReward。当前为跨专题入口，独立保真路线证据待增量补齐；不将RCD或身份距离当作真实细节证明。
 
 ### HDR观测与显示参考的边界（2026-12-06 backfill）
@@ -274,6 +277,7 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 每轮 Paper Watch 遇到与评价、Reward、GT有效性、偏好、任务效用或候选控制直接相关的合格新论文/实质更新/反证，先读取本Map及相关canonical survey，再按Q1–Q5/H1–H2定位；注明主目标和交叉链接、推理信息与离线监督、机制、输出粒度、用途、证据与边界。更新对应类别的竞争路线、比较表、判断、系统接口或反例，不按日期追加论文堆；仅支持旧判断则追加证据并注明条件。保留唯一canonical card/主survey，跨主题链接，不将全部图像论文强塞进Map。新机制确实无法归类时先说明分类缺口。遵循ARCHIVE_PROTOCOL与Paper Watch v3.2，使用当前SHA写入后读回；失败记pending，不改变原通知门槛或全主题覆盖。
 
 ### 变更记录
+- 2026-12-10：Q1/H1新增校准光谱渲染与强WB基线反例，补属性索引和离线真值/在线信息区分。
 - 2026-12-06：HDR历史调研补齐Q1/Q2/Q4/Q5及H1/H2接口；推理信息与离线真值分列，显示条件主survey保留技术综合，非新增论文通知。
 - 2026-12-06：PercepT 已有卡片正文补核，Q5/H1/H2 与属性索引补入；保留PROBE，非新通知。
 - 2026-12-05：Q3 RulerBench相对尺寸测量与成功率/测量误差分离；Q5 4Sight RGB预增强的真实任务反例。均复用主专题与canonical卡片。
