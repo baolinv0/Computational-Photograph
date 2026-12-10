@@ -11840,6 +11840,56 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent"
       }
+    },
+    {
+      "id": "arxiv-2612.12895",
+      "title": "Calibrated Spectral Rendering for Quantitative Underwater Color Restoration",
+      "authors": "Grigory Solomatov; Derya Akkaynak",
+      "aliases": [],
+      "kind": "paper",
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T05",
+        "T01",
+        "T02"
+      ],
+      "system_roles": [
+        "evaluation",
+        "data",
+        "physical modeling"
+      ],
+      "map_change": [
+        "Counter-evidence",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.12895v1",
+      "earliest_public_verified": "2026-12-08",
+      "earliest_source": "arxiv_v1_submission; official announcement 2026-12-09; earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-08",
+      "source_version": "v1",
+      "first_covered": "2026-12-10",
+      "checked_on": "2026-12-10",
+      "verification_scope": "original full extracted text; selected sections, Tables 1–3, S1/S8/S12/S25 and related passages",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.12895.md",
+      "decision_key": "physical_color_truth_identifiability_and_strong_white_balance_baseline",
+      "decision_boundary": "Real chart results are not full-pixel truth or human preference; RGBD vs RGB information differs; 168 cells not independent; held-out modeling choices; full 1000-scene release not verified.",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-10",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-10_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "2bcae7107c8e1007bc70639a23bace1063468df2",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA"
+      }
     }
   ],
   "updated_at": "2026-12-06",
