@@ -530,6 +530,10 @@ Topic ID / 稳定问题：
 **记忆锚点：** 更真实的退化图，不一定产生更好的恢复模型。
 
 
+### T04/T05｜真实颜色评价的强基线与可识别性（2026-12-10）
+
+[校准光谱渲染](papers/arxiv-2612.12895.md)（GO-E）在六种真实水域拟合/验证物理模拟，12网络×14个WB/来源组合仅11显著优、140显著差；并非独立图像试验，亦非摄影审美评价。新增的判断是先定义可识别物理量、排除曝光尺度，再与无需GT的简单WB比较；光谱模拟必须在真实数据外推审计，不能将模拟真值等同实测全图。主专题[GT有效性](surveys/low-light-iqa-and-gt-validity.md)，交叉[IQA Q1/H1](surveys/artifact-grounded-reward-and-verification.md)、[成像训练数据](surveys/imaging-training-data-synthesis.md)。
+
 ## 回忆与维护
 
 专题层按 [survey 索引](surveys/README.md) 维护。先检索两仓库的同问题综述：有则插入，无且存在独立分支才新建；沿引用与机制关系补齐历史工作。总图保留少量锚点，完整 survey 不受锚点数量限制。
