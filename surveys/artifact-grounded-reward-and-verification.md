@@ -39,6 +39,7 @@
 | RulerBench | Q3/H1；空间目标 | FR/源图、指令、参考尺、候选；离线尺测/真实配对 | 单目3D度量与成功审计 | 编辑目标验收 |
 | 4Sight | Q5；反证 | RGB序列；离线真实pose及合成深度/轨迹GT | 下游任务指标 | 评价增强是否有用 |
 | CAPTA | Q5/H2（采集与在线学习，不是新IQA模型） | NR：无标签图/冻结模型置信度及像素熵；离线匹配重拍标签和全流准确率 | 探索→提交→TTA；可选BN统计探测 | 动作选择、搜索成本与学习效用；参见[Capture Map](task-conditioned-capture-selection.md) |
+| ReViseSR | Q1/H2；局部修订 | RR式：LQ源观测、实际初稿及中间状态；离线配对HQ及可靠区审计 | 梯度/RTV/语义差异风险图 + 同状态候选反馈，空间时间强度 | 诊断及动作控制；非通用独立IQA模型 |
 | ES-Suite | Q5，跨专题 | 同场景采集候选；离线任务真值 | 任务性能及成本测量 | 采集决策 |
 | PhotonJEPA | Q5（下游任务审计；非IQA模型） | 光子序列；离线任务标签、真实参考图伪标签 | 冻结表征＋任务probe；AP50/top-1/AUC | 直接感知与重建链比较，非照片保真 |
 | PercepT | Q5/H1/H2 | NR模型相关：已采图及冻结分类器中间特征/可选logits；离线干净参考统计与任务标签审计 | 低通残差平坦比例、秩聚合/温度校准；标量 | 同场景候选排序/提前筛选 |
@@ -68,6 +69,10 @@ flowchart TD
 ### HDR观测与显示参考的边界（2026-12-06 backfill）
 
 HDR必须区分场景线性radiance、已融合/调色参考及无GT生成区。CodedHDR增加测量，LuckyHDR约束像素来源，UniHDR约束可信区域，但这些约束均不自动形成独立真实性评价。Real-HDRV/RawHDRV的顺序包围融合目标、MELD教师投影目标不是同一种GT；详见[HDR数据协议](../HDR/HDR_Data_Taxonomy.md)与[HDR总图](../HDR/HDR_Papers_and_IQA.md)。
+
+### ReViseSR：区域风险与动作效用的分离（2026-12-10，Q1/H2）
+
+[Canonical card](../papers/arxiv-2612.12336.md)；技术综合见[选择性恢复](selective-task-aware-restoration.md)。推理无HQ：LQ与实际初稿差异输出risk map，之后用候选速度残差和观测一致性反馈控制幅度；离线才用配对HQ和误差区监督/审计。Table3 LQ-only IoU .17、AUPRC .50，加入初稿 .38/.70；语义单cue IoU .02。Table2/4 固定强度在ScreenSR PSNR 25.25 vs full25.20 dB；rollout改善PSNR却扩大非目标漂移，保留损失降低漂移并牺牲部分PSNR。DP是相对初稿的保留程度，不能证明初稿为真；VHA+是学习型FR幻觉评价。**H2更新：定位错误不是动作收益估计，动作收益不是最终验收**。固定候选/计算预算下必须比较固定幅度、仅risk门控和动作条件控制，不把训练期HQ当部署可见信息。无需将此项升格为独立IQA模型或改变Q2/Q4。
 
 ## Q2 感知质量
 图像看起来有多好，或者人更喜欢哪张？参考距离、MOS与pairwise偏好是不同测量合同。
