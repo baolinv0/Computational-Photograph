@@ -336,3 +336,6 @@ The underwater literature provides three distinct supervision/evidence routes th
 
 离线：正常COCO RGB→逆sRGB→曝光/噪声/gamma/色增益四算子与顺序→合成低照→固定次数Solver更新→同对相对PSNR增益→PPO调策略。在线仅均值预处理+固定Solver一步；无在线Agent。Table3 DarkIR 三seed LOL full22.8392 vs uniform21.7617、frozen pretrained22.0461、absolute reward22.1020 dB；fixed与full LPIPS .1604/.1602几乎相同。**判断**：动态合成有条件增量，但PPO并非已证必要；同对训练后PSNR非独立真实验证收益，易奖励记忆/可学样本；逆sRGB非RAW、共享噪声随机变量不等价独立shot/read。400×600 FLOPs估计非端到端实测。强简单对照固定算子/预算，均匀 vs 分桶学习进展重采样，并用冻结真实验证集检查泛化。保留原物理数据合同和真实域评估，不自动扩张已有项目。原文 https://arxiv.org/html/2611.41583v1 ；前序 https://arxiv.org/abs/2410.22939 ；竞争 https://openaccess.thecvf.com/content/CVPR2026/html/Cho_MR._Illuminate_Zero-Shot_Low-Light_Image_Enhancement_with_Diffusion_Prior_CVPR_2026_paper.html 。
 
+
+### 2026-12-10｜真实色卡校准的光谱正向合成（交叉证据）
+[校准光谱渲染](../papers/arxiv-2612.12895.md)（T04主，T05次）：近距离色卡拟合→远距离实测验证→光谱渲染→同U-Net比较逐通道退化合成；真实色卡结果支持部分迁移，近距离简单模型反而更优，模拟-真实排序τ=.32–.68。监督可信须区分模型内部真值、实测局部GT与域外全图真实性；同数据规模比较物理合成与简化合成，并保留真实验证。主技术综合在[GT有效性](low-light-iqa-and-gt-validity.md)，不复制正文。
