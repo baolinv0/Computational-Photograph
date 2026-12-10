@@ -13,7 +13,12 @@ T06 主 / T02,T04,T05,X01 | 2026-11-26 初建。与 [CameraPaper AgenticIR](http
 | Code-as-Room (2026-05-18) | top-down reference→Blender program→3D room | 相邻可执行表示，3D是最终输出而非2D生成条件；仅摘要核验 |
 | [RulerEdit](../papers/arxiv-2612.06292.md) | 图像、相对参考长度、五点→3D ruler→shifted scene/swept surface→适配编辑器 | 相对尺寸控制；非多参考身份绑定；合成训练/真实测试，深度与测量误差 |
 
+| [DreamLite2](../papers/arxiv-2612.12225.md) (2026-12-08) | 1–4 refs+指令→紧凑DiT内部来源RoPE和混合attention→4步端侧编辑 | 执行器而非harness；参考数增加导致平台特异成本，详见[端侧部署](mobile-isp-and-event-hdr-efficiency.md) |
+
 ## 证据与判断更新
+DreamLite2增加执行器/部署维度：AUTOREF优化输入组织和候选搜索，DreamLite2压缩实际执行器，二者互补但未被联合验证。Table6 1024²四步 iPhone 1→4 refs 2.782→5.333s，Xiaomi 6.866→44.975s；因此harness的参考选择不能只看语义相关性，需实测参考数和完整调用预算、边际目标达成率。长文本/高精度保真仍待验证；不能据速度断言多参考冲突消解已成熟。
+
+
 [新 MAGPIE 卡片](../papers/arxiv-2611.32462.md)。DreamOmni2 FLUX base 38.87, standard SFT 48.90, proxy only 46.08, full 67.08；Qwen proxy only 42.01→29.47 是反例。固定 adapted FLUX 0/3/6轮 53.61/61.13/67.08；SconeEval 同近似计时预算 best-of-six vs full 8.42/9.05。不是统一冻结 harness 的证明；人工选择时间未计。3D 先验不是新独立物理测量，也不保证最终生成准确。
 旧判断：外层 harness 优化可改善多参考输入解释和候选选择。新判断：可检查中间状态（geometry proxy）是独立控制轴，但执行器对该表示的可读性是必要条件；有些模型 zero-shot 退化。不变：可达/发现/选择分开，几何验收不能替代像素验收。
 ## 2026-11-27：历史证据怎样绑定到移动的物体？
