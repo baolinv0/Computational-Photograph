@@ -35,6 +35,21 @@ Table2 CelebA-Test同模型/每轮提交数：random 21.734dB/.3128 LPIPS，vari
 真实Dark3R Table3 ATE低优：冻结4RC .097，CID-Net+4RC .125，plain LoRA .055，完整 .059；完整相对冻结改善但略逊简单LoRA，作者真实depth/track无同级GT；不能以合成APD收益替代真实位姿收益。9.6M为可训练参数而非总参数。旧判断：增强可帮助任务但需门控；新增：任务内适配本身也是竞争基线，视觉增强甚至损害几何。最小实验同RGB、同任务模型/预算、真实任务GT比较直接/增强/LoRA/完整；目标是任务，不是人眼照片或恢复保真。关联IQA Map Q5；不改照片恢复。
 来源 https://arxiv.org/html/2612.04715v1 与 https://arxiv.org/abs/2603.05330 。
 
+### 2026-12-10｜从区域风险到候选动作效用：ReViseSR
+
+[ReViseSR](../papers/arxiv-2612.12336.md)（GO-E，T03主、T06/T04/X01交叉；Boundary refinement + Bridge，12-08 v1，12-09官方新公告）把**已发生的恢复失败**与**某个具体残差修复的收益**分开。与 FaithDiff（CVPR25，初次生成时LQ特征对齐）、SGVD（候选融合）及DriftIR（同次轨迹commit/remask）是并行/互补控制位置，不是直接方法继承。
+
+| 控制位置 | 依据→动作 | 强基线 / 边界 |
+|---|---|---|
+| 初次生成前/中 | LQ、退化、生成先验→对齐/局部混合 | 同骨干固定混合；未看见本次输出真实失败 |
+| 同次轨迹commit | clean latent漂移→commit/remask | random/variance同预算；稳定不等于真实 |
+| **ReViseSR第二遍** | LQ+初稿风险M、同状态修正残差及反馈→每token/step强度 | 固定强度、risk-only、同总forward重采样 |
+| 外部Agent | 失败类型→工具、参数、区域、回退 | 固定工具池/调用次数与独立验收；非本作实现 |
+
+原文Tables2–4：RealSR/DRealSR/ScreenSR初稿25.95/28.12/24.85，固定强度26.44/28.75/25.25，完整26.54/28.86/25.20 dB；最后一组固定强度更高。LQ-only风险IoU .17→LQ+初稿 .38，语义单cue仅 .02。rollout提升PSNR但也扩大可靠区漂移，retention使DP约降48%且付出PSNR代价。DP相对初稿而非真实GT；不称独立真实性Judge。全模型重采样比较非严格等预算。离线paired synthetic LQ/HQ训练Base+Correction LoRA及controller rollout；在线初次30步→诊断→在第21步重入→同状态双branch差及动作强度→解码；无外层Agent，完整成本未核。
+
+旧判断：知道哪里不可靠再决定恢复/保留。新增：必须进一步估计某个动作的边际收益、考虑修订导致的状态变化及可靠区泄漏；保持独立验收、可达/可发现/可选择三分。最小判别实验固定执行器/动作/分支预算，固定强度 vs risk-only vs action-conditioned，测真实ROI收益、非目标漂移、延迟；不据此替换既有摄影修图系统。原文 https://arxiv.org/abs/2612.12336v1 。
+
 ## 问题树
 
 ```text
