@@ -35,6 +35,19 @@
 
 更新判断：固定部署拓扑仍有训练参数化优化空间，非运行时适应；12个作者 backbone-task 正PSNR，但 Set5仅0.03–0.17dB，缺多seed、等训练自由度普通rep及真实移动SoC量化后的证据。离线paired GT→训练频域gain/线性支路→融合+数值等价测试→真机profile；在线固定普通Conv→RGB，Agent非必需。保留现有ISP，最小判别实验固定训练数据/预算/部署拓扑，对比 vanilla、等自由度线性rep、CSSC、DSRC；记录训练额外开销/真机时延和热功耗。没有证据证明 RAW/TM 或跨设备迁移。
 
+### 2026-12-10｜DreamLite2：多参考数目与手机端实际执行成本
+
+[DreamLite2](../papers/arxiv-2612.12225.md)（ByteDance/NJU/UCL；X01主、T02/T06/T03次，GO-E / Engineering maturity + Boundary refinement）补足dit.xpu的denoising口径和Edge NPU基准之外的**实际多参考编辑链**。前作DreamLite为单参考；SnapGen/SnapGen++为T2I；本作4步、0.39B DiT + Qwen3.5-0.8B text + 2.68M TAEF2。离线多任务预训/SFT→分别OPD和reward训练生成/编辑专家→多teacher OPD合并→20→4步蒸馏+DMD2。在线文本/参考编码→32x空间token压缩、混合attention、来源RoPE→4步→解码/内存PNG。
+
+| 1024², 四步 | T2I | 1 ref | 2 refs | 3 refs | 4 refs |
+|---|---:|---:|---:|---:|---:|
+| iPhone17 Pro E2E s | 1.926 | 2.782 | 3.685 | 4.771 | 5.333 |
+| Xiaomi15 Pro E2E s | 2.069 | 6.866 | 10.659 | 31.695 | 44.975 |
+
+Table6作者实机；不含模型加载、编译、warmup、写盘；memory口径physical footprint/PSS不同。Xiaomi 4ref DiT43.048s，约占96%；不能据相同架构或参数量预测跨设备多参延迟。Table5 Apple M2相对全FP32同seed/prompt：DiT全FP16 nMAE12.95%，linear attention core保FP32→1.75%（时延1.964→2.416s），W8A8部署失败；不是人评或GT。长文字仍弱，非4K、RAW/ISP、持续热负载或独立产品验证。
+
+旧判断：少步/高效算子需实际硬件和完整成本验证。新证据：参考数也是**部署控制变量**，跨平台成本曲线不同；不能只用T2I benchmark决定多参Agent预算。保持完整成本分层。固定质量目标逐个增参考，测边际成功率与延迟/热稳态/峰值；不据此改传统ISP或宣布消费产品已上市。多参考Agent接口见[主专题](multi-reference-executable-scene-control.md)，原论文 https://arxiv.org/abs/2612.12225v1 。
+
 ## 竞争方案
 
 | 输入与任务 | 执行方式 | 测试关键 |
