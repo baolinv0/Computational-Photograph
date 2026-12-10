@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-09",
+  "updated_on": "2026-12-10",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.",
@@ -11734,6 +11734,111 @@
         "github_content_commit": "e8287714885cb286b26f55de9eac60f2fe727be5",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "HDR"
+      }
+    },
+    {
+      "id": "arxiv-2612.12336",
+      "title": "ReViseSR: Revising Generative Real-World Super-Resolution Where It Fails",
+      "authors": "Congyu Wang; Long Sun; Jiangxin Dong; Jinshan Pan",
+      "aliases": [
+        "ReViseSR"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T06",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "evaluation",
+        "policy",
+        "training"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.12336v1",
+      "earliest_public_verified": "2026-12-08",
+      "earliest_source": "arxiv_v1_submission; official announcement 2026-12-09; project access and earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-08",
+      "source_version": "v1",
+      "first_covered": "2026-12-10",
+      "checked_on": "2026-12-10",
+      "verification_scope": "original full extracted text via alphaXiv; selected methods and tables checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.12336.md",
+      "decision_key": "regional_risk_vs_action_conditioned_same_state_revision",
+      "decision_boundary": "Full text selected sections and Tables 1–4; no independent reproduction; equal total compute and end-to-end timing unverified; drift from initial result is not GT.",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-10",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-10_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "6aa925dce9dbfa561dea1ac9e563102d41860c88",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
+      }
+    },
+    {
+      "id": "arxiv-2612.12225",
+      "title": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer",
+      "authors": "Haoxiang Rao; Kailai Feng; Yuxiang Wei; Bo Chen; Yang Pan; Wei Zhou; Chun Liu; Xiaoming Li; Fang Zhao; Caifeng Shan; Jagmohan Chauhan; Yuan Gao; Daniel K. Du",
+      "aliases": [
+        "DreamLite2"
+      ],
+      "kind": "paper",
+      "topic": "Agent",
+      "main_theme": "X01",
+      "secondary_themes": [
+        "T02",
+        "T06",
+        "T03"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.12225v1",
+      "earliest_public_verified": "2026-12-08",
+      "earliest_source": "arxiv_v1_submission; official announcement 2026-12-09; project access and earlier disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-08",
+      "source_version": "v1",
+      "first_covered": "2026-12-10",
+      "checked_on": "2026-12-10",
+      "verification_scope": "original full extracted text via alphaXiv; selected methods and tables checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.12225.md",
+      "decision_key": "reference_count_device_specific_latency_scaling",
+      "decision_boundary": "Full text selected methods and Tables 1–6; measured device runtime excludes loading/compilation/warmup and disk writing; no RAW, 4K or sustained thermal evidence.",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-10",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-10_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "4e47663d61ac9f4044ae063e70c90c0e4fd4d9c4",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent"
       }
     }
   ],
