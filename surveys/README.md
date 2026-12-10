@@ -1,5 +1,5 @@
 # 持续专题综述索引
-> 2026-12-10：[选择性恢复](selective-task-aware-restoration.md)新增ReViseSR的候选动作条件化修订，[IQA Map](artifact-grounded-reward-and-verification.md)补Q1/H2；[移动执行成本](mobile-isp-and-event-hdr-efficiency.md)新增DreamLite2实际多参考时延曲线，[多参考](multi-reference-executable-scene-control.md)交叉。两个canonical，未另建专题。[日志](../archive/PAPER_WATCH_2026-12-10_daily.md)。
+> 2026-12-10：[选择性恢复](selective-task-aware-restoration.md)新增ReViseSR的候选动作条件化修订，[IQA Map](artifact-grounded-reward-and-verification.md)补Q1/H2；[移动执行成本](mobile-isp-and-event-hdr-efficiency.md)新增DreamLite2实际多参考时延曲线，[多参考](multi-reference-executable-scene-control.md)交叉。并在[GT有效性](low-light-iqa-and-gt-validity.md)引入校准光谱渲染、强WB基线反例，[成像数据](imaging-training-data-synthesis.md)交叉。三个canonical，未另建专题。[日志](../archive/PAPER_WATCH_2026-12-10_daily.md)。
 
 
 > 2026-12-09：更新[多轮编辑与保真](multi-turn-editing-preservation.md)（原图身份锚定/类型化回退）、[多参考控制](multi-reference-executable-scene-control.md)、[IQA Map](artifact-grounded-reward-and-verification.md)及[事件HDR](mobile-isp-and-event-hdr-efficiency.md)（稀疏交替曝光+事件）、[Capture Map](task-conditioned-capture-selection.md)、[HDR总图](../HDR/HDR_Papers_and_IQA.md)。新增两篇 canonical 论文，未创建重复专题。
