@@ -59,6 +59,12 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ## 长期主题
 
+### 2026-12-11｜T04/T03/X01：评价读出与流式时间重建（独立于当日周报八项）
+- [DIGS](papers/arxiv-2612.14590.md) PROBE / New route + Boundary refinement；[IQA Map Q2/H1](surveys/artifact-grounded-reward-and-verification.md)。冻结扩散反演latent统计可作NR感知探针；同模型其他读出不可靠、CLIP-IQA增量有限且成本更高。不视为事实保真或候选控制。
+- [StreamST](papers/arxiv-2612.14373.md) GO-E / Engineering maturity + Boundary refinement；[高分辨率恢复](surveys/high-resolution-restoration-generation-editing.md)。空间一步+插帧流水，近期KV与增强参考分离；48输出FPS不等于低逐帧时延，双GPU、质量和计时倍率不同。不替换普通手机ISP或现有SR路线。
+- [本轮记录](archive/PAPER_WATCH_2026-12-11_daily.md)；首次arXiv v1均12-09、公告12-10；无独立复现。
+
+
 ### 2026-12-03 补充｜T03/T01：几何对应的训练期迁移与参考池真实性
 [CoRest](papers/arxiv-2612.02445.md)（GO-E，Bridge + Boundary refinement）在训练期以VGGT指导跨视角特征检索，推理仍依赖OmniGlue选参考但不运行VGGT。Table4 DL3DV 50%合成模糊 attention+FFN→几何训练18.87→19.04 dB，显式在线VGGT几乎无增益；Table6生成参考复用PSNR略升、LPIPS略差。对应能力可部分转入训练期，参考相关性与观测真实性仍是独立控制变量。与AnyStitch、华为多参考SR互补，不是直接继承。参见[非配准导引恢复](surveys/unaligned-guided-restoration.md)；真实跨相机/运动及成本待验，单图方案不改。
 
