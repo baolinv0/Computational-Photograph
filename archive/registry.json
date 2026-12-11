@@ -3,7 +3,7 @@
   "updated_on": "2026-12-11",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -12324,6 +12324,106 @@
         "notion": "hub_indexed",
         "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
+    },
+    {
+      "id": "arxiv-2612.14590",
+      "title": "Finding a Reference in the Reference-Free: Revealing Image Quality through Diffusion Inversion Gaussianity",
+      "authors": "Kejin Li; Fangyuan Qi; Yue Shi; Jiezhang Cao",
+      "aliases": [
+        "DIGS"
+      ],
+      "kind": "paper",
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T03",
+        "X01"
+      ],
+      "system_roles": [
+        "evaluation"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "verdict": "PROBE",
+      "source": "https://arxiv.org/abs/2612.14590v1",
+      "earliest_public_verified": "2026-12-09",
+      "earliest_source": "arxiv_v1",
+      "arxiv_v1_first_submitted": "2026-12-09",
+      "source_version": "v1",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.14590.md",
+      "decision_key": "frozen-diffusion-inversion-statistical-quality-readout",
+      "decision_boundary": "NR MOS compatibility, not fidelity; step and readout dependence; same-source candidate control not verified",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-11_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "4ff679ba25086d1649cd65338612574e3601c233",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA"
+      }
+    },
+    {
+      "id": "arxiv-2612.14373",
+      "title": "StreamST: Real-Time Streaming Space-Time Video Super-Resolution with Diffusion Models",
+      "authors": "Peilin Sun; Guo-Hua Wang; Xiaohao Chen; Qing-Guo Chen; Zhao Xu; Weihua Luo",
+      "aliases": [
+        "StreamST"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01",
+        "T04"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.14373v1",
+      "earliest_public_verified": "2026-12-09",
+      "earliest_source": "arxiv_v1",
+      "arxiv_v1_first_submitted": "2026-12-09",
+      "source_version": "v1",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "selected_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.14373.md",
+      "decision_key": "streaming-stvsr-separate-reference-memory-and-history",
+      "decision_boundary": "Dual-GPU simulated streaming; quality 4x temporal vs timing 2x; generative reference not observed truth",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-11_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "a0cfc34c0f843acff76a45ebe46c44077e0a1f26",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
+      }
     }
   ],
   "updated_at": "2026-12-11T09:16:33+08:00",
@@ -12989,6 +13089,14 @@
       "notion_readback_verified": true,
       "github_registry_commit_pending_self_reference": false,
       "github_registry_commit": "cb03d4a9d6ad3f4c260751dd93f78c1b526f2184"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "daily_map_update",
+      "id": "paper-watch-2026-12-11",
+      "new_registry_objects": 2,
+      "source": "archive/PAPER_WATCH_2026-12-11_daily.md",
+      "note": "IQA Map Q2 malformed spectral row moved to property index; structural correction only. DIGS Q2/H1 and StreamST T03/X01 inserted; alphaXiv membership read back."
     }
   ]
 }
