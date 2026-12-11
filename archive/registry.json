@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-10",
+  "updated_on": "2026-12-11",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.",
@@ -11890,9 +11890,443 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA"
       }
+    },
+    {
+      "id": "arxiv-2612.09671",
+      "title": "SAKI: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching",
+      "authors": "Chih-Heng Chang; Yuan-Kang Lee; Kuan-Lin Chen; Jian-Jiun Ding",
+      "aliases": [
+        "SAKI"
+      ],
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T04",
+        "T02"
+      ],
+      "system_roles": [
+        "execution",
+        "evaluation",
+        "deployment"
+      ],
+      "map_change": [
+        "New route",
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.09671v1",
+      "earliest_public_verified": "2026-12-06",
+      "earliest_source": "arxiv_v1; earlier public disclosure not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-06",
+      "source_version": "v1",
+      "decision_key": "zero_reference_scene_adaptive_interpretable_renderer_parameter_tuning",
+      "decision_boundary": "Requires differentiable renderer; fixed NR-IQA prior can be gamed; no mobile E2E latency/power/thermal evidence",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.09671.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "0ce76dccdf93cc2799b4fc9e2a48f1490dbaa708",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
+    },
+    {
+      "id": "arxiv-2612.14336",
+      "title": "Beyond Achromatic Pixels: Camera-Agnostic Color Constancy via Cross-Camera Color Mapping",
+      "authors": "Shuwei Li; Kun Tan; Xin Zhang; Xuanhao Qi; Jianxin Lin; Lei Tan",
+      "aliases": [
+        "CACM"
+      ],
+      "topic": "Color",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T02",
+        "X01"
+      ],
+      "system_roles": [
+        "capture",
+        "execution",
+        "evaluation"
+      ],
+      "map_change": [
+        "New route",
+        "Counter-evidence"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.14336v1",
+      "earliest_public_verified": "2026-12-09",
+      "earliest_source": "arxiv_v1; AAAI 2027 paper",
+      "arxiv_v1_first_submitted": "2026-12-09",
+      "source_version": "v1",
+      "decision_key": "camera_agnostic_awb_via_illuminant_preserving_cross_camera_color_mapping",
+      "decision_boundary": "Public camera pool is limited; virtual camera interpolation may not cover new CFA/spectral responses; no mobile deployment",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.14336.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "646f815c9b47c885359b133680ee6798acceca08",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Color",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
+    },
+    {
+      "id": "arxiv-2612.07663",
+      "title": "High Dynamic Range Video Quality Assessment: A Large Scale Benchmark Dataset and a Full-reference Method",
+      "authors": "Zhaoyi Tian; Zihao Zhou; Jingyi Cai; Feifeng Wang; Yao Zhu; Shiwei Wang; Xiangyu Hu; Liquan Shen",
+      "aliases": [
+        "HDRVQD"
+      ],
+      "topic": "IQA",
+      "main_theme": "T05",
+      "secondary_themes": [
+        "T04",
+        "T01"
+      ],
+      "system_roles": [
+        "evaluation",
+        "data",
+        "capture"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.07663v1",
+      "earliest_public_verified": "2026-12-04",
+      "earliest_source": "arxiv_v1; AAAI 2027",
+      "arxiv_v1_first_submitted": "2026-12-04",
+      "source_version": "v1",
+      "decision_key": "hdr_vqa_across_acquisition_reconstruction_and_distribution",
+      "decision_boundary": "Dataset/code release promised but not verified downloadable; high-end controlled captures do not establish mobile/UCG generalization",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.07663.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "ef7d4a98d792559545274fff691c9e9411e87a62",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
+    },
+    {
+      "id": "arxiv-2612.12446",
+      "title": "HalluciText: Mitigating Text Hallucinations in Diffusion-Based Image Restoration",
+      "authors": "Zhiming Hu; Angela Ye; Ran Zhang; Tristan Ty Aumentado-Armstrong; Samrudhdhi B. Rangrej; Faraz Ali; Dong Huo; Konstantinos Derpanis; Alex Levinshtein; Iqbal Mohomed",
+      "aliases": [
+        "HalluciText"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T03",
+        "T06",
+        "X01"
+      ],
+      "system_roles": [
+        "restoration",
+        "evaluation",
+        "execution"
+      ],
+      "map_change": [
+        "Counter-evidence",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.12446v1",
+      "earliest_public_verified": "2026-12-08",
+      "earliest_source": "arxiv_v1; NeurIPS 2026 accepted",
+      "arxiv_v1_first_submitted": "2026-12-08",
+      "source_version": "v1",
+      "decision_key": "ocr_confidence_and_vlm_guided_factual_text_restoration",
+      "decision_boundary": "Server-class 10.37s vs 6.59s baseline; OCR/VLM errors can misguide; no mobile measurements",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.12446.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "e8d006fc1ebb1b2cb42a65e0d9128621fbd52242",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
+    },
+    {
+      "id": "arxiv-2612.11545",
+      "title": "SpyCraft: Learning Image Retouching Agents through Asymmetric-Information Self-Play",
+      "authors": "Yujiang Pu; Zhixin Shu; Jing Shi; Gang Wu; Qiucheng Wu; Yu Kong; Handong Zhao",
+      "aliases": [
+        "SpyCraft"
+      ],
+      "topic": "Agent",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T02",
+        "T04"
+      ],
+      "system_roles": [
+        "policy",
+        "execution",
+        "evaluation",
+        "training"
+      ],
+      "map_change": [
+        "New route",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.11545v1",
+      "earliest_public_verified": "2026-12-07",
+      "earliest_source": "arxiv_v1",
+      "arxiv_v1_first_submitted": "2026-12-07",
+      "source_version": "v1",
+      "decision_key": "trajectory_informed_asymmetric_self_play_for_retouching_agents",
+      "decision_boundary": "Visual/GPT judge bias and self-consistency loop; no independent human preference or deployment cost",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.11545.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "478aa46f0ff86344a30357664b68e97524ab15d8",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
+    },
+    {
+      "id": "arxiv-2612.14707",
+      "title": "Rethinking Mapping Conflicts in Joint Low-Light Image Enhancement and Deblurring",
+      "authors": "Ruxue Li; Hansen Feng; Lizhi Wang",
+      "aliases": [
+        "DPG-Net"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T01",
+        "T02"
+      ],
+      "system_roles": [
+        "restoration",
+        "execution"
+      ],
+      "map_change": [
+        "New problem framing",
+        "Boundary refinement"
+      ],
+      "verdict": "WATCH-E",
+      "source": "https://arxiv.org/abs/2612.14707v1",
+      "earliest_public_verified": "2026-12-09",
+      "earliest_source": "arxiv_v1",
+      "arxiv_v1_first_submitted": "2026-12-09",
+      "source_version": "v1",
+      "decision_key": "explicit_structure_and_illumination_conditioning_for_joint_llie_deblur_conflicts",
+      "decision_boundary": "Synthetic quantitative anchor and no real GT; extra-capacity explanation not excluded; no RAW/cross-sensor/mobile evidence",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.14707.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "31b2a8941ef921b311bc55a7c5ab2eb0d7351fb9",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
+    },
+    {
+      "id": "arxiv-2612.14085",
+      "title": "ReCAST: Long-Horizon Multi-Turn Image Editing via Sequential Resampling",
+      "authors": "Dahye Kim; Ding Liu; Yilin Wang; Xiaohang Zhan; Eli Shechtman; Zhe Lin; Sohrab Amirghodsi; Deepti Ghadiyaram; Connelly Barnes",
+      "aliases": [
+        "ReCAST"
+      ],
+      "topic": "Agent",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T03",
+        "T04"
+      ],
+      "system_roles": [
+        "editing",
+        "training",
+        "evaluation"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.14085v1",
+      "earliest_public_verified": "2026-12-08",
+      "earliest_source": "arxiv_v1",
+      "arxiv_v1_first_submitted": "2026-12-08",
+      "source_version": "v1",
+      "decision_key": "sequential_resampling_with_original_image_anchor_for_long_horizon_editing",
+      "decision_boundary": "Benchmark/verifier preference may be shared; cumulative success still decays; mobile/model cost not reported",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.14085.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "3a94c7e2e6aeaea3ec5f0465dac5d31697e5661e",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
+    },
+    {
+      "id": "arxiv-2612.12441",
+      "title": "CLEMENS: Controllable Learning for Multi-Degradation Image Restoration and Enhancement with Selectivity",
+      "authors": "Qiyu Yang; Fayang Liu; Tingyu Yang; Yuchen Zhang; Yuan Cheng; Xiaoyun Yuan",
+      "aliases": [
+        "CLEMENS"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T02",
+        "T06"
+      ],
+      "system_roles": [
+        "restoration",
+        "execution",
+        "training"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "verdict": "WATCH-E",
+      "source": "https://arxiv.org/abs/2612.12441v1",
+      "earliest_public_verified": "2026-12-08",
+      "earliest_source": "arxiv_v1",
+      "arxiv_v1_first_submitted": "2026-12-08",
+      "source_version": "v1",
+      "decision_key": "selective_strength_controllable_compound_degradation_restoration",
+      "decision_boundary": "Control relies on predefined synthetic degradation labels; real compound-degradation identifiability and hallucination unverified",
+      "kind": "paper",
+      "first_covered": "2026-12-11",
+      "checked_on": "2026-12-11",
+      "verification_scope": "arxiv_v1_full_paper_selected_methods_results_limitations_and_provenance_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.12441.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-11",
+          "new_alert": true,
+          "brief": "Recent_Papers_2026-12-11.md",
+          "note": "Primary arXiv and selected full-paper sections checked; no independent replication."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "08b454a0687f68280bda38088d4915b02858ae66",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "notion": "pending",
+        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+      }
     }
   ],
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-11T09:16:33+08:00",
   "records": [
     {
       "id": "arxiv-2611.24805",
@@ -12538,6 +12972,18 @@
       "camera_verified_files": 4,
       "alphaxiv_new_saved": 35,
       "alphaxiv_membership_verified": true
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weekly_archive",
+      "id": "weekly-2026-W50",
+      "record_count": 8,
+      "new_registry_objects": 8,
+      "new_cards": 8,
+      "corrections": 1,
+      "new_alert": true,
+      "source": "Recent_Papers_2026-12-11.md",
+      "sync": "github_cards_readback_verified; registry write pending; notion pending; alphaxiv save completed pending membership readback"
     }
   ]
 }
