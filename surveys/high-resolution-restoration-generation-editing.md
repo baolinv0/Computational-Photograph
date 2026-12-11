@@ -39,6 +39,15 @@
 在线：LQ上采样→像素patch/token→尺度匹配窗口attention→一次clean pixel预测→局部频带步长融合→颜色对齐。离线：512²重叠views配对→低频重建/感知/对抗/一致性及步长监督→LoRA+gate；无Agent。保留压缩整图与独立tile基线，优先试同一patch放入不同尺度画布，单独开关窗口/条件，判断局部质量是否稳定。旧图v0.3是截至12-02的快照，本段是补充，不把旧图冒充已含新节点。下一次图修订应在“空间计算”轴增加像素整图+内部局部attention，非新互斥类别。
 
 
+### 2026-12-11｜流式空间恢复与时间插值的协同：StreamST
+[Canonical](../papers/arxiv-2612.14373.md)（T03/X01，GO-E / Engineering maturity + Boundary refinement）。竞争/互补的历史锚点：[FlashVSR](https://arxiv.org/abs/2510.12747)一步流式空间恢复，[SwiftVR](https://arxiv.org/abs/2606.09516)低延迟窗口与AE，[OSDEnhancer](https://arxiv.org/abs/2601.20308)一步联合时空恢复。StreamST改为一步空间恢复与RIFE流水、近期KV与长期I-frame参考分离；在线StrSR增强选定参考（非新增实测），离线LucidFlux教师DMD与像素/时序监督、最后联合细化插帧。
+| 对照（作者协议） | 观测 | 边界 |
+|---|---|---|
+| Table1 Tiny vs OSDEnhancer | 28.75 vs .713 input FPS，双GPU，270p→1080p、2×时间 | UDM10质量评估为4×时间，PSNR22.74 vs25.97，不可混为同一速度质量点 |
+| Table3 UDM10 full / 无IPD / 无RRM | CLIPIQA .5882/.5424/.4417 | 感知指标非真实纹理 |
+| Appendix C Tiny chunk5→1 | P50 1183→418ms，P95 1637→846ms；UDM10 LPIPS .3318→.3573 | 24FPS模拟实时到达；吞吐不等于响应时间 |
+**判断变更：**从仅空间吞吐/显存拓展到时间重建流水及首帧/P95；分离长期参考与近期运动状态有NR支持，但陈旧/错误生成参考传播、同预算真实视频、设备热稳定均待验。不外推4K或手机实时。原专题图为旧快照，本段补充时间轴；保持空间tile/整图比较不变。
+
 ### 怎样读模型大小和运行时间
 
 **B/M 表示十亿/百万参数；KB、GB、GiB 是文件或内存单位。主干参数、全系统参数、可训练参数、权重存储和峰值显存分别记账。** 例如“9B 主干”不含文字编码器和 VAE；“54.9 KB INT8 文件”不是 54.9 K 参数；LoRA rank 不能直接换成完整模型大小。未核到的数字写“未披露”，不按模型名字猜测。
