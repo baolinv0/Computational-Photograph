@@ -11942,8 +11942,8 @@
         "github_content_commit": "0ce76dccdf93cc2799b4fc9e2a48f1490dbaa708",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "ISP",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     },
     {
@@ -11996,8 +11996,8 @@
         "github_content_commit": "646f815c9b47c885359b133680ee6798acceca08",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Color",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     },
     {
@@ -12050,8 +12050,8 @@
         "github_content_commit": "ef7d4a98d792559545274fff691c9e9411e87a62",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     },
     {
@@ -12105,8 +12105,8 @@
         "github_content_commit": "e8d006fc1ebb1b2cb42a65e0d9128621fbd52242",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     },
     {
@@ -12160,8 +12160,8 @@
         "github_content_commit": "478aa46f0ff86344a30357664b68e97524ab15d8",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     },
     {
@@ -12213,8 +12213,8 @@
         "github_content_commit": "31b2a8941ef921b311bc55a7c5ab2eb0d7351fb9",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     },
     {
@@ -12267,8 +12267,8 @@
         "github_content_commit": "3a94c7e2e6aeaea3ec5f0465dac5d31697e5661e",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     },
     {
@@ -12321,8 +12321,8 @@
         "github_content_commit": "08b454a0687f68280bda38088d4915b02858ae66",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
-        "notion": "pending",
-        "notation": "Canonical card and weekly snapshot read back on 2026-12-11; alphaXiv primary-folder save pending final membership readback."
+        "notion": "hub_indexed",
+        "notation": "Canonical card and weekly snapshot read back; alphaXiv primary-folder membership and Notion auto-maintenance section verified on 2026-12-11."
       }
     }
   ],
@@ -12983,7 +12983,11 @@
       "corrections": 1,
       "new_alert": true,
       "source": "Recent_Papers_2026-12-11.md",
-      "sync": "github_cards_readback_verified; registry write pending; notion pending; alphaxiv save completed pending membership readback"
+      "sync": "verified_written_and_readback",
+      "alphaxiv_new_saved": 8,
+      "alphaxiv_membership_verified": true,
+      "notion_readback_verified": true,
+      "github_registry_commit_pending_self_reference": true
     }
   ]
 }
