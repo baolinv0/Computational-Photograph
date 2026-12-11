@@ -12987,7 +12987,8 @@
       "alphaxiv_new_saved": 8,
       "alphaxiv_membership_verified": true,
       "notion_readback_verified": true,
-      "github_registry_commit_pending_self_reference": true
+      "github_registry_commit_pending_self_reference": false,
+      "github_registry_commit": "cb03d4a9d6ad3f4c260751dd93f78c1b526f2184"
     }
   ]
 }
