@@ -16,8 +16,7 @@
 | ID | 评价目标 | 判定依据 | 代表工作与边界 |
 |---|---|---|---|
 | Q1 | 保真性 | 真实场景、源观测或可信参考 | PSNR、测量一致性、身份距离；观测一致不保证唯一真值 |
-| Q2 | 感知质量 | 可见缺陷、自然度与感知差异 | Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线拟合光谱模拟、独立色卡审计 | 归一化rg色度；逐图配对、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
-| CloserFace RCD、ArtiVidRM、Observer Model；感知好不保证保真 |
+| Q2 | 感知质量 | 可见缺陷、自然度与感知差异 | CloserFace RCD、ArtiVidRM、Observer Model；感知好不保证保真 |
 | Q3 | 目标一致性 | 指令、参考目标与授权约束 | EditJudge-Bench、PreserveReward；目标达成不等于偏好 |
 | Q4 | 美学与偏好 | 群体或个人审美选择 | [个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)；偏好标签也可能用于其他目标 |
 | Q5 | 任务效用 | 下游任务表现与成本 | [任务条件化采集选择](task-conditioned-capture-selection.md)；任务最优不等于照片最优 |
@@ -28,6 +27,8 @@
 
 | 工作 | 主目标/角色 | 推理时信息依据 | 机制 | 用途 |
 |---|---|---|---|---|
+| Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线光谱模拟与独立色卡审计 | 归一化rg色度、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
+| DIGS | Q2/H1；NR评价 | 单张RGB、无源参考；离线MOS/合成severity与KonIQ-Dev选步 | 冻结SDXL反演latent统计；标量/patch探针 | 感知评价，候选选优未验 |
 | CloserFace RCD | Q2；连接Q1 | FR：校准HQ及共享mask | 梯度与区域统计 | Benchmark/专项诊断 |
 | Observer Model | Q2 | 参考三元组 | 概率式感知距离 | 感知比较 |
 | ArtiVidRM | Q2 | 视频候选；具体条件依协议 | 结构化伪影rubric | Reward |
@@ -79,6 +80,9 @@ HDR必须区分场景线性radiance、已融合/调色参考及无GT生成区。
 
 ## Q2 感知质量
 图像看起来有多好，或者人更喜欢哪张？参考距离、MOS与pairwise偏好是不同测量合同。
+
+### 冻结生成先验的反演统计读出：DIGS（2026-12-11）
+[Canonical](../papers/arxiv-2612.14590.md)，Q2主、H1交叉，PROBE / New route + Boundary refinement。与NSS、[CLIP-IQA](https://arxiv.org/abs/2207.12396)的固定语义读出、[DP-IQA](https://arxiv.org/abs/2405.19996)的有质量监督扩散特征路线竞争。在线单图→冻结SDXL空prompt 20步DDIM反演→terminal latent三/四阶矩及通道/空间统计→scalar；离线无质量训练但KonIQ-Dev选步，MOS/KADID severity为审计真值。Table2 CLIP-IQA→DIGS* SROCC KonIQ .685→.696，HRIQ .725→.729，SPAQ .666→.713；基本DIGS前两集更弱。Table9同模型负重建误差-.416、ELBO-.141；不是所有扩散读出均有效。Appendix7同内容severity pair 78.77%，Appendix11有非单调/逆MOS。Table13基本全链1.359s/9.284GB vs CLIP-IQA推理12.841ms，缓存latent后DIGS* CPU 21.6ms。**更新判断：**生成先验可提供独立于语言prompt的无参考感知信号，但读出与反演路径决定可靠性；不能作为Q1真实性、Q3意图一致或H2选优的直接证据。强基线同源候选CLIP-IQA+FR/人评，验证排序、错误拒绝及预算；不直接训练Reward。
 
 ### HDR显示条件与质量目标
 
@@ -283,6 +287,9 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 - 2026-12-05：Q3 RulerBench相对尺寸测量与成功率/测量误差分离；Q5 4Sight RGB预增强的真实任务反例。均复用主专题与canonical卡片。
 - 2026-12-04 v0.4：A–E分类重排。
 - 2026-12-04 v0.5：Q1–Q5评价目标主轴，H1/H2横向层，增加多轴属性索引和Paper Watch维护规则；原九个证据小节保留，Q1/Q4/Q5当前以跨专题入口为主，非完整文献覆盖；未重新核验原文。
+
+### 2026-12-11 变更
+新增DIGS Q2/H1及属性索引；原有光谱条目保留。
 
 ## References
 - [ArtiVidRM v1](https://arxiv.org/html/2611.07301v1)
