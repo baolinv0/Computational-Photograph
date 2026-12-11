@@ -653,3 +653,16 @@ v0.1 建立时直接访问上述几篇 arXiv 页面未取得内容，当时没�
 
 周度入口：[Recent_Papers_2026-12-04.md](Recent_Papers_2026-12-04.md)。
 
+## 2026-12-11 weekly delta
+
+- **T01 / ISP control** — [SAKI](papers/arxiv-2612.09671.md): zero-reference quality prior drives interpretable renderer parameters; cross-domain evidence is promising, but differentiability and IQA bias remain hard boundaries.
+- **T01 / 3A & color** — [Beyond Achromatic Pixels](papers/arxiv-2612.14336.md): cross-camera AWB failure is concentrated in chromatic-surface evidence; camera augmentation plus progressive white balancing is a testable countermeasure.
+- **T05 / HDR evaluation** — [HDRVQD](papers/arxiv-2612.07663.md): VQA coverage expands from distribution artifacts to acquisition log/format and SDR-to-HDR reconstruction.
+- **T03 + T04 / factual restoration** — [HalluciText](papers/arxiv-2612.12446.md): text fidelity needs OCR-level evaluation because perceptual IQA can accept sharp but wrong glyphs.
+- **T06 / tool-using retouch agents** — [SpyCraft](papers/arxiv-2612.11545.md): trajectory-informed asymmetric self-play attacks shared under-editing failures.
+- **T03 / compound restoration** — [Mapping Conflicts](papers/arxiv-2612.14707.md): explicit structure and illumination conditioning separates noise/blur and multi-target brightness conflicts.
+- **T06 / edit-aware reconstruction** — [ReCAST](papers/arxiv-2612.14085.md): sequential resampling exposes the model to history drift while anchoring it to the original image.
+- **T03 / controllability** — [CLEMENS](papers/arxiv-2612.12441.md): selective degradation removal and continuous strength control replace the single clean-target assumption.
+
+See [weekly snapshot](Recent_Papers_2026-12-11.md).
+
