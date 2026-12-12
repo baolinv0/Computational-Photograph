@@ -78,6 +78,8 @@
 
 **决策**：对多轮模型训练 GO；对当前单轮 semantic region editing，维持原执行器基线不变，除非明确测出连续回合 drift 是主要瓶颈。若需最小判别实验，固定候选数、编辑类型和相同的保护区 mask，比较 base、base+原图 compositing 和 TailSteer，报告 turn-wise leakage 与 instruction completion 两条曲线。
 
+## 2026-12-12 交叉证据：授权保真需要请求反事实审计
+[ReSwap](../papers/arxiv-2612.16052.md) 主归[IQA Map Q3/H1/H2](artifact-grounded-reward-and-verification.md)。同一输出在A/AB请求下应有不同未授权变化分数；像素相似、目标完成与授权并非同一变量。12项受控测试的组合方法改善不证明多轮稳定性；用固定候选池与指令交换验证，再接入回退。原始内容身份/有效属性仍需维护。
 ## 回溯与缺口
 
 新增：CRIE-S 真实用户分布外泛化、完整端到端成本及等调用预算人评待查。[CRIE v1](https://arxiv.org/abs/2611.27388v1)。
