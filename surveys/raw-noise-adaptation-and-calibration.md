@@ -13,7 +13,7 @@
 | [VISTA](../papers/arxiv-2612.16073.md) | Bayer同色采样、自监督 | 噪声参数初始化→测试时精化→全局/局部融合 | 物理噪声近似、局部结构污染、非实时 |
 
 ## 证据与判断
-VISTA（v1 2026-12-10）Table5 测试时精化50.53→52.11 dB；Table6 S6 global48.47/local48.96/fixed48.20/adaptive49.04：局部自适应融合相对单局部仅0.08dB。DND RAW 48.33 vs Noise2VST47.94/DCDNet48.24。512² patch适配13.5s（Lite 2.6s），非手机E2E。均作者实验。Noise2VST已是单图适配冻结模型前序；离线暗帧标定是竞争路线，非继承。旧判断：跨设备适配必须训练或标定专用模型；新证据：在Poisson-Gaussian近似下，仅适配噪声参数可有收益；不变：噪声law与信号结构未必可识别，固定骨干仍需训练，不能推导所有RAW/RGB域泛化。
+VISTA（v1 2026-12-10）Table5 测试时精化50.53→52.11 dB；Table6 S6 global48.47/local48.96/fixed48.20/adaptive49.04：局部自适应融合相对单局部仅0.08dB。DND RAW 48.33 vs Noise2VST47.94/DCDNet48.24。单RTX3090、512² patch适配13.5s（Lite 2.6s，DRUNet换成FFDNet），非手机E2E。均作者实验。Noise2VST已是单图适配冻结模型前序；离线暗帧标定是竞争路线，非继承。旧判断：跨设备适配必须训练或标定专用模型；新证据：在Poisson-Gaussian近似下，仅适配噪声参数可有收益；不变：噪声law与信号结构未必可识别，固定骨干仍需训练，不能推导所有RAW/RGB域泛化。
 
 ## 完整方案
 离线：校准线性RAW、黑电平/增益、噪声统计→训练高斯去噪器/选取已有模型→保留跨机型ISO独立真值审计。
