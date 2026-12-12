@@ -12517,11 +12517,17 @@
           "date": "2026-12-12",
           "new_alert": true,
           "brief": "archive/PAPER_WATCH_2026-12-12_daily.md"
+        },
+        {
+          "type": "correction",
+          "date": "2026-12-12",
+          "note": "Correct Table3 attribution: concat vs multi-stream both SmartRoPE; CoZ uses wider context via text.",
+          "new_alert": false
         }
       ],
       "sync": {
         "github": "verified_written",
-        "github_content_commit": "3b1a38babdd6dd68db8406127ecaf3b70c9d3304",
+        "github_content_commit": "ebf82592a9d321b11d3873761613995574a94bbf",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "camera_paper": "pending"
@@ -12569,11 +12575,17 @@
           "date": "2026-12-12",
           "new_alert": true,
           "brief": "archive/PAPER_WATCH_2026-12-12_daily.md"
+        },
+        {
+          "type": "correction",
+          "date": "2026-12-12",
+          "note": "Specify RTX3090 and DRUNet/FFDNet distinction.",
+          "new_alert": false
         }
       ],
       "sync": {
         "github": "verified_written",
-        "github_content_commit": "d2dbae71f9454e3642ccdf743904123c8593819a",
+        "github_content_commit": "fd4da55d6c1fa9cdecfd25da955e926ab9b4a429",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Raw"
       }
