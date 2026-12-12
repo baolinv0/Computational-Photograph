@@ -59,6 +59,12 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ## 长期主题
 
+### 2026-12-12｜T04/T06、T03/T01/X01：授权反事实、同传感器上下文、RAW噪声适配
+- [ReSwap](papers/arxiv-2612.16052.md) GO-E / Counter-evidence + Boundary refinement：固定图像对交换请求，分离授权保真与像素差异、人评排序；[IQA Map](surveys/artifact-grounded-reward-and-verification.md)，连接[多轮保真](surveys/multi-turn-editing-preservation.md)。候选控制收益未证。
+- [LOB-SR](papers/arxiv-2612.15991.md) PROBE / Bridge：裁剪外同传感器上下文提供真实语义条件，非额外局部HR测量；[高分辨率恢复](surveys/high-resolution-restoration-generation-editing.md)，连接[Capture Map](surveys/task-conditioned-capture-selection.md)。NR质量证据与事实保真、设备成本分离。
+- [VISTA](papers/arxiv-2612.16073.md) GO-E / Engineering maturity：跨相机RAW噪声模型测试时适配，保留冻结去噪器；[RAW噪声标定与适配](surveys/raw-noise-adaptation-and-calibration.md)。已有Noise2VST前序，局部融合净增量小、非实时。
+三项为12-10 v1、12-11公告，作者选段实验证据，非独立复现；无依据改变现有ISP/编辑执行器。详见[日更](archive/PAPER_WATCH_2026-12-12_daily.md)。
+
 ### 2026-12-11｜T04/T03/X01：评价读出与流式时间重建（独立于当日周报八项）
 - [DIGS](papers/arxiv-2612.14590.md) PROBE / New route + Boundary refinement；[IQA Map Q2/H1](surveys/artifact-grounded-reward-and-verification.md)。冻结扩散反演latent统计可作NR感知探针；同模型其他读出不可靠、CLIP-IQA增量有限且成本更高。不视为事实保真或候选控制。
 - [StreamST](papers/arxiv-2612.14373.md) GO-E / Engineering maturity + Boundary refinement；[高分辨率恢复](surveys/high-resolution-restoration-generation-editing.md)。空间一步+插帧流水，近期KV与增强参考分离；48输出FPS不等于低逐帧时延，双GPU、质量和计时倍率不同。不替换普通手机ISP或现有SR路线。
