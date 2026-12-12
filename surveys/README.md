@@ -1,5 +1,7 @@
 # 持续专题综述索引
 
+> 2026-12-12：[IQA Map](artifact-grounded-reward-and-verification.md) 授权反事实审计（ReSwap）；[高分辨率恢复](high-resolution-restoration-generation-editing.md) 同传感器宽图上下文（LOB-SR）；新增稳定问题页 [RAW噪声标定与测试时适配](raw-noise-adaptation-and-calibration.md)（T03/T01/T05/X01，VISTA）。交叉更新Capture Map及多轮保真；[日更](../archive/PAPER_WATCH_2026-12-12_daily.md)。
+
 > 2026-12-11：[IQA Map](artifact-grounded-reward-and-verification.md) Q2/H1增加DIGS反演统计及强基线；[高分辨率恢复](high-resolution-restoration-generation-editing.md)增加StreamST流式时空恢复/吞吐与延迟分离。[日更](../archive/PAPER_WATCH_2026-12-11_daily.md)。不重复当日周报。
 > 2026-12-10：[选择性恢复](selective-task-aware-restoration.md)新增ReViseSR的候选动作条件化修订，[IQA Map](artifact-grounded-reward-and-verification.md)补Q1/H2；[移动执行成本](mobile-isp-and-event-hdr-efficiency.md)新增DreamLite2实际多参考时延曲线，[多参考](multi-reference-executable-scene-control.md)交叉。并在[GT有效性](low-light-iqa-and-gt-validity.md)引入校准光谱渲染、强WB基线反例，[成像数据](imaging-training-data-synthesis.md)交叉。三个canonical，未另建专题。[日志](../archive/PAPER_WATCH_2026-12-10_daily.md)。
 
