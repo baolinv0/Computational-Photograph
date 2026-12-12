@@ -140,6 +140,15 @@ v0.1把“LR计算、独立/协同分块、渐进全图、压缩latent整图”�
 
 **细节控制是独立横向层。** [DetailScale-SR](../papers/arxiv-2611.24212.md)先学习恢复适配，再冻结恢复路径、学习标量细节条件；它可以与不同空间执行策略组合，不能单列为一种4K画布架构。其RealSR控制从低到高时PSNR26.69→25.48、MUSIQ60.94→65.53；当前支持可调输出族，而不是越大越真实。专门4K时延与完整模型参数仍缺核验。[原文 §3–4](https://arxiv.org/html/2611.24212v1)
 
+### 2026-12-12｜裁剪外上下文是观测接口，不是新增高清细节
+[LOB-SR](../papers/arxiv-2612.15991.md)（PROBE，Bridge + Boundary refinement）：数码变焦前保留同传感器更宽视场，目标crop与宽图独立条件，SmartRoPE编码相对尺度与位置；FLUX.2 Klein 4B LoRA，25 NFE。离线合成crop/宽图/HR配对→条件flow+重建；在线不必增加另一摄像头；双ISP或缓存为作者提出的接口，未测端侧成本。
+| 条件 | 可用信息 | 边界 |
+|---|---|---|
+| CoZ/语义条件 | crop及其语义推断 | 不能看到裁剪外环境 |
+| LOB-SR | 同一传感器宽视场及目标crop | 语义歧义减少，非独立局部HR测量 |
+| 多摄/多帧RefSR | 额外视角或曝光、可能有真实细节 | 对应、遮挡、成本 |
+同模型Table2图像/文本context MUSIQ71.134/68.815、MANIQA .706/.672、NIQE4.845/4.591（负例）；Table3 concat→SmartRoPE MUSIQ70.545→71.134。跨CoZ非等NFE/骨干。真实手机10x无对齐HR真值，不能声称保真提高。旧判断：裁剪后只能加强先验；新证据：原始宽图能提供可用语义条件；不变：事实细节依赖真实测量。固定模型预算，crop-only/正确宽图/错配宽图/文字条件对照，检验HR真值与纹理文字错误，核算缓存/带宽。Capture Map仅C2/C4接口，不是动作策略；[IQA Map](artifact-grounded-reward-and-verification.md) Q1/Q2分开。原文 https://arxiv.org/html/2612.15991v1 。
+
 ## 问题边界
 
 ### 4K 不是一个统一任务
