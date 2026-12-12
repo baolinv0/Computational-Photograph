@@ -144,10 +144,11 @@ v0.1把“LR计算、独立/协同分块、渐进全图、压缩latent整图”�
 [LOB-SR](../papers/arxiv-2612.15991.md)（PROBE，Bridge + Boundary refinement）：数码变焦前保留同传感器更宽视场，目标crop与宽图独立条件，SmartRoPE编码相对尺度与位置；FLUX.2 Klein 4B LoRA，25 NFE。离线合成crop/宽图/HR配对→条件flow+重建；在线不必增加另一摄像头；双ISP或缓存为作者提出的接口，未测端侧成本。
 | 条件 | 可用信息 | 边界 |
 |---|---|---|
-| CoZ/语义条件 | crop及其语义推断 | 不能看到裁剪外环境 |
+| crop-only SR | crop及其语义推断 | 不能看到裁剪外环境 |
+| CoZ | 较宽视场经VLM转成文字条件 | 文本压缩可能损失空间/视觉细节 |
 | LOB-SR | 同一传感器宽视场及目标crop | 语义歧义减少，非独立局部HR测量 |
 | 多摄/多帧RefSR | 额外视角或曝光、可能有真实细节 | 对应、遮挡、成本 |
-同模型Table2图像/文本context MUSIQ71.134/68.815、MANIQA .706/.672、NIQE4.845/4.591（负例）；Table3 concat→SmartRoPE MUSIQ70.545→71.134。跨CoZ非等NFE/骨干。真实手机10x无对齐HR真值，不能声称保真提高。旧判断：裁剪后只能加强先验；新证据：原始宽图能提供可用语义条件；不变：事实细节依赖真实测量。固定模型预算，crop-only/正确宽图/错配宽图/文字条件对照，检验HR真值与纹理文字错误，核算缓存/带宽。Capture Map仅C2/C4接口，不是动作策略；[IQA Map](artifact-grounded-reward-and-verification.md) Q1/Q2分开。原文 https://arxiv.org/html/2612.15991v1 。
+同模型Table2图像/文本context MUSIQ71.134/68.815、MANIQA .706/.672、NIQE4.845/4.591（负例）；Table3 concat→multi-stream（均采用SmartRoPE） MUSIQ70.545→71.134。跨CoZ非等NFE/骨干。真实手机10x无对齐HR真值，不能声称保真提高。旧路线：crop-only与宽图转文本；新证据：宽图直接视觉条件有局部增量；不变：事实细节依赖真实测量。固定模型预算，crop-only/正确宽图/错配宽图/文字条件对照，检验HR真值与纹理文字错误，核算缓存/带宽。Capture Map仅C2/C4接口，不是动作策略；[IQA Map](artifact-grounded-reward-and-verification.md) Q1/Q2分开。原文 https://arxiv.org/html/2612.15991v1 。
 
 ## 问题边界
 
