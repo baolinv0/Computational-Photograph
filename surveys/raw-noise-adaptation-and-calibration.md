@@ -22,5 +22,5 @@ VISTA（v1 2026-12-10）Table5 测试时精化50.53→52.11 dB；Table6 S6 globa
 进一步补充传统Poisson-Gaussian估计、Noise2Noise/Noise2Self、手机RAW噪声合成、真实跨设备测试；行噪、色彩相关噪声、温度、饱和、运动、元数据可靠性及端侧成本尚待核验。历史路线为问题级对照，非全部原文全文重读。
 ## References
 - https://arxiv.org/html/2612.16073v1
-- [Noise2VST](https://openaccess.thecvf.com/content/ICCV2025/html/Herbreteau_Noise2VST_Trainable_Variance_Stabilizing_Transform_for_Unsupervised_Denoising_ICCV_2025_paper.html)
+- [Noise2VST](https://openaccess.thecvf.com/content/ICCV2025/html/Herbreteau_Self-Calibrated_Variance-Stabilizing_Transformations_for_Real-World_Image_Denoising_ICCV_2025_paper.html)
 - [成像数据合成](imaging-training-data-synthesis.md)
