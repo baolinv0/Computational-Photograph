@@ -23,3 +23,7 @@
 ## Backlog / partial
 - GoLoIR 2612.16716 global/local and skill evolution (matched budget / attribution), C3-Edit 2612.16893 constrained source anchoring (task/GT and costs), ForceEdit 2612.16323, Drift Rehearsal 2612.17123, ShotFix 2612.16083 screening candidates; multi-reference steering, Q-Compass, prior replacements and PhotoPeel survey integration pending. No new notification for these.
 - Historical anchors CoZ, Noise2VST, GEditBench v2 and related comparator abstracts/selected references only; prior cards are leads, not independent verification. More historical raw noise modeling, same-sensor context SR and edit evaluation counterexamples remain survey backlog. Current personal project plans not reopened; no project state asserted.
+
+## Final intra-run correction
+- LOB-SR Table3 compares concatenation vs separate streams with SmartRoPE in both; Table4 isolates SmartRoPE. CoZ already has wider context through text, not crop-only. Updated card and primary survey, exact readback.
+- VISTA tested on RTX3090; Lite changes frozen DRUNet to FFDNet, so speed gain not solely noise adaptation. Updated card/survey and read back. Registry latest receipts and correction events verified (533102d370454fd7d215b4a5ad754c7b3ceb1d7e); prior commits above are history, not current heads.
