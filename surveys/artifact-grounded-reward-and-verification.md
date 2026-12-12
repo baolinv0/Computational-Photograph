@@ -32,6 +32,7 @@
 | CloserFace RCD | Q2；连接Q1 | FR：校准HQ及共享mask | 梯度与区域统计 | Benchmark/专项诊断 |
 | Observer Model | Q2 | 参考三元组 | 概率式感知距离 | 感知比较 |
 | ArtiVidRM | Q2 | 视频候选；具体条件依协议 | 结构化伪影rubric | Reward |
+| ReSwap | Q3/H1/H2；授权保真审计 | 源图、候选、请求；离线 A/B/AB 请求交换与独立人类排序 | 位置约束、逐变化授权判定与区域外像素差异；标量/逐项 | 反事实审计；非通用保真或候选收益证明 |
 | EditJudge-Bench | Q3 | 源图、指令、候选；离线反事实GT | 事实审计 | Benchmark |
 | PreserveReward | Q3/Q1 | 源图、指令、候选 | 双视野教师蒸馏 | Reward |
 | Lost in Read-out | H1，Q2 | 图像 | 中间表征、语言读出；离线MOS | 校准 |
@@ -181,6 +182,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ### 2026-12-09：对象正确性与编辑联合验收（MorEdit，Q3/H1/H2）
 [MorEdit](../papers/arxiv-2612.08699.md)将对象身份、执行效果、保护约束与感知质量共同验收。推理依据为源图、当前候选、指令、目标区域（RR/源条件，不是理想HQ FR）；离线依据为ORIE原图对象/区域标注、人工QC及独立于运行QA的benchmark judge。区域与操作级输出驱动类型化回退。Compound all-goals 54.6%，非人类子集strict 58% vs MIRAGE56%；不能用编辑完成率替代联合成功率，也不能把系统增益单归Judge。等候选/预算的独立评价与排除敏感性仍待核。主专题见[多轮编辑](multi-turn-editing-preservation.md)。
 
+### ReSwap：固定图像对，交换授权请求（2026-12-12）
+[Canonical](../papers/arxiv-2612.16052.md)，GO-E，Counter-evidence + Boundary refinement。源图和输出不变时，A与AB请求对额外变化的授权不同；保持度应随授权改变。43个合成场景、153张COCO；12个测试。VCReward-Bench中像素差异专家排序75.6%但仅3/12，SpatialReward 68.1%但12/12，说明人评相关性不能替代构念效度。相同8B直接prompt 4/12，位置方式10/12，位置+逐变化授权12/12（专家排序76.2%，2+n次调用；自然同对象2/3）。位置依据监督学生12/12 vs 模型评分9/12。旧评价路线为编辑偏好/保真联合监督；新增请求反事实审计，不等同直接方法继承。H1：固定图像对控制内容难度，审计授权敏感性；H2：固定候选池独立人评授权与目标达成、等预算才测选优收益。调色全局授权、必要阴影变化、阈值和配准仍是边界。在线源/请求/候选→定位、变化检测、授权判断→分项验收；离线构造交换控制及训练标签；Agent回退是待验接口。原文 https://arxiv.org/html/2612.16052v1 。
+
 ## Q4 美学与偏好
 复用[个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)作为详细专题。区分无缺陷、自然度、群体审美与个人偏好；本页仅维护跨专题索引，不重复正文。
 
@@ -268,6 +272,8 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 - 离线：分别定义 A/B/C 真值与评价协议，D 层校准并进行跨域、假纹理、顺序偏差和奖励优化压力测试。
 - 在线：按任务选择 A/B/C 指标，不默认加权成总分；硬事实失败先拒绝，再在合格候选中比较偏好。无HQ不直接使用配对指标。
 - Agent：E 层在固定预算下选优、早退或重试；独立测可达性、可发现性、可选择性与完整成本。
+
+**新增验收接口（ReSwap）**：在控制层区分目标达成与未授权改动，先以固定输出/交换请求检查评价器是否真的利用授权；不能用更高相关性直接证明更安全的RL或更强的执行器。LOB-SR 的宽视场上下文不是独立HR真值，Q1事实细节与Q2感知分应分开，参见[高分辨率恢复](high-resolution-restoration-generation-editing.md)。
 
 ## 决策与缺口
 目前作为奖励证据表示的**PROBE**，不直接更换照片IQA或手机真实RAW评价方案。若最小测试：**固定同一候选池、标注预算、模型和调用预算**，比较“直接scalar”“free-form reasoning”“artifact rubric”的人类winner准确率及互相矛盾的故障检测，并核验是否提升实际任务/真实性而不仅是模型自身打分。
