@@ -10,8 +10,8 @@
 记住：适配观测模型不等于适配整个神经网络；局部参数也不是越多越好。
 
 ## 精读记录
-假设Var(n|μ)=αμ+σ²；利用相邻绿色Bayer采样差异、低纹理区域鲁棒拟合初始化参数（结构差异会污染估计）。VST将信号依赖噪声近似为单位高斯；已有冻结Gaussian denoiser处理。通过blind-spot自监督测试时优化参数，含VST域及RAW/row约束；Bayesian/BIC选择或融合全局与局部估计。非从零训练、非无需先验。
-Table5 去VTA 50.53→52.11dB，R² .678→.704；Table6 S6 global48.47、local48.96、固定融合48.20、自适应49.04，较local仅+.08。Table7 DND RAW 48.33 vs DCDNet48.24/Noise2VST47.94；sRGB39.52 vs39.10/39.01。Table2 512² patch测试时适配耗时：Neighbor2Neighbor6.2s、Noise2VST28s、VISTA13.5s、Lite2.6s；非手机端到端时延。SIDD五设备GP/S6/IP/G4/N6 VISTA50.15/49.04/56.44/50.53/47.93dB，Noise2VST46.16/48.61/54.11/48.42/46.44；GP PAP+HB49.97是强简单对照。
+假设Var(n|μ)=αμ+σ²；利用相邻绿色Bayer采样差异、低纹理区域鲁棒拟合初始化参数（结构差异会污染估计）。VST将信号依赖噪声近似为单位高斯；冻结DRUNet Gaussian denoiser处理（Lite为FFDNet）。通过blind-spot自监督测试时优化参数，含VST域及RAW/row约束；Bayesian/BIC选择或融合全局与局部估计。非从零训练、非无需先验。
+Table5 去VTA 50.53→52.11dB，R² .678→.704；Table6 S6 global48.47、local48.96、固定融合48.20、自适应49.04，较local仅+.08。Table7 DND RAW 48.33 vs DCDNet48.24/Noise2VST47.94；sRGB39.52 vs39.10/39.01。Table2 单RTX 3090、512² patch测试时适配耗时：Neighbor2Neighbor6.2s、Noise2VST28s、VISTA13.5s、Lite2.6s；非手机端到端时延；Lite更换骨干，不能把全部加速归参数适配。SIDD五设备GP/S6/IP/G4/N6 VISTA50.15/49.04/56.44/50.53/47.93dB，Noise2VST46.16/48.61/54.11/48.42/46.44；GP PAP+HB49.97是强简单对照。
 历史Noise2VST（ICCV 2025）已用冻结去噪器和单图VST自适应；Noise Modeling in One Hour（CVPR2025）通过短时间相机暗帧采集建模，是离线标定竞争路线，不把本作称为首次无GT噪声适配。
 
 ## 证据边界
