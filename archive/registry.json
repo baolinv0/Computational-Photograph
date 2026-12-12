@@ -12427,7 +12427,7 @@
     },
     {
       "id": "arxiv-2612.16052",
-      "title": "ReSwap",
+      "title": "ReSwap: Do Image Editing Judges Match Changes to the Request?",
       "authors": "Sihyun Kim; Sanghyun Jo; Kyungsu Kim",
       "aliases": [
         "ReSwap"
@@ -12470,14 +12470,14 @@
       ],
       "sync": {
         "github": "verified_written",
-        "github_content_commit": "f4ce4ab2958096100383bc7e5031eccc4d0e578c",
+        "github_content_commit": "57127bf4407fa0b70c11e1183f65197fb36bd15e",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "IQA"
       }
     },
     {
       "id": "arxiv-2612.15991",
-      "title": "Look Outside the Box for Super-Resolution",
+      "title": "Looking Outside the Box: Leveraging Context for Generative Super-Resolution",
       "authors": "Asvin Kumar Venkataramanan; Abhiram Gnanasambandam; Abhinau K. Venkataramanan; Seok-Jun Lee; Hamid Rahim Sheikh",
       "aliases": [
         "LOB-SR"
@@ -12521,7 +12521,7 @@
       ],
       "sync": {
         "github": "verified_written",
-        "github_content_commit": "04fd5532b870ad883a1d4841e6d37e518a4c9d9c",
+        "github_content_commit": "3b1a38babdd6dd68db8406127ecaf3b70c9d3304",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration",
         "camera_paper": "pending"
@@ -12529,7 +12529,7 @@
     },
     {
       "id": "arxiv-2612.16073",
-      "title": "VISTA",
+      "title": "VISTA: Variance-Stabilized Test-Time Adaptation for Real-World Raw Image Denoising",
       "authors": "Mila Xu; Xiaotong Luo; Yuan Gao; Xin Jin; Wenjun Zeng",
       "aliases": [
         "VISTA"
@@ -12573,7 +12573,7 @@
       ],
       "sync": {
         "github": "verified_written",
-        "github_content_commit": "1932c76e226ef0ce85601f15256772092c8163f7",
+        "github_content_commit": "d2dbae71f9454e3642ccdf743904123c8593819a",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Raw"
       }
