@@ -1,4 +1,4 @@
-# LOB-SR — Look Outside the Box for Super-Resolution
+# Looking Outside the Box: Leveraging Context for Generative Super-Resolution
 目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据边界](#证据边界) · [References](#references)
 
 - ID arxiv-2612.15991；Asvin Kumar Venkataramanan, Abhiram Gnanasambandam, Abhinau K. Venkataramanan, Seok-Jun Lee, Hamid Rahim Sheikh；Samsung Research America / UT Austin；earliest_public_verified 2026-12-10 arXiv v1，12-11公告；first_covered/checked_on 2026-12-12；selected_sections_checked；更早公开材料未穷尽；非独立复现。
