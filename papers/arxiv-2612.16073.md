@@ -1,4 +1,4 @@
-# VISTA — RAW 噪声参数的测试时自适应
+# VISTA: Variance-Stabilized Test-Time Adaptation for Real-World Raw Image Denoising
 目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据边界](#证据边界) · [References](#references)
 
 - ID arxiv-2612.16073；Mila Xu, Xiaotong Luo, Yuan Gao, Xin Jin, Wenjun Zeng；earliest_public_verified 2026-12-10 arXiv v1，12-11公告；AAAI 2027接收信息不是新论文证据；first_covered/checked_on 2026-12-12；selected_sections_checked；更早公开材料未穷尽；非独立复现。
@@ -19,5 +19,5 @@ Table5 去VTA 50.53→52.11dB，R² .678→.704；Table6 S6 global48.47、local4
 
 ## References
 - [原文 v1](https://arxiv.org/html/2612.16073v1)
-- [Noise2VST（CVF）](https://openaccess.thecvf.com/content/ICCV2025/html/Herbreteau_Noise2VST_Trainable_Variance_Stabilizing_Transform_for_Unsupervised_Denoising_ICCV_2025_paper.html)
+- [Noise2VST（CVF）](https://openaccess.thecvf.com/content/ICCV2025/html/Herbreteau_Self-Calibrated_Variance-Stabilizing_Transformations_for_Real-World_Image_Denoising_ICCV_2025_paper.html)
 - [RAW噪声参数适配专题](../surveys/raw-noise-adaptation-and-calibration.md)
