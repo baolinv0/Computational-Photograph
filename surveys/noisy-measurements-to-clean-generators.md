@@ -35,6 +35,8 @@
 
 在校准的 Poisson-Gaussian RAW 小规模真实独立观测上，比 N2N 点估计、监督 GT、简单 Gaussian noisy diffusion；比较噪声统计、真实动态范围、文本与肤色区域以及 GPU-hours。
 
+## 相邻分支（2026-12-12）
+[RAW噪声标定与测试时适配](raw-noise-adaptation-and-calibration.md) 的 VISTA 是单张 noisy Bayer 的点估计/冻结去噪器适配，而非本专题的无干净GT生成分布学习；观测law标定可互补，不混为同一任务。
 ## References
 
 - [原论文](https://arxiv.org/abs/2610.42036v1)
