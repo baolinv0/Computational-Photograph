@@ -57,6 +57,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 - **T06/T02/T04/T05**：[MorEdit](papers/arxiv-2612.08699.md)，GO-E，Boundary refinement + Bridge。单图同类实例序数身份与当前画布分离；定位、分割、执行失败采用不同回退。非人对象子集优势显著收窄，同预算归因待验。[多轮编辑主专题](surveys/multi-turn-editing-preservation.md)，连接[IQA Map](surveys/artifact-grounded-reward-and-verification.md)和[多参考控制](surveys/multi-reference-executable-scene-control.md)。不等同AUTOREF多外部参考。
 - **T01/T03/T05/X01**：[EvECam](papers/arxiv-2612.10375.md)，GO-E，Bridge + Boundary refinement。稀疏交替曝光RGB端点与事件联合HDR时序重建，合成协议内事件消融有收益；真实HDR GT与同预算基线欠缺，非实时。[事件HDR主专题](surveys/mobile-isp-and-event-hdr-efficiency.md)，连接[Capture Map](surveys/task-conditioned-capture-selection.md)和[HDR总图](HDR/HDR_Papers_and_IQA.md)。不改变常规手机采集策略。
 
+### 2026-12-13｜T06 历史补核（非New）
+[GoLoIR](papers/arxiv-2612.16716.md)，PROBE / Boundary refinement + Supporting evidence：全局恢复后重诊断局部、阶段技能子图和匹配证据更新；开启演化同时开启候选搜索，不能将+0.64dB全部归因学习。保留同预算静态搜索、旧任务回归与独立验收缺口。[AgenticIR主专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)，交叉[选择性恢复](surveys/selective-task-aware-restoration.md)、[IQA Map H2](surveys/artifact-grounded-reward-and-verification.md)。
+
 ## 长期主题
 
 ### 2026-12-12｜T04/T06、T03/T01/X01：授权反事实、同传感器上下文、RAW噪声适配
