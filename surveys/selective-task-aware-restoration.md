@@ -50,6 +50,9 @@ Table2 CelebA-Test同模型/每轮提交数：random 21.734dB/.3128 LPIPS，vari
 
 旧判断：知道哪里不可靠再决定恢复/保留。新增：必须进一步估计某个动作的边际收益、考虑修订导致的状态变化及可靠区泄漏；保持独立验收、可达/可发现/可选择三分。最小判别实验固定执行器/动作/分支预算，固定强度 vs risk-only vs action-conditioned，测真实ROI收益、非目标漂移、延迟；不据此替换既有摄影修图系统。原文 https://arxiv.org/abs/2612.12336v1 。
 
+### 2026-12-13 backfill｜全局恢复后的局部重诊断（GoLoIR）
+[GoLoIR](../papers/arxiv-2612.16716.md) 的选择性控制发生在工具调度层：先全局恢复，再定位残余退化，局部正NR质量增益筛选、soft fusion、整图选融合顺序。区别于ReViseSR的生成速度场修正和DriftIR的latent提交。Table5全局单做20.4368dB→全局后局部20.9169；同4KAgent工具池PSNR改善但LPIPS变差。故保留全局→局部为竞争路线而非默认最优；NR增益不是保真，额外搜索/工具池混杂须固定预算。主技术综合在[AgenticIR](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)，跨任务技能更新另验；不触发新论文通知。
+
 ## 问题树
 
 ```text
