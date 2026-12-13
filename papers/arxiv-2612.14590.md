@@ -19,6 +19,9 @@ Table13 1024² batch1 60次：基本DIGS端到端1.359s/9.284GB，CLIP-IQA metri
 ## 证据边界
 感知MOS非保真GT；GAN/扩散幻觉、颜色风格偏好、局部错误与候选控制收益未建立。CLIP强基线差值在KonIQ/HRIQ很小，无统一显著性证明；基本版多集弱于CLIP。SDXL与DDIM及选步依赖、真实恢复同源排序泛化需验。DP-IQA利用扩散特征已是前序；区别是无需质量监督的固定反演统计，并非首次用diffusion评价。对比为共同机制与竞争，未宣称方法继承。
 
+## 2026-12-13 版本差分（非 material Update）
+arXiv v2 2026-12-10 03:00:58 UTC。通过 alphaXiv 分别提取明确带 v1/v2 页眉的原论文文本，逐行 LCS 比较（2867 vs 2856行，36处差分块）。正文结论段改写、删除LLM写作辅助声明、章节号及分页变化；未见方法、实验表数字或补充实验实质变化。该判断限于提取文本，未逐像素比较图或PDF；维持PROBE、原首次覆盖日期及原实验判断，不重复通知。附录旧节号为v1，v2整体前移一节。 [v2](https://arxiv.org/abs/2612.14590v2)
+
 ## References
 - [v1 原文 §2–4、Tables2/7–9/13、Appendix7/11](https://arxiv.org/html/2612.14590v1)
 - [CLIP-IQA](https://arxiv.org/abs/2207.12396)（AAAI 2023，摘要核对）
