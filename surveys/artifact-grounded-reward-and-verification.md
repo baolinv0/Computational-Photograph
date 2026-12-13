@@ -262,6 +262,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ### H2 增量：验收应决定回退接口而非只输出排序
 MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit，确定性controller掌握提交。评价正确性、搜索发现率、执行可达性仍须分离；同执行器同候选预算下与简单best-of-K比较是必要验证。
 
+### H2 历史补核：质量反馈与跨任务技能更新（2026-12-13）
+[GoLoIR](../papers/arxiv-2612.16716.md) 不是新IQA指标，作为控制应用边界证据：在线局部及整图NR-Q参与路径/融合顺序选优，并用匹配比较的质量增益更新技能。离线/审计：MiO100配对FR、FoundIR/43张RealMixDeg NR，无独立真实标签证明局部保护或跨任务更新可靠性。演化开关同时打开路径搜索（Table7 +0.64dB），不能用同一反馈选择和更新后再宣称学习增量；独立留出、同候选预算、旧任务回归为必要对照。[主专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)。H2交叉连接，不新增Q2指标路线。
+
 ## 完整方案
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
 **在线**：视频/原始prompt → artifact list→score→候选选择或提示修正；可训练生成器，但论文图像/视频推理与训练费用需分别统计。
