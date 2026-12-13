@@ -1,4 +1,6 @@
 # 持续专题综述索引
+> 2026-12-13 历史补核：[AgenticIR 主专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) GoLoIR 全局→局部、技能图及搜索/演化混杂；交叉[选择性恢复](selective-task-aware-restoration.md)、[IQA Map](artifact-grounded-reward-and-verification.md)，不计New。[日更](../archive/PAPER_WATCH_2026-12-13_daily.md)。
+
 
 > 2026-12-12：[IQA Map](artifact-grounded-reward-and-verification.md) 授权反事实审计（ReSwap）；[高分辨率恢复](high-resolution-restoration-generation-editing.md) 同传感器宽图上下文（LOB-SR）；新增稳定问题页 [RAW噪声标定与测试时适配](raw-noise-adaptation-and-calibration.md)（T03/T01/T05/X01，VISTA）。交叉更新Capture Map及多轮保真；[日更](../archive/PAPER_WATCH_2026-12-12_daily.md)。
 
