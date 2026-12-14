@@ -3,6 +3,9 @@
 > Last checked: 2026-09-09；2026-12-06 增量核验 Real-HDRV / S2R-HDR / RawHDRV / MELD 的输入与 GT 边界，未重新核验本页其余历史数字。  
 > Scope: data construction for **SDR→HDR / inverse tone mapping / Video HDR**, with emphasis on the current project: **same-EV, 8-bit compressed SDR video from smart glasses → HDR on phone**.
 
+### 2026-12-14｜多曝光 bracket 条件合成（增量索引）
+[HBS/HFANet](../papers/arxiv-2612.17838.md)：保持共享ISP、帧级曝光/运动、局部遮挡之间条件关系；与S2R-HDR渲染+适配互补，目标是参考时刻线性HDR而非显示TM。原始/独立/条件采样45.03/45.26/45.41 μ-law PSNR（Kalantari表5）；单独联合依赖增益0.15dB。主综述见[成像训练数据](../surveys/imaging-training-data-synthesis.md)，非新采集策略。
+
 ## 目录
 
 - [1. 总览：HDR 数据一般分哪几类](#overview)
