@@ -158,6 +158,9 @@ CodedHDR的短曝光像素确实增加高光测量；饱和likelihood只给下�
 
 事件 HDR：LDR reference + event stream → 对齐/时间约束 → HDR N frame 生成 → Scale/absolute luminance、时序一致性、运动/饱和区真实性和完整延迟。
 
+## 2026-12-14｜低维 LUT 的交互能力与真实 CPU 成本
+[DILUT](../papers/arxiv-2612.17971.md)（GO-E，X01/T03）将差值作为额外一维索引：相比 TinyLUT/ShiftLUT 的分离表，增加同层交互；相比二维表减少容量。不能外推任意2D/3D映射。在线查表→halving adder tree；离线训练+灵敏度裁剪，存储与运行展开内存分开。表1 S23 Ultra CPU、320×180 ×4 bicubic，五基准Y-PSNR：ShiftLUT-L 119KB/72ms四核/28.19dB，DILUT-S5 49.9KB/65.7ms/28.35dB；S0 比ShiftLUT-S质量高但稍慢。表4差值项独立增益0.07–0.15dB。旧判断“表维数与表达能力/内存权衡”→增加中间路线“显式交互坐标+低维表”；真实RAW、全分辨率、能耗和热稳定未验，不替代已有ISP。前序 [ShiftLUT](https://arxiv.org/abs/2603.00906)、[TinyLUT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/9b01c4a7d3fc49875dad3c13848bcd9e-Abstract-Conference.html)。
+
 ## 判断
 
 即使网络 GFLOPs 很低，也必须实机测 GPU 端到端性能；即使 HDR 生成很逼真，单参考与事件物理信息不足时也不能断言真实细节恢复。HIVE-Diff 是 sensor-aware HDR video 的 **PROBE**，Mobile AI 报告是部署技术成熟度 **GO-E**；CoGenRec属于CVS专用物理新观测+生成恢复的 **GO-E（研究/硬件条件）**，不是手机部署确认。
