@@ -4,6 +4,9 @@
 
 目录：[问题边界](#问题边界) · [竞争路线](#竞争路线) · [证据与裁决](#证据与裁决) · [在线与离线方案](#在线与离线方案) · [回溯与缺口](#回溯与缺口)
 
+### 2026-12-14｜显式可复用对象状态（PhotoPeel 历史回填）
+[PhotoPeel](../papers/arxiv-2612.11925.md)（12-07 v1，12-10已覆盖，非新提醒）与像素级跨轮保持/原图回退路线互补：RGB VAE分别编码对象RGB及alpha、联合生成RGBA和干净背景，另设融合adapter。Table3合成218场景BG PSNR29.00 vs RevealLayer24.03；Table5遮挡区mIoU .204→.734。首次分层误差、隐藏内容生成和融合改动会传播，不能由单次分解指标推出长期编辑保真。调节型修图无需移物时，锁定原图+确定性调节层是强基线；尚无多轮/手机证据。[场景合成](object-scene-composition-and-relighting.md) 是独立融合问题。
+
 ## 问题边界
 
 同一照片连续多次文本编辑时，输出被反复作为下一轮输入。需要同时测：当轮意图是否满足、保护区域是否变动、文字/人脸/几何是否失真、每轮累计误差和完整成本。本专题关心**模型执行过程的多轮稳定性**，不是 Agent 自动选动作的正确率；与 [CameraPaper AgenticIR 综述](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 的 control/judge/rollback 属互补，保留该 canonical survey 不复制正文。
