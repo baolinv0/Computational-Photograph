@@ -69,6 +69,9 @@
 离线：预训练恢复器→难样本→随机内部动作候选→GT保真/质量与VLM专家、任务信号奖励→GRPO。在线：LQ→确定性调制→RGB，不在线调用VLM。最小判别固定backbone、难样本、预算、候选与奖励，对照监督GDM、reward distill、GRPO，独立真实测试；训练成本不等于推理成本。不自动更换当前手机执行器。IQA Map H2 [训练反馈](artifact-grounded-reward-and-verification.md)。
 原文 [v3](https://arxiv.org/html/2512.00814v3) / [v4](https://arxiv.org/html/2512.00814v4)；选段差分非独立复现。
 
+## 2026-12-14｜盲恢复的“存在”与“授权去除”分离
+[Blind One-to-Any](../papers/arxiv-2612.17964.md)（T03/T06/T05/T04，GO-E）对比 OneRestore/CURE 组合可控路线：RGB+K-bit目标请求→浅层特征固定正交块投影及请求门控→单次前向；训练全部子集的部分恢复GT和对齐损失。未授权退化应保留、缺失退化请求应近似no-op。表1三任务IER（1dB）0.848 vs no-exposure 0.383，1/2/3重退化0.983/0.900/0.724；附录五任务 partial 0.401，扩展困难。表2 CCDD11 remove-all30.99 vs CURE28.28，但 low+haze只dehaze33.21 vs35.50；空请求49.99 vs57.05，不是逐像素恒等。旧判断“盲路由识别退化再选择恢复”→增加显式授权空间；无需外部Agent搜索/评价，真实多退化待测。不把正交表征解释成物理独立。最小对照固定输入与预算交换请求bit，测目标恢复、非授权变化、空请求和不存在退化。交叉 [选择性恢复](selective-task-aware-restoration.md) 与 [IQA Map](artifact-grounded-reward-and-verification.md)。
+
 ## 完整方案
 
 **离线（层级MoE）**：真实退化/标注可信 GT + 合成单/复合退化及独立 held-out compositions → 学习 degradation representations 和 hierarchy → train shared trunk+experts → train granularity uncertainty/local routing → 外场 OOD 验证、成本曲线和 specialist 比较。
