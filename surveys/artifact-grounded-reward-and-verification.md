@@ -239,6 +239,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 
 [TrustUIQA 水下增强 NR-IQA 审计](low-light-iqa-and-gt-validity.md#2026-11-17trustuiqa跨来源主观偏好与评价器的可刷分性new) 在已知编辑正确性的 [EditJudge-Bench](../papers/arxiv-2611.12524.md) 之外补充 **同场景人类 winner 的跨来源一致性与 metric hacking**。它表明：可控编辑指令是否达成、用户偏好哪张、候选纹理是否真实，是三种不同验收合同。73 个 metric 配置在五个人类参照中的最佳 worst-source κ 0.23，为水下域作者证据，非通用图像真理。新结果落在 T04 的**测量误差与奖励优化风险**路线，不意味着应直接换用一个新评委，也不影响执行器可达性。旧视频 artifact-as-rubric 路线和其成本判断不变。
 
+### 2026-12-14｜Q3/H1：选择性恢复的请求反事实审计（交叉）
+[Blind One-to-Any](../papers/arxiv-2612.17964.md) 的 IER 是执行器受控审计而非泛用IQ A/独立Reward。信息依据：源图与请求bit；离线合成部分恢复GT（FR）和存在/缺失/空请求条件；输出聚合请求遵循率及PSNR。三任务1dB IER0.848（no-exposure0.383），五任务partial0.401；空请求并非严格无改动。用于验证授权目标/保持非目标，不证明候选选择收益。主路线见[统一恢复](universal-restoration-degradation-routing.md)。
+
 ## H2 评价使用与候选控制
 何时判断、是否继续生成、是否接受输出？这是评价信号的使用层，不等于评价本身。
 
