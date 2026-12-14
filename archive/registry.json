@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-13",
+  "updated_on": "2026-12-14",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.",
@@ -12653,6 +12653,226 @@
         "alphaxiv_folder": "Agent",
         "surveys": "verified_readback"
       }
+    },
+    {
+      "id": "arxiv-2612.17971",
+      "title": "DILUT: Difference-Indexed Look-Up Tables for Efficient Image Restoration",
+      "authors": "Jongwon Ko; Jinook Lee; Moon Gi Kang",
+      "aliases": [
+        "DILUT"
+      ],
+      "kind": "paper",
+      "topic": "ISP",
+      "main_theme": "X01",
+      "secondary_themes": [
+        "T03"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://www.alphaxiv.org/abs/2612.17971",
+      "earliest_public_verified": "2026-12-14",
+      "earliest_source": "alphaXiv public index and original full text accessible Dec14; index Published Dec11; earlier public accessibility not established",
+      "manuscript_v1_date": "2026-12-11",
+      "arxiv_v1_first_submitted": null,
+      "source_version": "v1 manuscript; latest official version not independently confirmed",
+      "first_covered": "2026-12-14",
+      "checked_on": "2026-12-14",
+      "verification_scope": "selected_original_sections_and_tables_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.17971.md",
+      "decision_key": "lut-interaction-vs-device-cost",
+      "decision_boundary": "Small RGB bicubic CPU; no real RAW, full-res or thermal evidence",
+      "events": [
+        {
+          "type": "new_public_index_fulltext",
+          "date": "2026-12-14",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-14_daily.md",
+          "note": "First observed public index and accessible manuscript; official arXiv submission/version pending."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "6ae8e480579a87d7d46fca76d062cc7d12b4ded0",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "surveys": "verified_readback"
+      }
+    },
+    {
+      "id": "arxiv-2612.17838",
+      "title": "Robust Multi-Exposure HDR Reconstruction via Hierarchical Bracket Synthesis and Feature Adaptation",
+      "authors": "Xiyuan Yuan; Wanjie Sun",
+      "aliases": [
+        "HBS/HFANet"
+      ],
+      "kind": "paper",
+      "topic": "HDR",
+      "main_theme": "T05",
+      "secondary_themes": [
+        "T01",
+        "T03",
+        "X01"
+      ],
+      "system_roles": [
+        "data",
+        "training",
+        "execution"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Supporting evidence"
+      ],
+      "verdict": "GO-E",
+      "source": "https://www.alphaxiv.org/abs/2612.17838",
+      "earliest_public_verified": "2026-12-14",
+      "earliest_source": "alphaXiv public index and original full text accessible Dec14; index Published Dec11; earlier public accessibility not established",
+      "manuscript_v1_date": "2026-12-11",
+      "arxiv_v1_first_submitted": null,
+      "source_version": "v1 manuscript; latest official version not independently confirmed",
+      "first_covered": "2026-12-14",
+      "checked_on": "2026-12-14",
+      "verification_scope": "selected_original_sections_and_tables_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.17838.md",
+      "decision_key": "hdr-bracket-conditional-synthesis-data-vs-network",
+      "decision_boundary": "Conditional-only gain 0.15dB; no actual AE policy or cross-sensor evidence",
+      "events": [
+        {
+          "type": "new_public_index_fulltext",
+          "date": "2026-12-14",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-14_daily.md",
+          "note": "First observed public index and accessible manuscript; official arXiv submission/version pending."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "f7bf9bf2ca69a562c9eeea313d3679a0cdf54064",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "HDR",
+        "surveys": "verified_readback"
+      }
+    },
+    {
+      "id": "arxiv-2612.17964",
+      "title": "Blind One-to-Any Image Restoration via a Degradation-Aligned Feature Frame",
+      "authors": "Jinook Lee; Hong-Goo Kang; Moon Gi Kang",
+      "aliases": [
+        "Blind One-to-Any"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T06",
+        "T05",
+        "T04"
+      ],
+      "system_roles": [
+        "execution",
+        "target",
+        "training",
+        "evaluation"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "source": "https://www.alphaxiv.org/abs/2612.17964",
+      "earliest_public_verified": "2026-12-14",
+      "earliest_source": "alphaXiv public index and original full text accessible Dec14; index Published Dec11; earlier public accessibility not established",
+      "manuscript_v1_date": "2026-12-11",
+      "arxiv_v1_first_submitted": null,
+      "source_version": "v1 manuscript; latest official version not independently confirmed",
+      "first_covered": "2026-12-14",
+      "checked_on": "2026-12-14",
+      "verification_scope": "selected_original_sections_and_tables_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.17964.md",
+      "decision_key": "remove-request-vs-present-degradation-selective-control",
+      "decision_boundary": "Synthetic partial GT; five-task IER drops; not independent judge or exact identity",
+      "events": [
+        {
+          "type": "new_public_index_fulltext",
+          "date": "2026-12-14",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-14_daily.md",
+          "note": "First observed public index and accessible manuscript; official arXiv submission/version pending."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "e1336777802aa344989030a9e01cee5cf27bd660",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "surveys": "verified_readback"
+      }
+    },
+    {
+      "id": "arxiv-2612.11925",
+      "title": "PhotoPeel: Decomposing Photos into Multiple Layers",
+      "authors": "Mridul Khurana; Anirudth Nambirajan; Philippe Bouttefroy",
+      "aliases": [
+        "PhotoPeel"
+      ],
+      "kind": "paper",
+      "topic": "Agent",
+      "main_theme": "T02",
+      "secondary_themes": [
+        "T06",
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "data",
+        "training"
+      ],
+      "map_change": [
+        "Bridge",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "source": "https://www.alphaxiv.org/abs/2612.11925",
+      "earliest_public_verified": "2026-12-07",
+      "earliest_source": "arxiv_v1",
+      "manuscript_v1_date": "2026-12-07",
+      "arxiv_v1_first_submitted": "2026-12-07",
+      "source_version": "v1 manuscript; latest official version not independently confirmed",
+      "first_covered": "2026-12-10",
+      "checked_on": "2026-12-14",
+      "verification_scope": "selected_original_sections_and_tables_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.11925.md",
+      "decision_key": "rgba-editable-state-frozen-rgb-vae",
+      "decision_boundary": "Generated occlusion targets; no long-horizon edit or mobile evidence",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-14",
+          "new_alert": false,
+          "brief": "archive/PAPER_WATCH_2026-12-14_daily.md",
+          "note": "Previously covered; no new alert."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "b2f29828e41bd54bea1300f8ee726a5038aececb",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "surveys": "verified_readback"
+      }
     }
   ],
   "updated_at": "2026-12-11T09:16:33+08:00",
@@ -13335,6 +13555,15 @@
       "new_alert": false,
       "source": "archive/PAPER_WATCH_2026-12-13_daily.md",
       "note": "GoLoIR backfill, DIGS nonmaterial v1/v2 text diff; canonical main AgenticIR survey plus two cross-links and maps read back; alphaXiv Agent membership verified."
+    },
+    {
+      "date": "2026-12-14",
+      "type": "incremental_and_backfill",
+      "id": "paper-watch-2026-12-14",
+      "new_registry_objects": 4,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2026-12-14_daily.md",
+      "note": "Three first-observed public alphaXiv fulltexts; one PhotoPeel backfill. Official arXiv metadata not confirmed; global successful-check watermark not advanced."
     }
   ]
 }
