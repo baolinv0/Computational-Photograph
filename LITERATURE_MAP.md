@@ -8,6 +8,13 @@
 >
 > 本版建立六个长期主题和一个横向约束层，演示三个已归档案例的连接。它不代表所有历史推荐已重新核验或全部接入。公开地图不记录私人项目实验、个人阅读状态和未公开研发信息。
 
+
+### 2026-12-14｜专题增量（公开索引及原文当日核验）
+- X01/T03 [DILUT](papers/arxiv-2612.17971.md)：低维查表增加差值交互，表1真实小尺寸手机CPU收益；不等于全分辨率实时。主：[端侧部署](surveys/mobile-isp-and-event-hdr-efficiency.md)。
+- T05/T01/T03 [HBS/HFANet](papers/arxiv-2612.17838.md)：联合条件合成的独立增益0.15dB；不是AE策略。主：[成像训练数据](surveys/imaging-training-data-synthesis.md)。
+- T03/T06/T04 [Blind One-to-Any](papers/arxiv-2612.17964.md)：存在与授权分离，三任务有效、五任务显著下降。主：[统一恢复](surveys/universal-restoration-degradation-routing.md)，交叉[IQA](surveys/artifact-grounded-reward-and-verification.md)。
+- T02/T06 历史回填 [PhotoPeel](papers/arxiv-2612.11925.md)：显式图层状态，不重复通知；[多轮编辑](surveys/multi-turn-editing-preservation.md)。三篇新线索的v1文稿/索引日期12-11，12-14公开全文核验，官方提交历史未确认。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
