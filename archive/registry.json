@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-14",
+  "updated_on": "2026-12-15",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.",
@@ -12873,6 +12873,117 @@
         "alphaxiv_folder": "Agent",
         "surveys": "verified_readback"
       }
+    },
+    {
+      "id": "arxiv-2612.18891",
+      "title": "MOD-ISP: A Modular, Open, and Differentiable Image Signal Processor",
+      "authors": "Karanpreet Raja; SaiKiran Tedla; Michael S. Brown",
+      "aliases": [
+        "MOD-ISP"
+      ],
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T02",
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "data"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Bridge"
+      ],
+      "verdict": "GO-E",
+      "decision_key": "dng_reference_renderer_as_differentiable_training_infrastructure",
+      "decision_boundary": "Public DNG specification/SDK agreement is not private phone JPEG rendering; no multi-frame or mobile latency; display loss may impair RAW fidelity",
+      "kind": "paper",
+      "source": "https://arxiv.org/abs/2612.18891",
+      "earliest_public_verified": "2026-12-14",
+      "earliest_source": "Official arXiv December 14 announcement listing; v1 submission December 11; earlier public release not exhaustively established",
+      "manuscript_v1_date": "2026-12-11",
+      "arxiv_v1_first_submitted": "2026-12-11 17:35 UTC",
+      "source_version": "v1 checked on official arXiv",
+      "first_covered": "2026-12-15",
+      "checked_on": "2026-12-15",
+      "verification_scope": "selected_original_html_sections_tables_and_metadata_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.18891.md",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-15",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-15_daily.md",
+          "note": "New Dec14 announcement; Dec11 v1 submission; first coverage Dec15."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "6b9cc8aba2a7bdc602da40c5053b02f115d818a0",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "surveys": "verified_readback"
+      }
+    },
+    {
+      "id": "arxiv-2612.18134",
+      "title": "From Critique to Credit: Grounding VLM Feedback for Image Editing",
+      "authors": "Jicai Pan; Yingguo Gao; Bingcan Wang; Jingting Ding; Jinjie Gu",
+      "aliases": [
+        "C2C",
+        "Critique-to-Credit"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T06",
+        "T03"
+      ],
+      "system_roles": [
+        "evaluation",
+        "training",
+        "reward"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Bridge"
+      ],
+      "verdict": "PROBE",
+      "decision_key": "defect-token-attention-negative-credit-redistribution",
+      "decision_boundary": "Attention is not causal localization; small mixed benchmark gains, fixed-strength regressions, no dense GT or human audit",
+      "kind": "paper",
+      "source": "https://arxiv.org/abs/2612.18134",
+      "earliest_public_verified": "2026-12-14",
+      "earliest_source": "Official arXiv December 14 announcement listing; v1 submission December 11; earlier public release not exhaustively established",
+      "manuscript_v1_date": "2026-12-11",
+      "arxiv_v1_first_submitted": "2026-12-11 08:15 UTC",
+      "source_version": "v1 checked on official arXiv",
+      "first_covered": "2026-12-15",
+      "checked_on": "2026-12-15",
+      "verification_scope": "selected_original_html_sections_tables_and_metadata_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.18134.md",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-15",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-15_daily.md",
+          "note": "New Dec14 announcement; Dec11 v1 submission; first coverage Dec15."
+        }
+      ],
+      "sync": {
+        "github": "verified_written",
+        "github_content_commit": "94e1ac8eb3d7f89ea2f74daca7747517453879a3",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "surveys": "verified_readback"
+      }
     }
   ],
   "updated_at": "2026-12-11T09:16:33+08:00",
@@ -13564,6 +13675,15 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2026-12-14_daily.md",
       "note": "Three first-observed public alphaXiv fulltexts; one PhotoPeel backfill. Official arXiv metadata not confirmed; global successful-check watermark not advanced."
+    },
+    {
+      "date": "2026-12-15",
+      "type": "incremental",
+      "id": "paper-watch-2026-12-15",
+      "new_registry_objects": 2,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2026-12-15_daily.md",
+      "note": "Two verified canonical cards, two main surveys and one cross-linked data survey, map/index and alphaXiv readback. Partial discovery; no global successful-check watermark advance."
     }
   ]
 }
