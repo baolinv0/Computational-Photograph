@@ -15,6 +15,11 @@
 - T03/T06/T04 [Blind One-to-Any](papers/arxiv-2612.17964.md)：存在与授权分离，三任务有效、五任务显著下降。主：[统一恢复](surveys/universal-restoration-degradation-routing.md)，交叉[IQA](surveys/artifact-grounded-reward-and-verification.md)。
 - T02/T06 历史回填 [PhotoPeel](papers/arxiv-2612.11925.md)：显式图层状态，不重复通知；[多轮编辑](surveys/multi-turn-editing-preservation.md)。三篇新线索的v1文稿/索引日期12-11，12-14公开全文核验，官方提交历史未确认。
 
+### 2026-12-15｜Topic Update
+- T01/T02/T03/T05/X01 [MOD-ISP](papers/arxiv-2612.18891.md) GO-E：DNG规范基线与可微模块化渲染，SDK一致不等于私有JPEG；[场景条件ISP](surveys/scene-conditioned-neural-isp.md)主，交叉[训练数据](surveys/imaging-training-data-synthesis.md)。已知规范与未知渲染残差分别建模。
+- T04/H2/T06 [C2C](papers/arxiv-2612.18134.md) PROBE：利用缺陷token attention给负优势空间校正；收益小且固定权重/跨语言有负例，非因果定位。[IQA Map](surveys/artifact-grounded-reward-and-verification.md)。
+- 两篇arXiv v1首传12-11，12-14官方公告，12-15首次覆盖；不等于独立复现。[当日审计](archive/PAPER_WATCH_2026-12-15_daily.md)。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
