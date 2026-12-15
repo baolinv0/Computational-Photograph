@@ -1,4 +1,6 @@
 # 持续专题综述索引
+
+> 2026-12-15：[场景条件ISP](scene-conditioned-neural-isp.md) MOD-ISP规范渲染与学习残差，交叉[数据合成](imaging-training-data-synthesis.md)在线metadata；[IQA Map](artifact-grounded-reward-and-verification.md) H2增加C2C缺陷attention及负优势空间归因边界。[本轮](../archive/PAPER_WATCH_2026-12-15_daily.md)。
 > 2026-12-13 历史补核：[AgenticIR 主专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) GoLoIR 全局→局部、技能图及搜索/演化混杂；交叉[选择性恢复](selective-task-aware-restoration.md)、[IQA Map](artifact-grounded-reward-and-verification.md)，不计New。[日更](../archive/PAPER_WATCH_2026-12-13_daily.md)。
 
 
