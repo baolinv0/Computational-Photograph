@@ -32,6 +32,7 @@
 | CloserFace RCD | Q2；连接Q1 | FR：校准HQ及共享mask | 梯度与区域统计 | Benchmark/专项诊断 |
 | Observer Model | Q2 | 参考三元组 | 概率式感知距离 | 感知比较 |
 | ArtiVidRM | Q2 | 视频候选；具体条件依协议 | 结构化伪影rubric | Reward |
+| C2C | H2/Q3/Q2/H1；训练credit | 源图、指令、候选、judge内部attention；无密集定位GT，离线benchmark/Gemini反序评审 | defect token跨图attention热图、负优势零均值校正 | 局部RL训练反馈，非独立IQA/因果定位 |
 | ReSwap | Q3/H1/H2；授权保真审计 | 源图、候选、请求；离线 A/B/AB 请求交换与独立人类排序 | 位置约束、逐变化授权判定与区域外像素差异；标量/逐项 | 反事实审计；非通用保真或候选收益证明 |
 | EditJudge-Bench | Q3 | 源图、指令、候选；离线反事实GT | 事实审计 | Benchmark |
 | PreserveReward | Q3/Q1 | 源图、指令、候选 | 双视野教师蒸馏 | Reward |
@@ -268,6 +269,17 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 ### H2 历史补核：质量反馈与跨任务技能更新（2026-12-13）
 [GoLoIR](../papers/arxiv-2612.16716.md) 不是新IQA指标，作为控制应用边界证据：在线局部及整图NR-Q参与路径/融合顺序选优，并用匹配比较的质量增益更新技能。离线/审计：MiO100配对FR、FoundIR/43张RealMixDeg NR，无独立真实标签证明局部保护或跨任务更新可靠性。演化开关同时打开路径搜索（Table7 +0.64dB），不能用同一反馈选择和更新后再宣称学习增量；独立留出、同候选预算、旧任务回归为必要对照。[主专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)。H2交叉连接，不新增Q2指标路线。
 
+### H2｜缺陷空间证据如何进入训练更新（2026-12-15）
+[Critique-to-Credit](../papers/arxiv-2612.18134.md) 连接Q3/Q2与H1：评价器指出局部问题，执行器仍需决定哪些latent位置承担训练惩罚。与SpatialReward（显式空间推理/全局评分）、SpatialFlow-GRPO（区域监督、区域advantage）、RC-GRPO（区域探索）是有原文引用的竞争/互补机制，不是首次空间credit。C2C通过源图+候选+指令的缺陷描述token attention热图、只对负优势样本做零均值校正，保留全局目标，省去密集标签/外部定位器。
+| 路线 | 空间依据 | 输出/作用 | 成立条件 |
+|---|---|---|---|
+| SpatialReward | 预测目标框及源输出比较 | 图像级reward | 授权/定位正确 |
+| SpatialFlow-GRPO | 有监督区域评价 | 区域advantage→latent | 区域标签与作用对应 |
+| RC-GRPO | 编辑mask与区域噪声 | 限制探索 | 目标区域可预定义 |
+| C2C | 缺陷token对两张图attention | patch负credit | 注意力确实定位缺陷；空间credit与动作因果相关性待验 |
+作者表1同骨干Flow-GRPO→C2C ImgEdit FLUX 4.01→4.05、Qwen4.37→4.38；表2中文两骨干均下降，Qwen EN也下降；表3固定ρ0/0.25/0.5/1为4.37/4.33/4.35/4.28，后40%启用0.5为4.38；反序Gemini pairwise多数平局（66.2–76.9%）。不是人评。**旧→新**：空间定位可能提供低标注训练信号，但更强局部惩罚可能恶化整体编辑；须独立审计定位、授权、训练收益。注意力不等于因果归因，未有密集定位GT及同预算随机/显式框/oracle对比。PROBE，不替换judge或现有Agent。在线候选选择与训练credit不同；部署时不需要训练judge。最小判别：固定候选、评分与预算，比随机热图、框、attention和人工oracle，分别测定位正确率、独立人评及训练结果。训练额外成本待核验。
+- [SpatialReward](https://arxiv.org/abs/2602.07458) · [SpatialFlow-GRPO](https://arxiv.org/abs/2606.26872) · [RC-GRPO-Editing](https://arxiv.org/abs/2604.09386) · [C2C v1](https://arxiv.org/html/2612.18134v1)
+
 ## 完整方案
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
 **在线**：视频/原始prompt → artifact list→score→候选选择或提示修正；可训练生成器，但论文图像/视频推理与训练费用需分别统计。
@@ -293,6 +305,7 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 每轮 Paper Watch 遇到与评价、Reward、GT有效性、偏好、任务效用或候选控制直接相关的合格新论文/实质更新/反证，先读取本Map及相关canonical survey，再按Q1–Q5/H1–H2定位；注明主目标和交叉链接、推理信息与离线监督、机制、输出粒度、用途、证据与边界。更新对应类别的竞争路线、比较表、判断、系统接口或反例，不按日期追加论文堆；仅支持旧判断则追加证据并注明条件。保留唯一canonical card/主survey，跨主题链接，不将全部图像论文强塞进Map。新机制确实无法归类时先说明分类缺口。遵循ARCHIVE_PROTOCOL与Paper Watch v3.2，使用当前SHA写入后读回；失败记pending，不改变原通知门槛或全主题覆盖。
 
 ### 变更记录
+- 2026-12-15：H2加入C2C空间负credit与固定权重反证；属性索引加入信息依据与无密集GT边界。
 - 2026-12-10：Q1/H1新增校准光谱渲染与强WB基线反例，补属性索引和离线真值/在线信息区分。
 - 2026-12-06：HDR历史调研补齐Q1/Q2/Q4/Q5及H1/H2接口；推理信息与离线真值分列，显示条件主survey保留技术综合，非新增论文通知。
 - 2026-12-06：PercepT 已有卡片正文补核，Q5/H1/H2 与属性索引补入；保留PROBE，非新通知。
