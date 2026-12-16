@@ -201,3 +201,5 @@
 | X01 效率与部署 | [高效生成恢复](efficient-generative-restoration.md) · [移动ISP与端侧效率](mobile-isp-and-event-hdr-efficiency.md) · [扩散缓存预测](diffusion-inference-caching-forecasting.md) |
 跨主题连接以具体论文贡献为准；本表是导航归组而非排他分类。未在表中列出的专题仍由动态索引纳入。维护要求见 [执行协议](../archive/PAPER_WATCH_V3.md)。此次只整理入口与规则，不声称重新核验历史文献。
 
+
+- [高效生成式图像恢复](efficient-generative-restoration.md)：FADIR（T03/X01，推理期双误差控制与保真—感知工作点）。
