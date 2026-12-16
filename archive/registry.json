@@ -13015,7 +13015,7 @@
       "arxiv_v1_first_submitted": "2026-12-12 02:21 UTC",
       "first_covered": "2026-12-16",
       "checked_on": "2026-12-16",
-      "verification_scope": "official_arxiv_html_v1_methods_tables_1_to_5_10_to_12_and_appendix_D_E_checked",
+      "verification_scope": "official_arxiv_html_v1_methods_tables_1_to_5_10_to_12_and_appendix_D_E_checked; github_and_alphaxiv_readback_verified",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.19565.md",
       "decision_key": "separate_diffusion_estimation_and_sampling_noise_errors_for_inference_time_fidelity_perception_control",
@@ -13030,8 +13030,11 @@
         }
       ],
       "sync": {
-        "github": "pending_readback",
-        "alphaxiv": "pending"
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "surveys": "verified_readback",
+        "map": "verified_readback"
       }
     }
   ],
