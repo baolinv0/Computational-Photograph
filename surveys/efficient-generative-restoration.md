@@ -209,3 +209,14 @@ Table 4（作者结果）Merge-HAZE PSNR base 11.94 → LoRA 20.61 → decoder a
 
 Table5 RealSR full25.94dB；去内部检索22.33、raw latent替代残差23.17、latent regression替代HPR21.74。最后一项同时改变回归空间与频段，不能归因到高频一项。作者33人×20+20案例人评支持但规模有限。一步训练 backbone forward不等于总成本，仍有冻结VAE、近邻、双解码和特征损失。**旧→新**：除教师、全局特征矩外，加入图内局部样本构造路线；不变：恢复真实性必须由配对与独立事实检验支持，不能由分布分数代替。离线 LQ/HQ/student→残差匹配→detach drift→HF/L1/LPIPS；在线 LQ→单次网络→RGB；无Agent。最小实验固定模型/训练预算，普通高频损失 vs 局部 drift，分重复纹理与独特结构。待验证同预算训练成本、原生4K和手机运行。原文 https://arxiv.org/html/2611.40957v1 ；Drifting https://arxiv.org/abs/2602.04770 。FDIR本轮仅复用原卡作为追索线索，未重读全文。
 
+
+
+## 2026-12-16｜FADIR：把扩散恢复的保真—感知取舍拆成两个可控误差源
+
+[ FADIR / Fidelity-Aware Diffusion for All-in-One Image Restoration ](../papers/arxiv-2612.19565.md)（2026-12-12 v1；GO-E；T03主，T05/X01连接；New route + Boundary refinement）将问题从“回归还是扩散”细化为：扩散反向轨迹中的估计误差与采样随机误差能否分别控制。其路线是冻结回归恢复器提供global/local参考上下文，扩散score网络同时保留原始LQ输入，再用小权重trajectory anchoring约束每步预测；推理噪声尺度gamma则调节随机性。
+
+作者五任务报告deterministic平均31.12 dB PSNR / 0.924 SSIM，stochastic平均LPIPS 0.059；这是不同工作点，不是同一输出同时达到。gamma扫描呈现PSNR下降、LPIPS改善；去掉上下文的消融损失约0.90 dB。H100 512²、batch1计时100 NFE 1.92s，5 NFE约0.149s，仍非一步或移动端证据。paired training是明确边界；LPIPS不能替代内容真实性审计。
+
+**关系与判断**：与IR-SDE为直接采样框架承接；与DA-CLIP/DiffRes是LQ条件扩散对照；与DiffBIR共享回归先验条件化思想，但FADIR仍把原始退化输入保留给扩散过程，避免将回归结果变成唯一信息通道。旧判断“保真/感知常由训练目标固定取舍”→新增“可在单模型推理时通过gamma/rho调节工作点”；不变的是生成自由度仍需源图证据约束，且推理成本/配对GT/真实性验证不能省略。
+
+**系统方案**：离线 paired LQ/GT→训练回归参考器→冻结→训练LQ+global/local context条件扩散；在线 LQ→回归参考→上下文→扩散采样（gamma/rho）→输出→独立保真审计。Agent不是必要组件。保留为桌面恢复研究路线，不替换端侧确定性基线；当前地图不支持其直接迁移至RAW/ISP。
