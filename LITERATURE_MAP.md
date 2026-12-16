@@ -20,6 +20,10 @@
 - T04/H2/T06 [C2C](papers/arxiv-2612.18134.md) PROBE：利用缺陷token attention给负优势空间校正；收益小且固定权重/跨语言有负例，非因果定位。[IQA Map](surveys/artifact-grounded-reward-and-verification.md)。
 - 两篇arXiv v1首传12-11，12-14官方公告，12-15首次覆盖；不等于独立复现。[当日审计](archive/PAPER_WATCH_2026-12-15_daily.md)。
 
+
+### 2026-12-16｜T03：扩散恢复的双误差控制与推理期保真—感知旋钮
+[FADIR](papers/arxiv-2612.19565.md)（2026-12-12 v1，GO-E）把反向采样误差拆成score估计项与随机噪声项：回归参考的global/local上下文及trajectory anchoring约束前者，采样噪声尺度gamma控制后者。五任务作者结果显示同一模型可切换PSNR/LPIPS工作点；100 NFE H100计时1.92s，5 NFE约0.149s，仍非一步/手机部署。地图变化：T03 New route + Boundary refinement；连接X01成本、T05 paired监督。保留“感知改善不等于真实细节恢复”边界，不迁移为RAW/ISP证据。主survey：[高效生成式恢复](surveys/efficient-generative-restoration.md)。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
