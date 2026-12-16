@@ -54,4 +54,4 @@
 - Original v1: https://arxiv.org/abs/2612.19565
 - HTML: https://arxiv.org/html/2612.19565v1
 - Code: https://github.com/pithreeone/FADIR
-- IR-SDE: https://arxiv.org/abs/2203.146堂
+- IR-SDE: https://arxiv.org/abs/2301.11699
