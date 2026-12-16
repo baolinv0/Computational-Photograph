@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-15",
+  "updated_on": "2026-12-16",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.",
@@ -12984,9 +12984,58 @@
         "alphaxiv_folder": "IQA",
         "surveys": "verified_readback"
       }
+    },
+    {
+      "id": "arxiv-2612.19565",
+      "title": "Fidelity-Aware Diffusion for All-in-One Image Restoration",
+      "authors": "Yan-Ting Chen; Yu-Syuan Xu; Hao-Wei Chen; Hsien-Kai Kuo; Chun-Yi Lee",
+      "aliases": [
+        "FADIR"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "restoration executor",
+        "training",
+        "inference-time control"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.19565",
+      "earliest_public_verified": "2026-12-12",
+      "earliest_source": "arXiv v1; earlier public channels not exhaustively checked",
+      "source_version": "v1",
+      "arxiv_v1_first_submitted": "2026-12-12 02:21 UTC",
+      "first_covered": "2026-12-16",
+      "checked_on": "2026-12-16",
+      "verification_scope": "official_arxiv_html_v1_methods_tables_1_to_5_10_to_12_and_appendix_D_E_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.19565.md",
+      "decision_key": "separate_diffusion_estimation_and_sampling_noise_errors_for_inference_time_fidelity_perception_control",
+      "decision_boundary": "Five standard paired restoration tasks; H100 512x512 only; paired training; no mobile/RAW/cross-camera or independent fidelity audit",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-16",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-16_daily.md",
+          "note": "arXiv v1 first submitted Dec12; recovered after partial Dec14-15 checks; official HTML methods, tables and limitations checked."
+        }
+      ],
+      "sync": {
+        "github": "pending_readback",
+        "alphaxiv": "pending"
+      }
     }
   ],
-  "updated_at": "2026-12-11T09:16:33+08:00",
+  "updated_at": "2026-12-16",
   "records": [
     {
       "id": "arxiv-2611.24805",
@@ -13684,6 +13733,15 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2026-12-15_daily.md",
       "note": "Two verified canonical cards, two main surveys and one cross-linked data survey, map/index and alphaXiv readback. Partial discovery; no global successful-check watermark advance."
+    },
+    {
+      "date": "2026-12-16",
+      "type": "incremental",
+      "id": "paper-watch-2026-12-16",
+      "new_registry_objects": 1,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2026-12-16_daily.md",
+      "note": "FADIR arXiv v1 Dec12; official HTML method/tables/limitations checked; T03 living survey and map updated. AGPOSR Dec8 historical backlog, not new since last full successful check; MOD-ISP already covered Dec15. Global coverage remains partial."
     }
   ]
 }
