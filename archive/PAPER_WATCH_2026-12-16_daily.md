@@ -22,4 +22,4 @@
 ## Archive and sync
 - FADIR canonical card created: papers/arxiv-2612.19565.md.
 - Updated: surveys/efficient-generative-restoration.md; LITERATURE_MAP.md; surveys/README.md; archive/registry.json.
-- GitHub write responses recorded below; exact readback and alphaXiv membership still required before marking synced.
+- GitHub write responses recorded below; Exact readback complete: card, survey, map, index, registry and log confirmed; alphaXiv Restoration membership confirmed.
