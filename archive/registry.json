@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-16",
+  "updated_on": "2026-12-17",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -13035,6 +13035,60 @@
         "alphaxiv_folder": "Restoration",
         "surveys": "verified_readback",
         "map": "verified_readback"
+      }
+    },
+    {
+      "id": "arxiv-2608.16793",
+      "title": "PixRestore: Unified Image Restoration via Pixel Diffusion Transformer",
+      "authors": "Lingchen Sun; Rongyuan Wu; Xiangtao Kong; Jixin Zhao; Qiaosi Yi; Yujing Sun; Shuaizheng Liu; Zhengqiang Zhang; Lei Zhang",
+      "aliases": [
+        "PixRestore"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T05",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "data",
+        "evaluation",
+        "deployment"
+      ],
+      "source": "https://arxiv.org/abs/2608.16793v2",
+      "earliest_public_verified": "2026-08-17",
+      "earliest_source": "arxiv_v1",
+      "arxiv_v1_first_submitted": "2026-08-17",
+      "first_covered": "2026-12-17",
+      "checked_on": "2026-12-17",
+      "source_version": "v2",
+      "verification_scope": "v2_full_html_selected_methods_experiments_tables_and_appendix",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2608.16793.md",
+      "canonical_survey": "surveys/universal-restoration-degradation-routing.md",
+      "decision_key": "pixel_space_unified_restoration_dino_reliability_router_one_step_flow",
+      "decision_boundary": "Author-reported multi-task and no-GT real-world evidence; A800 512px timing only; no independent reproduction, RAW camera or mobile deployment evidence.",
+      "verdict": "GO-E",
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "events": [
+        {
+          "type": "material_update",
+          "date": "2026-12-17",
+          "new_alert": true,
+          "brief": "2026-12-17",
+          "note": "v2 first read in this run; v1 already used as prior-art anchor. v2 adds/updates full experiments, real-world benchmark, ablations and one-step evidence; arXiv v2 submitted 2026-12-15."
+        }
+      ],
+      "sync": {
+        "github": "pending_alphaxiv",
+        "alphaxiv": "pending"
       }
     }
   ],
