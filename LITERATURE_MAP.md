@@ -24,6 +24,9 @@
 ### 2026-12-16｜T03：扩散恢复的双误差控制与推理期保真—感知旋钮
 [FADIR](papers/arxiv-2612.19565.md)（2026-12-12 v1，GO-E）把反向采样误差拆成score估计项与随机噪声项：回归参考的global/local上下文及trajectory anchoring约束前者，采样噪声尺度gamma控制后者。五任务作者结果显示同一模型可切换PSNR/LPIPS工作点；100 NFE H100计时1.92s，5 NFE约0.149s，仍非一步/手机部署。地图变化：T03 New route + Boundary refinement；连接X01成本、T05 paired监督。保留“感知改善不等于真实细节恢复”边界，不迁移为RAW/ISP证据。主survey：[高效生成式恢复](surveys/efficient-generative-restoration.md)。
 
+### 2026-12-17｜T03/X01：PixRestore v2 单步像素域统一恢复（Update）
+[PixRestore](papers/arxiv-2608.16793.md)（v1首传2026-08-17，v2 2026-12-15）GO-E / Engineering maturity + Boundary refinement：pixel-space flow matching、DINO层可靠性路由与单步微调，作者报告约53.70M总参数、A800 512² batch-1约44ms；2.83M训练图、八类任务。它将像素域恢复与多步推理成本解绑，但真实无GT集的NR分数不证明事实保真，手机/4K端到端部署未证。T03主：[统一恢复](surveys/universal-restoration-degradation-routing.md)，连接[高分辨率恢复](surveys/high-resolution-restoration-generation-editing.md)及X01。不是RAW/ISP实测，不改变现有采集/TM方案。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
