@@ -13082,13 +13082,15 @@
           "type": "material_update",
           "date": "2026-12-17",
           "new_alert": true,
-          "brief": "2026-12-17",
+          "brief": "archive/PAPER_WATCH_2026-12-17_daily.md",
           "note": "v2 first read in this run; v1 already used as prior-art anchor. v2 adds/updates full experiments, real-world benchmark, ablations and one-step evidence; arXiv v2 submitted 2026-12-15."
         }
       ],
       "sync": {
-        "github": "pending_alphaxiv",
-        "alphaxiv": "pending"
+        "github": "verified_written",
+        "github_content_commit": "6addb4303a03d78d0f94b199d5f5b8d6de92d035",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration"
       }
     }
   ],
