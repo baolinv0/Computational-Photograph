@@ -91,3 +91,8 @@
 - [UniRestorer++ 2026 原文](https://arxiv.org/html/2611.06042v1)
 - [ICLR 2026 原始前作](https://proceedings.iclr.cc/paper_files/paper/2026/hash/04fb0ea2010694af12735724a601a3b4-Abstract-Conference.html)
 - [UniRestorer++ canonical card](../papers/arxiv-2611.06042.md)
+
+
+## 2026-12-17｜PixRestore v2：恢复原生像素扩散的单步工程化
+
+[PixRestore](../papers/arxiv-2608.16793.md)（arXiv v1 2026-08-17，v2 2026-12-15；GO-E，Engineering maturity + Boundary refinement）将统一恢复从T2I latent适配路线拉回恢复原生pixel-space：patchified RGB flow matching + 冻结DINO多层条件 + LQ-only adaptive router，训练期LQ/HQ层相似度构造可靠性q/r监督，最后DINO特征对抗微调为单步生成。v2原文报告2.83M训练图、8任务；约53.70M总参数，A800 batch-1 512²约44ms。单步微调相对多步模型PSNR 28.07→28.49、LPIPS .1202→.1120、MUSIQ 53.34→55.52；相同350k迭代下flow预训练+单步相对直接回归PSNR 27.00→28.49。作者还提供600张无GT真实图，但其NR指标不构成真实保真证明。与PromptIR/DINO-IR回归、DiffUIR恢复原生扩散、FoundIR-v2/Flux-IR latent适配是竞争路线；与ScaleSR的无VAE像素DiT是共同方向而非推断继承。旧判断“像素空间保留细节但扩散成本高”→新增单步蒸馏的作者证据，仍须保留真实GT、手机/4K完整成本缺口。在线不含HQ分支；离线HQ只构造可靠性目标。主卡已建立，未独立复现。
