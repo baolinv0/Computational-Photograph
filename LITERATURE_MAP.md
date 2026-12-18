@@ -41,6 +41,12 @@
 [OmniSpec-World](papers/arxiv-2612.24587.md) 将传感器故障与持久场景状态分离，但2.54B参数且无移动E2E；[Lorikeet](papers/arxiv-2612.26249.md) 把双鱼眼原生输入、ERP摄影、感知与编辑统一为13任务模型，代码/数据仍待公开。两者均为 PROBE：迁移状态/输入边界，不移植整套大模型。
 
 
+### 2026-12-18｜独立日更：预算分配与局部执行（不重复 W51 周报）
+- X01/T03 [AKQ+UWE](papers/arxiv-2612.26217.md)：固定ShiftLUT，非均匀节点+访问分布压缩磁盘，Table2 107.52→33.38 KiB；真机并未变快。主[端侧部署](surveys/mobile-isp-and-event-hdr-efficiency.md)。GO-E / Engineering maturity + Boundary refinement。
+- T03/X01/T04 [DMRD](papers/arxiv-2612.25817.md)：需求区域token密度与跨尺度融合；Foveated前序贡献大，OCR提升不能证明真实文字恢复。主[文字事实保真](surveys/scene-text-faithfulness-and-reasoning.md)。GO-E / Bridge + Boundary refinement。
+- T06/T02/T04/X01 [MIRAGE v2](papers/arxiv-2604.05180.md)：v1机制已有，v2真实图与人审新增，目标隔离与全图伪影分账；主[多轮编辑](surveys/multi-turn-editing-preservation.md)、交叉[IQA Map](surveys/artifact-grounded-reward-and-verification.md)和[多参考](surveys/multi-reference-executable-scene-control.md)。GO-E / material_update。
+- 判断：分配资源和分离执行可以改善局部任务；必须审计稀有输入、全局质量及完整开销。不修改Capture Map/私有方案。详见[本轮](archive/PAPER_WATCH_2026-12-18_daily.md)。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
