@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-17",
+  "updated_on": "2026-12-18",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.",
@@ -13084,6 +13084,13 @@
           "new_alert": true,
           "brief": "archive/PAPER_WATCH_2026-12-17_daily.md",
           "note": "v2 first read in this run; v1 already used as prior-art anchor. v2 adds/updates full experiments, real-world benchmark, ablations and one-step evidence; arXiv v2 submitted 2026-12-15."
+        },
+        {
+          "type": "weekly_digest_support",
+          "date": "2026-12-18",
+          "new_alert": false,
+          "brief": "2026-W51 weekly brief",
+          "note": "Material v2 update was already notified by daily intake on Dec17; included only as supporting weekly evidence."
         }
       ],
       "sync": {
@@ -13092,9 +13099,279 @@
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Restoration"
       }
+    },
+    {
+      "id": "arxiv-2612.25853",
+      "title": "RAPID: Efficient RAW Noise Synthesis via Physics-Initialized Dynamics for Low-Light Denoising",
+      "authors": "Kaifeng Pang; Soumendu Majee; Seok-Jun Lee; Hamid Rahim Sheikh",
+      "aliases": [
+        "RAPID"
+      ],
+      "kind": "paper",
+      "topic": "Raw",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "data",
+        "training",
+        "execution"
+      ],
+      "map_change": [
+        "New route",
+        "Engineering maturity"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.25853",
+      "earliest_public_verified": "2026-12-16",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-16",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "source_version": "v1",
+      "verification_scope": "official_arxiv_metadata_and_original_pdf_selected_methods_results_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.25853.md",
+      "decision_key": "physics_initialized_flow_transport_for_fast_realistic_raw_noise_synthesis",
+      "decision_boundary": "H100 synthetic-data generation only; limited sensor domains; no mobile denoiser end-to-end, power, thermal or product adoption evidence",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "2026-W51 weekly brief",
+          "note": "Official arXiv v1 and selected original PDF sections checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Raw",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
+    },
+    {
+      "id": "arxiv-2612.26873",
+      "title": "The Unified IQA Benchmark: a common scale, ceilings and evaluation by components for full-reference image quality datasets",
+      "authors": "Nuria Alabau-Bosque; Jorge Vila-Tomás; Pablo Hernández-Cámara; Paula Daudén-Oliver; Raúl Santos-Rodríguez; Alexander Hepburn; Valero Laparra",
+      "aliases": [
+        "UIB",
+        "Unified IQA Benchmark"
+      ],
+      "kind": "paper",
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "evaluation",
+        "data",
+        "training"
+      ],
+      "map_change": [
+        "Benchmark upgrade",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.26873",
+      "earliest_public_verified": "2026-12-16",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-16",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "source_version": "v1",
+      "verification_scope": "official_arxiv_metadata_and_original_pdf_benchmark_results_sections_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.26873.md",
+      "decision_key": "iqa_common_scale_noise_cross_experiment_ceilings_and_component_evaluation",
+      "decision_boundary": "Full-reference still-image distortions; does not establish NR real-camera, HDR display, temporal or generative factual quality",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "2026-W51 weekly brief",
+          "note": "Official arXiv v1 and selected original PDF sections checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
+    },
+    {
+      "id": "arxiv-2612.24587",
+      "title": "World Models for Visual Fusion: Persistent Scene Estimation under Sensor Degradation",
+      "authors": "Xilai Li; Lei Zhu",
+      "aliases": [
+        "OmniSpec-World"
+      ],
+      "kind": "paper",
+      "topic": "Agent",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T02",
+        "T03",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "state estimation",
+        "transfer"
+      ],
+      "map_change": [
+        "New problem framing",
+        "Bridge"
+      ],
+      "verdict": "PROBE",
+      "source": "https://arxiv.org/abs/2612.24587",
+      "earliest_public_verified": "2026-12-15",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-15",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "source_version": "v1",
+      "verification_scope": "official_arxiv_metadata_and_original_pdf_selected_architecture_results_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.24587.md",
+      "decision_key": "persistent_causal_scene_state_separates_sensor_faults_from_world_dynamics",
+      "decision_boundary": "2.54B author-only model and custom degradation protocols; no mobile end-to-end, power or cross-sensor replication",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "2026-W51 weekly brief",
+          "note": "Official arXiv v1 and selected original PDF sections checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
+    },
+    {
+      "id": "arxiv-2612.26249",
+      "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
+      "authors": "Junsong Zhang; Ziyang Wang; Zhijie Shen; Yinxi He; Chunyu Lin; Lang Nie; Rongxin Xu; Tao Hu; Huaida Liu; Kang Liao",
+      "aliases": [
+        "Lorikeet"
+      ],
+      "kind": "paper",
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T03",
+        "T06"
+      ],
+      "system_roles": [
+        "execution",
+        "perception",
+        "editing",
+        "data"
+      ],
+      "map_change": [
+        "Bridge",
+        "Problem reframing"
+      ],
+      "verdict": "PROBE",
+      "source": "https://arxiv.org/abs/2612.26249",
+      "earliest_public_verified": "2026-12-16",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-16",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "source_version": "v1",
+      "verification_scope": "official_arxiv_metadata_and_original_pdf_selected_methods_results_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.26249.md",
+      "decision_key": "camera_native_dual_fisheye_to_unified_erp_photography_perception_editing",
+      "decision_boundary": "Code model data only promised; no verified release, mobile 8K latency, power, dynamic seam or product adoption evidence",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "2026-W51 weekly brief",
+          "note": "Official arXiv v1 and selected original PDF sections checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
+    },
+    {
+      "id": "arxiv-2612.25423",
+      "title": "Can We Rely On Visual Quality Models When Assessing Video Super-Resolution Methods? Two Subjective Datasets and a Cross-Dataset Benchmark",
+      "authors": "Benjamin Herb; Steve Göring; Alexander Raake; Rakesh Rao Ramachandra Rao",
+      "aliases": [
+        "AVT-VSR-1",
+        "AVT-VSR-2"
+      ],
+      "kind": "paper",
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T03",
+        "X01"
+      ],
+      "system_roles": [
+        "evaluation",
+        "data",
+        "benchmark"
+      ],
+      "map_change": [
+        "Negative evidence",
+        "Benchmark upgrade"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.25423",
+      "earliest_public_verified": "2026-12-15",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-15",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "source_version": "v1",
+      "verification_scope": "official_arxiv_metadata_and_original_pdf_subjective_protocol_results_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.25423.md",
+      "decision_key": "quality_metrics_insufficient_for_cross_dataset_vsr_method_ranking",
+      "decision_boundary": "Selected VSR methods, codecs, displays and contents; does not imply all metrics useless, and lacks structured artifact localization",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "2026-W51 weekly brief",
+          "note": "Official arXiv v1 and selected original PDF sections checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
     }
   ],
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-18T10:24:00+08:00",
   "records": [
     {
       "id": "arxiv-2611.24805",
@@ -13801,6 +14078,15 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2026-12-16_daily.md",
       "note": "FADIR arXiv v1 Dec12; official HTML method/tables/limitations checked; T03 living survey and map updated. AGPOSR Dec8 historical backlog, not new since last full successful check; MOD-ISP already covered Dec15. Global coverage remains partial."
+    },
+    {
+      "date": "2026-12-18",
+      "type": "weekly_incremental",
+      "id": "weekly-maintenance-2026-W51",
+      "new_registry_objects": 5,
+      "new_alert": true,
+      "source": "Recent_Papers_2026-12-18.md",
+      "note": "Five new canonical cards; one prior daily material update included as support without renotification. GitHub cards/snapshot, alphaXiv memberships and Notion hub indexed; independent reproduction not performed."
     }
   ]
 }
