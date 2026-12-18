@@ -161,6 +161,17 @@ CodedHDR的短曝光像素确实增加高光测量；饱和likelihood只给下�
 ## 2026-12-14｜低维 LUT 的交互能力与真实 CPU 成本
 [DILUT](../papers/arxiv-2612.17971.md)（GO-E，X01/T03）将差值作为额外一维索引：相比 TinyLUT/ShiftLUT 的分离表，增加同层交互；相比二维表减少容量。不能外推任意2D/3D映射。在线查表→halving adder tree；离线训练+灵敏度裁剪，存储与运行展开内存分开。表1 S23 Ultra CPU、320×180 ×4 bicubic，五基准Y-PSNR：ShiftLUT-L 119KB/72ms四核/28.19dB，DILUT-S5 49.9KB/65.7ms/28.35dB；S0 比ShiftLUT-S质量高但稍慢。表4差值项独立增益0.07–0.15dB。旧判断“表维数与表达能力/内存权衡”→增加中间路线“显式交互坐标+低维表”；真实RAW、全分辨率、能耗和热稳定未验，不替代已有ISP。前序 [ShiftLUT](https://arxiv.org/abs/2603.00906)、[TinyLUT](https://proceedings.neurips.cc/paper_files/paper/2024/hash/9b01c4a7d3fc49875dad3c13848bcd9e-Abstract-Conference.html)。
 
+## 2026-12-18｜离线 LUT 节点压缩：存储、访存、运行时内存分账
+[AKQ+UWE](../papers/arxiv-2612.26217.md) 是 ShiftLUT EAS 的直接改进，而非新恢复骨干。与前述 DILUT 的差值交互表示是互补维度；DILUT 自身的灵敏度节点删除是压缩竞争路线。
+| 路线 | 改变的对象 | 证据与成立条件 |
+|---|---|---|
+| ShiftLUT EAS | 每张表均匀步长、误差阈值 | 位置隐式，曲率局部变化时浪费节点 |
+| DILUT | 差值交互的一维表示+灵敏度裁剪 | 改变模型表示；端侧实验口径不同 |
+| AKQ | 非均匀节点、共享位置、动态规划 | 固定ShiftLUT-L，107.52→43.48 KiB（Table2） |
+| AKQ+UWE | 进一步按校准访问频率加权插值误差 | 33.38 KiB，Set5 31.31dB不变；Manga109 29.16→29.11；UWE单独仅节省0.89% |
+离线：训练骨干→记录量化索引访问频率→区间插值误差/DP→共享节点+值导出。在线：加载展开为密集表→原查表执行，无Agent；运行内存不降。Table1 OnePlus9 320×180 ×4、排除加载，ShiftLUT-L 91.6→110.4ms。新判断：磁盘减约69%不能推出手机推理加速；校准访问概率也不是下游损失灵敏度。保持既有质量/完整成本双审计，增加加载、内存和高光/低光等少见输入域误差测试。固定字节预算对照均匀、非均匀、频率、灵敏度裁剪。暂不替换已有效的ISP。
+原文：https://arxiv.org/html/2612.26217v1；前序 https://arxiv.org/abs/2603.00906；https://arxiv.org/abs/2612.17971。
+
 ## 判断
 
 即使网络 GFLOPs 很低，也必须实机测 GPU 端到端性能；即使 HDR 生成很逼真，单参考与事件物理信息不足时也不能断言真实细节恢复。HIVE-Diff 是 sensor-aware HDR video 的 **PROBE**，Mobile AI 报告是部署技术成熟度 **GO-E**；CoGenRec属于CVS专用物理新观测+生成恢复的 **GO-E（研究/硬件条件）**，不是手机部署确认。
