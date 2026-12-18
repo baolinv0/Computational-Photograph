@@ -13369,6 +13369,166 @@
         "notion": "hub_indexed",
         "map": "verified_written"
       }
+    },
+    {
+      "title": "Adaptive Knot Quantization with Usage-Weighted Error for Efficient Look-Up Table Compression in Image Super-Resolution",
+      "authors": "Yuheng Xu; Jie Liu; Tong Lu",
+      "aliases": [
+        "AKQ+UWE"
+      ],
+      "topic": "ISP",
+      "main_theme": "X01",
+      "secondary_themes": [
+        "T03"
+      ],
+      "system_roles": [
+        "deployment",
+        "execution"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "earliest_public_verified": "2026-12-16",
+      "source_version": "v1",
+      "decision_key": "lut-storage-vs-runtime-and-usage-tail",
+      "decision_boundary": "Fixed ShiftLUT export storage reduction; runtime dense LUT memory unchanged, phone latency increased; calibration tail not validated.",
+      "id": "arxiv-2612.26217",
+      "kind": "paper",
+      "source": "https://arxiv.org/html/2612.26217v1",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-16",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "verification_scope": "official_arxiv_v1_selected_methods_and_tables_checked",
+      "independent_replication": "not_performed",
+      "verdict": "GO-E",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.26217.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-18_daily.md",
+          "note": "Dec16 v1; Dec17 official announcement; distinct from Dec18 weekly five."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "1ed90ac2806cc6dda6cac718311405d8985e5dc6",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "map": "verified_written_and_readback"
+      }
+    },
+    {
+      "title": "Demand-Aware Mixed Resolution Diffusion for Scene Text Image Restoration",
+      "authors": "Hanxing Chi; Zhenyao Wu; Xinyi Wu; Yu Wang; Song Wang; Congchao Zhu",
+      "aliases": [
+        "DMRD"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01",
+        "T04"
+      ],
+      "system_roles": [
+        "execution",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "earliest_public_verified": "2026-12-16",
+      "source_version": "v1",
+      "decision_key": "spatial-demand-token-density-and-cross-resolution-fidelity",
+      "decision_boundary": "Most OCR gain from existing foveated allocation; OCR soft score not exact string or physical truth; FLOPs not full latency.",
+      "id": "arxiv-2612.25817",
+      "kind": "paper",
+      "source": "https://arxiv.org/html/2612.25817v1",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-12-16",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "verification_scope": "official_arxiv_v1_selected_methods_and_tables_checked",
+      "independent_replication": "not_performed",
+      "verdict": "GO-E",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.25817.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-18_daily.md",
+          "note": "Dec16 v1; Dec17 official announcement; distinct from Dec18 weekly five."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "7cdbc07a8546f1281fe9c4df857916e5b9350422",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "map": "verified_written_and_readback"
+      }
+    },
+    {
+      "title": "MIRAGE: Benchmarking and Aligning Multi-Instance Image Editing",
+      "authors": "Ziqian Liu; Stephan Alaniz",
+      "aliases": [
+        "MIRAGE",
+        "MIRA-Bench"
+      ],
+      "topic": "Agent",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T02",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "strategy",
+        "evaluation",
+        "data"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Supporting evidence"
+      ],
+      "earliest_public_verified": "2026-04-06",
+      "source_version": "v2",
+      "decision_key": "instance-bound-regional-early-diffusion-global-refinement-and-human-leak-audit",
+      "decision_boundary": "v2 replaces 100 synthetic with 200 real sources, adds human diagnostic evidence; single composite request, not multi-turn or multi-reference; global artifacts remain.",
+      "id": "arxiv-2604.05180",
+      "kind": "paper",
+      "source": "https://arxiv.org/html/2604.05180v2",
+      "earliest_source": "official_arxiv_v1; earlier public evidence not exhaustive",
+      "arxiv_v1_first_submitted": "2026-04-06",
+      "first_covered": "2026-12-18",
+      "checked_on": "2026-12-18",
+      "verification_scope": "official_arxiv_v1_v2_selected_sections_and_v2_tables4_5_checked",
+      "independent_replication": "not_performed",
+      "verdict": "GO-E",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2604.05180.md",
+      "events": [
+        {
+          "type": "material_update",
+          "date": "2026-12-18",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-18_daily.md",
+          "note": "v1 cited in MorEdit card; first standalone canonical. v2 Dec16 replaces 100 synthetic with 200 real photos; new blind human study and matched baseline analysis. Not new paper identity."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "a18963ee78b54ac6510103f132644612b3438416",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "map": "verified_written_and_readback"
+      }
     }
   ],
   "updated_at": "2026-12-18T10:24:00+08:00",
@@ -14087,6 +14247,17 @@
       "new_alert": true,
       "source": "Recent_Papers_2026-12-18.md",
       "note": "Five new canonical cards; one prior daily material update included as support without renotification. GitHub cards/snapshot, alphaXiv memberships and Notion hub indexed; independent reproduction not performed."
+    },
+    {
+      "date": "2026-12-18",
+      "type": "incremental_and_material_update",
+      "id": "paper-watch-2026-12-18",
+      "new_registry_objects": 3,
+      "new_public_papers": 2,
+      "material_updates": 1,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2026-12-18_daily.md",
+      "note": "Official Dec17 cs.CV/eess.IV/cs.LG/cs.AI listings partial keyword scan and 20 author-index checks since Dec4; weekly five deduplicated; three cards, existing surveys and alphaXiv memberships read back. Do not advance global coverage watermark."
     }
   ]
 }
