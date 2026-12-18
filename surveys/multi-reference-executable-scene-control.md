@@ -36,6 +36,9 @@ RulerEdit PROBE：文本数字不必由生成器直接解释；规划层先构�
 ### 2026-12-09 交叉连接：参考绑定与序数身份不是同一个问题
 [MorEdit](../papers/arxiv-2612.08699.md)锁定单张原图中同类实例的序数身份，再在当前画布定位与执行；AUTOREF 处理多张外部参考与工具harness。两者共同抽象为“先确定引用对象，再组装可执行证据”，但输入合同与监督不同，非直接继承。类型化重定位/重分割/重编辑可作为多参考冲突修复的待验接口；现有多参考保真、绑定和成本证据不因此改变。主比较见[多轮编辑](multi-turn-editing-preservation.md)。
 
+### 2026-12-18｜交叉边界：同图相似对象与跨图参考绑定
+[MIRAGE v2](../papers/arxiv-2604.05180.md) 研究同一源图的多实例编辑，不是多参考生成，也不是AutoRef继承。其早期ROI分支→全局细化、背景轨迹约束可作为可执行空间控制候选；200真实图人工泄漏审计支持局部执行价值，但全图伪影和跨参考身份、布局冲突尚待验证。主专题：[多轮编辑保真](multi-turn-editing-preservation.md)。不以单图结果改变多参考策略或新增重复正文。
+
 ## 完整系统与行动
 目标由指令/引用关系定义；在线 parse→结构控制→候选→独立评价；离线从数据筛选/结构监督训练 adapter 或独立 harness 搜索；Agent 控制层独立记录 proxy 失败和 final output 失败。成本分别统计构造/校验/生成/人工，不能只报 generator。最小测试 fixed refs/target/seed/train budget，先无 proxy vs frozen proxy，再与适配、2D及等预算 sampling对照。若目标只涉及 texture/color，不使用几何 proxy。GO-E for structural composition only.
 ## 缺口
