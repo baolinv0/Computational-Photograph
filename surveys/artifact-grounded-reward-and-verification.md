@@ -33,6 +33,7 @@
 | Observer Model | Q2 | 参考三元组 | 概率式感知距离 | 感知比较 |
 | ArtiVidRM | Q2 | 视频候选；具体条件依协议 | 结构化伪影rubric | Reward |
 | C2C | H2/Q3/Q2/H1；训练credit | 源图、指令、候选、judge内部attention；无密集定位GT，离线benchmark/Gemini反序评审 | defect token跨图attention热图、负优势零均值校正 | 局部RL训练反馈，非独立IQA/因果定位 |
+| MIRAGE v2 | Q3/H1/Q2；编辑执行的评价审计 | 源图/请求/候选/GT目标mask；离线12人盲评泄漏/伪影 | 自动VLM分维+人工逐目标/整图/成对比较 | 诊断benchmark，非新Reward训练；PQ人评低相关 |
 | ReSwap | Q3/H1/H2；授权保真审计 | 源图、候选、请求；离线 A/B/AB 请求交换与独立人类排序 | 位置约束、逐变化授权判定与区域外像素差异；标量/逐项 | 反事实审计；非通用保真或候选收益证明 |
 | EditJudge-Bench | Q3 | 源图、指令、候选；离线反事实GT | 事实审计 | Benchmark |
 | PreserveReward | Q3/Q1 | 源图、指令、候选 | 双视野教师蒸馏 | Reward |
