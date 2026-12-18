@@ -27,6 +27,20 @@
 ### 2026-12-17｜T03/X01：PixRestore v2 单步像素域统一恢复（Update）
 [PixRestore](papers/arxiv-2608.16793.md)（v1首传2026-08-17，v2 2026-12-15）GO-E / Engineering maturity + Boundary refinement：pixel-space flow matching、DINO层可靠性路由与单步微调，作者报告约53.70M总参数、A800 512² batch-1约44ms；2.83M训练图、八类任务。它将像素域恢复与多步推理成本解绑，但真实无GT集的NR分数不证明事实保真，手机/4K端到端部署未证。T03主：[统一恢复](surveys/universal-restoration-degradation-routing.md)，连接[高分辨率恢复](surveys/high-resolution-restoration-generation-editing.md)及X01。不是RAW/ISP实测，不改变现有采集/TM方案。
 
+
+### 2026-12-18｜T01/T03：RAPID 以物理先验缩短真实 RAW 噪声生成路径
+[RAPID](papers/arxiv-2612.25853.md)（arXiv v1，2026-12-16；GO-E）从 Poisson–Gaussian 先验经条件 flow matching 运到真实传感器噪声，支持有/无校准帧和 pseudo-online 噪声池。作者在 H100、24×512² patch 上报告约 8s/batch，相对 NoiseDiff 约270s，33.5×；这是训练数据合成吞吐，不是移动 denoiser E2E。Samsung Research America 论文署名不证明 Galaxy 采用。连接 T01 RAW、T03 恢复数据和 X01 部署账本。
+
+### 2026-12-18｜T04：Unified IQA Benchmark 将相关性拆成上限与局部排序
+[UIB](papers/arxiv-2612.26873.md)（arXiv v1，2026-12-16；GO-E）把 14 套主观数据置于统一框架，Tier A 17,446 张图/79 失真/430 cells；21 指标最佳 pooled 0.83–0.84（上限0.92），未见 cell 内最佳0.57（上限0.89）。地图变化：Benchmark upgrade + Boundary refinement；要求 grouped-reference split、跨实验上限与 cell 内泛化同时报告。
+
+### 2026-12-18｜T04/T03：VSR 指标跨数据集失效成为直接负面证据
+[VSR quality benchmark](papers/arxiv-2612.25423.md)（arXiv v1，2026-12-15；GO-E）发布两套主观集并联合另外四套数据评估35个质量模型；没有 FR/NR 模型的 sequence 内平均 Spearman 超过0.79，且对 upscaler 存在一致偏差。指标应只做筛选/抽样，方法选型仍需人评。
+
+### 2026-12-18｜T06/T02：世界状态与全景原生输入扩展相机系统边界
+[OmniSpec-World](papers/arxiv-2612.24587.md) 将传感器故障与持久场景状态分离，但2.54B参数且无移动E2E；[Lorikeet](papers/arxiv-2612.26249.md) 把双鱼眼原生输入、ERP摄影、感知与编辑统一为13任务模型，代码/数据仍待公开。两者均为 PROBE：迁移状态/输入边界，不移植整套大模型。
+
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
