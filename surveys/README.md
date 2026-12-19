@@ -86,6 +86,13 @@
 
 [HDR 文献地图](../HDR/HDR_Papers_and_IQA.md)复用原有HDR正文，按采集/融合/缺失信息/显示目标/评价组织64项记录。它负责跨路线比较；[VAE表示](vae-aware-hdr-representation.md)、[未知TMO](blind-video-inverse-tone-mapping.md)、[显示评价](display-viewing-conditioned-visual-quality.md)、[手机与事件部署](mobile-isp-and-event-hdr-efficiency.md)、[RAW 3D](low-light-raw-neural-rendering.md)继续维护各自技术综合。历史backfill、版本纠错与新研究分开，非64项New。
 
+### 2026-12-19｜评价目标与训练模型复用
+| 稳定问题 | Canonical survey | 变化 |
+|---|---|---|
+| T04：如何防止目标达成补偿场景破坏、读者变化使标签过时？ | [IQA Map](artifact-grounded-reward-and-verification.md) | AffectEdit Q3/H1/H2、Zero-Shot DIQA Q5/H1；连接摄影属性和文字事实 |
+| T03/T05/X01：训练退化模型能否在线复用？ | [高效生成恢复](efficient-generative-restoration.md) | HazeCDG，NR/FR分账，连接成像数据合成 |
+[本轮审计](../archive/PAPER_WATCH_2026-12-19_daily.md)；三篇v1，12-17提交/12-18公告。非独立复现。
+
 ## 专题
 
 ### 2026-12-03 补充｜同场景参考可靠性与候选早退
