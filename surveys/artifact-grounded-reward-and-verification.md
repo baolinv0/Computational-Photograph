@@ -28,6 +28,8 @@
 | 工作 | 主目标/角色 | 推理时信息依据 | 机制 | 用途 |
 |---|---|---|---|---|
 | Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线光谱模拟与独立色卡审计 | 归一化rg色度、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
+| AffectEdit | Q3/H1/H2；评价审计 | 源图+候选+目标；离线人评与swap/identity探针 | 情感变化×DINO全局场景软门；标量 | 批量筛选；无闭环训练证据 |
+| Zero-Shot DIQA | Q5/H1；任务效用 | 单图NR、转录token和白盒内部信号；离线人工文字GT+三独立现代OCR | 低置信分位、attention/logit-lens/DoLa，标量 | 当前读者可读性，非通用质量 |
 | DIGS | Q2/H1；NR评价 | 单张RGB、无源参考；离线MOS/合成severity与KonIQ-Dev选步 | 冻结SDXL反演latent统计；标量/patch探针 | 感知评价，候选选优未验 |
 | CloserFace RCD | Q2；连接Q1 | FR：校准HQ及共享mask | 梯度与区域统计 | Benchmark/专项诊断 |
 | Observer Model | Q2 | 参考三元组 | 概率式感知距离 | 感知比较 |
@@ -187,6 +189,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ### ReSwap：固定图像对，交换授权请求（2026-12-12）
 [Canonical](../papers/arxiv-2612.16052.md)，GO-E，Counter-evidence + Boundary refinement。源图和输出不变时，A与AB请求对额外变化的授权不同；保持度应随授权改变。43个合成场景、153张COCO；12个测试。VCReward-Bench中像素差异专家排序75.6%但仅3/12，SpatialReward 68.1%但12/12，说明人评相关性不能替代构念效度。相同8B直接prompt 4/12，位置方式10/12，位置+逐变化授权12/12（专家排序76.2%，2+n次调用；自然同对象2/3）。位置依据监督学生12/12 vs 模型评分9/12。旧评价路线为编辑偏好/保真联合监督；新增请求反事实审计，不等同直接方法继承。H1：固定图像对控制内容难度，审计授权敏感性；H2：固定候选池独立人评授权与目标达成、等预算才测选优收益。调色全局授权、必要阴影变化、阈值和配准仍是边界。在线源/请求/候选→定位、变化检测、授权判断→分项验收；离线构造交换控制及训练标签；Agent回退是待验接口。原文 https://arxiv.org/html/2612.16052v1 。
 
+### 情感目标的方向与场景保留门：AffectEdit（2026-12-19，Q3/H1/H2）
+[AffectEdit](../papers/arxiv-2612.28798.md) 把情绪达成与场景保留的可补偿加和改为软乘法门：源图/编辑图/目标情绪→DA方向、ES类别概率变化及DINO CLS场景相似C→PAEF=(DA+ES)/2*C。离线1,406编辑人评、62 swap与200 identity控制；Table2无门接受34% swap，乘门0%，top fifth失败4.3→2.1%，全体tau-b .203→.219。Table4滤镜100例PAEF .248 vs Qwen3-VL-32B .050，但总体VLM更强。门并非精细保真或硬否决，情感模型可能被加火/颜色捷径欺骗；留出后CLIP变体不得冒充预先固定。EmoEditor/ESMI是直接审计对象；ReSwap授权交换是互补反事实。旧判断“提高总体排序相关性”→先检查两个极端失败、再排序，必要时独立局部保护/伪影检查。未证候选决策或RL收益。
+
 ## Q4 美学与偏好
 复用[个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)作为详细专题。区分无缺陷、自然度、群体审美与个人偏好；本页仅维护跨专题索引，不重复正文。
 
@@ -202,6 +207,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 **HDR机器目标：** [NEF](../papers/official-cvpr2024-neural-exposure-fusion.md)输出多曝光任务特征，[task-oriented TM](../papers/arxiv-2608.30400.md)输出任务友好渲染。共同目标是检测效用，非摄影观感；两者按输入信息/训练/采集成本比较。task-oriented TM已是NeurIPS2025工作，2026arXiv晚上传不算新公开。详细系统保留[任务导向RAW ISP](task-oriented-raw-isp.md)。
 
 **Q5直接传感前端（2026-12-07 backfill）：** [PhotonJEPA](../papers/arxiv-2612.04983.md) 以任务准确率评价非重建式光子表示，真实检测/跟踪标签由干净参考生成。模拟检测类别合并，任务与通量单独拟合probe。它支持重建PSNR不应是机器任务唯一目标，但不证明新IQA或Reward可靠，也不证明候选选择收益；详细比较及预算条件见[任务导向前端](task-oriented-raw-isp.md#相邻传感表征绕过强度重建2026-12-07-backfill)。
+
+### 文档任务执行读出：当前读者定义Q5而不是静态像素分数（2026-12-19）
+[Zero-Shot DIQA](../papers/arxiv-2612.27669.md) 输入单张手机文档，直接转录而非评分，读取前128 token置信尾部等。SmartDoc-QA 30文档，按6/24文档切分；人工文字GT不变，label为三独立现代OCR字符准确率中位。旧OCR为零的910图中67.8%新标签≥50%。同4B直接评级SRCC .446、连续期望 .399、全页转录置信 .775、四信号 .857（CI与单项重叠），长度 .681，控制长度后置信 .693。首行读出仅 .378，说明任务和读出均须设计。Q-Doc（2511.11410）是直接协议前序；不是所有IQA问题都应变成OCR。旧→新：静态标签与文字评分不足→读者/版本条件效用、白盒任务读出、按源分组；不变：置信并非真实正确性、非人类MOS、无动作价值/重拍实验。与Capture Map Q5/C5相关但此处无新采集策略。
 
 ## H1 评价可靠性与校准
 评价失败来自视觉表征、读出、监督标签还是奖励可刷分？这是横向校准层，不是新的质量维度。
@@ -296,6 +304,9 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 - Agent：E 层在固定预算下选优、早退或重试；独立测可达性、可发现性、可选择性与完整成本。
 
 **新增验收接口（ReSwap）**：在控制层区分目标达成与未授权改动，先以固定输出/交换请求检查评价器是否真的利用授权；不能用更高相关性直接证明更安全的RL或更强的执行器。LOB-SR 的宽视场上下文不是独立HR真值，Q1事实细节与Q2感知分应分开，参见[高分辨率恢复](high-resolution-restoration-generation-editing.md)。
+
+### 2026-12-19 接口补充
+对语义/情感编辑：先对授权及场景完整性建立非补偿约束，再对目标变化和偏好排序；软乘法只是一种已测试实现，不代替细粒度验收。对机器任务：明确 reader/version、参考文字和任务执行信号；评分、真实正确性、动作效用分别审计。固定候选池与等预算的决策增益待验证。对HazeCDG的FR/NR反例见[主卡](../papers/arxiv-2612.28660.md)，不将其作为独立IQA方法。
 
 ## 决策与缺口
 目前作为奖励证据表示的**PROBE**，不直接更换照片IQA或手机真实RAW评价方案。若最小测试：**固定同一候选池、标注预算、模型和调用预算**，比较“直接scalar”“free-form reasoning”“artifact rubric”的人类winner准确率及互相矛盾的故障检测，并核验是否提升实际任务/真实性而不仅是模型自身打分。
