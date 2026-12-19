@@ -47,6 +47,12 @@
 - T06/T02/T04/X01 [MIRAGE v2](papers/arxiv-2604.05180.md)：v1机制已有，v2真实图与人审新增，目标隔离与全图伪影分账；主[多轮编辑](surveys/multi-turn-editing-preservation.md)、交叉[IQA Map](surveys/artifact-grounded-reward-and-verification.md)和[多参考](surveys/multi-reference-executable-scene-control.md)。GO-E / material_update。
 - 判断：分配资源和分离执行可以改善局部任务；必须审计稀有输入、全局质量及完整开销。不修改Capture Map/私有方案。详见[本轮](archive/PAPER_WATCH_2026-12-18_daily.md)。
 
+### 2026-12-19｜T04/T02/T06 与 T03/T05/X01
+- [AffectEdit](papers/arxiv-2612.28798.md) GO-E / Counter-evidence + Boundary refinement：情感变化与场景保护软乘门，swap/identity受控审计；滤镜人评相关与通用VLM不同。主[IQA Map Q3/H1/H2](surveys/artifact-grounded-reward-and-verification.md)，连接[摄影属性](surveys/photo-attribute-targets-and-editor-control.md)。
+- [Zero-Shot DIQA](papers/arxiv-2612.27669.md) GO-E / Boundary refinement + Counter-evidence：以真实执行转录的内部置信估计当前读者效用，旧OCR标签失效；主[IQA Q5/H1](surveys/artifact-grounded-reward-and-verification.md)，交叉[文字事实](surveys/scene-text-faithfulness-and-reasoning.md)；不是采集动作价值。
+- [HazeCDG](papers/arxiv-2612.28660.md) PROBE / Bridge + Boundary refinement：复用退化生成器在同扩散状态的分支差，保持restorer冻结；真实配对PSNR下降，额外推理开销。主[高效生成恢复](surveys/efficient-generative-restoration.md)，连接[数据合成](surveys/imaging-training-data-synthesis.md)。
+- 旧→新：目标/保护验收、任务效用标签和模型内部控制信号均须独立核验；不替换现有采集/ISP。三篇12-17 arXiv v1，12-18公告，12-19首覆盖；[当日审计](archive/PAPER_WATCH_2026-12-19_daily.md)。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
