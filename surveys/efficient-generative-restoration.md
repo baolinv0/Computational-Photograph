@@ -92,6 +92,9 @@ XSR DRealSR同预算55k progressive vs abrupt PSNR27.00 vs26.66、LPIPS .2129 vs
 在线链仍为 LQ→一步恢复输出；离线 FD loss 训练的额外开销不可忽略。最小对照：固定同一 checkpoint、训练图像数、目标与训练 GPU budget，比较 FD / GAN / score 并报告真实内容/PSNR/MOS。**原有多步 vs 少步部署判断不变。**
 
 
+### 在线复用训练退化模型的差值（2026-12-19）
+[HazeCDG](../papers/arxiv-2612.28660.md)（PROBE / Bridge + Boundary refinement）直接复用LHD的HazeGen及DiffDehaze，50步采样不改；K=5锚点上同x_t/t的控制分支开关差g，eps_R-2g，缓存最近锚差。与FADIR回归方向/随机性控制并列：这里控制的是学习退化方向，而非改变随机性或蒸馏。Table3 RTTS FADE 1.135→.597但MUSIQ 64.609→64.589；Table7真实配对O-HAZE PSNR16.55→15.87、NH-HAZE14.27→13.98。只适配退化生成器（每集20训练pair）可部分挽回，非全量提升。RTX PRO 6000 3.378→3.954s/img、8.370→9.732GiB，不能称少步或加速。离线退化建模→在线差值引导是独立于数据生产的接口；需验证普通负向prompt、随机差值、等预算、配对GT及不同退化迁移；不自动推广RAW，不声称社区共识。
+
 ## 横向证据
 
 GLOW-FM 原文 Tables 1, 3, 5 是本轮直接核验的主来源，详情见 [GLOW-FM card](../papers/arxiv-2610.31222.md)。
