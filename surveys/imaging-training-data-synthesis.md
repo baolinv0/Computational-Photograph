@@ -222,6 +222,9 @@ RAW → 曝光序列 → MEF/NR-IQA 选优得到目标；训练 MES-Net、MEF-Ne
 ### 方案E：规范可微正向渲染与在线metadata增强（2026-12-15）
 [MOD-ISP](../papers/arxiv-2612.18891.md) 补充“真实RAW正向渲染”路线：保存真实RAW及metadata→每训练step采样可控WB/渲染参数→DNG规范GPU渲染→配对监督；可替代离线存储大量RGB变体，并使恢复网络对显示域反传。SIDD-CC 10场景Restormer none/offline/online 33.21/33.98/34.23 dB；101场景35.42/35.51/35.62；说明小数据下增强价值更显著，但在线较离线新增收益有限。NUS WB ΔE2000 4.04/3.31/2.97，Cube+ 5.70/5.24/5.14（表6）；仍是作者数据。与逆ISP相比保留源RAW真实测量，但渲染目标不等于厂商私有JPEG；与HBS互补，metadata的条件联合分布仍需审计。保持相同训练步数、采样次数和数据源，区分在线多样性与算力收益；成本需计渲染GPU及训练吞吐。主专题[场景条件ISP](scene-conditioned-neural-isp.md)，不复制正文。
 
+### 退化模型的生命周期（2026-12-19）
+[HazeCDG](../papers/arxiv-2612.28660.md) 主归属[高效生成恢复](efficient-generative-restoration.md)：LHD离线学习的HazeGen不再只是数据生产工具，推理时读分支差得到退化方向；原restorer冻结。真实配对PSNR下降是直接边界，适配HazeGen需新paired监督，不能宣称数据生成模型已成为物理可逆观测算子。数据阶段学到的退化知识是否可复用，需单独评估同扩散状态可比性与执行成本。
+
 ## 证据与瓶颈
 
 ### 当前可以维持的判断
