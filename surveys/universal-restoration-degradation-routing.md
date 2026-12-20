@@ -20,6 +20,7 @@
 | **层级 + 退化置信/区域路由** | 图像/局部 degradation map → 路由层级和 expert | ICLR2026 UniRestorer → [UniRestorer++](../papers/arxiv-2611.06042.md) 扩至多层 LoRA 和局部 top-1 | 可扩容且按不确定性回退 | 标签/路由 OOD、权重存储和训练成本 |
 | **已训练恢复专家的后验参数合并（非MoE）** | 共享底座的数个task-tuned U-Net → 融合权重 | [OptIMerge](../papers/arxiv-2611.07543.md)：冻结专家，用少量配对数据优化attention/conv通道和空间对齐 | 一份网络覆盖多退化，消除路由模型权重池 | 需要额外校准训练；不能消除任务冲突或推理步数 |
 | 内部动作后训练 | LQ、已有router/mask → 有界随机调制 | [IRPO v4](../papers/arxiv-2512.00814.md) GT/专家/任务奖励GRPO，确定性推理 | 强化已训内部路由，不扩充外部工具 | 训练成本、奖励偏差、可调制backbone依赖 |
+| **密集空间先验条件化（非MoE）** | 同一LQ → 多尺度SDP及空间μ | [DAIR v4](../papers/arxiv-2509.17792.md)：冻结VAE先验、空间路由/门控/仿射 | 条件粒度与配准可直接审计 | 场景与退化耦合、额外空间信息量、严重退化 |
 | 外部 Agent 工具池 | 状态/目标 → 工具、顺序、重试 | [HarnessIR](../papers/arxiv-2610.10133.md) 或专用工具系统 | 动作动态组合、可验证 | 搜索/评估成本与不可观察真值；**不等于网络 MoE** |
 
 数据路线分别是单项合成、组合合成 CDD-11/50、真实配对和无真值的 OOD 使用；不得用同一 GT 假设对所有路线归因。
@@ -71,6 +72,25 @@
 
 ## 2026-12-14｜盲恢复的“存在”与“授权去除”分离
 [Blind One-to-Any](../papers/arxiv-2612.17964.md)（T03/T06/T05/T04，GO-E）对比 OneRestore/CURE 组合可控路线：RGB+K-bit目标请求→浅层特征固定正交块投影及请求门控→单次前向；训练全部子集的部分恢复GT和对齐损失。未授权退化应保留、缺失退化请求应近似no-op。表1三任务IER（1dB）0.848 vs no-exposure 0.383，1/2/3重退化0.983/0.900/0.724；附录五任务 partial 0.401，扩展困难。表2 CCDD11 remove-all30.99 vs CURE28.28，但 low+haze只dehaze33.21 vs35.50；空请求49.99 vs57.05，不是逐像素恒等。旧判断“盲路由识别退化再选择恢复”→增加显式授权空间；无需外部Agent搜索/评价，真实多退化待测。不把正交表征解释成物理独立。最小对照固定输入与预算交换请求bit，测目标恢复、非授权变化、空请求和不存在退化。交叉 [选择性恢复](selective-task-aware-restoration.md) 与 [IQA Map](artifact-grounded-reward-and-verification.md)。
+
+
+## 2026-12-20｜DAIR v4：空间先验的信息内容与空间对齐分别审计（Update）
+
+[DAIR canonical card](../papers/arxiv-2509.17792.md)；v1 2025-09-22，v4 2026-12-17/12-18替换公告。GO-E / Boundary refinement + Supporting evidence；旧2025架构并非新增。与PromptIR/DFPIR竞争的是条件表达；与UniRestorer++空间专家和ExplicitIR内部策略场互补/竞争（综合推断，不声称继承）。
+
+### 条件空间路线比较的增量
+| 条件表达 | 信息/执行位置 | DAIR v4 同骨干四任务对照（PSNR） | 边界 |
+|---|---|---|---|
+| GT类别、类别+严重度 | 空间常数、任务信息 | 25.53 / 22.59 | 真标签不等于空间恢复上限 |
+| Global 1×1 / coarse 4×4 SDP | learned prior池化后插值 | 23.52 / 24.11 | 也改变信息量 |
+| Full-resolution shuffled SDP | 保留密集值、破坏空间配准，各变体重新训练 | 22.10 | 不同训练条件，不是单纯在线干预 |
+| Full-resolution aligned SDP | 场景对齐的先验，value路由、空间gate、scale/shift | 26.90 | 先验含场景，不是独立物理退化场 |
+
+Table2 同prior encoder/恢复骨干，1900图四任务；clean输入 global20.60/shuffled32.93/aligned37.79。Table3另一配对场景子集：正常25.58、仅场景交换20.41、仅退化交换17.88、均交换15.75；附录C.1 normal27.76与主表数值/子集口径待核。六任务总体28.15 dB早在v3出现，v4新增强基线R2R26.81且去模糊更强；低光+雪也有OneRestore反例。16.39M/43.76G（256²，含冻结编码器）非手机时延。
+
+**旧→新：** 从“局部专家/空间条件能改善恢复”具体化为“应独立检验条件的粒度、配准与内容”；不把 dense prior 等同纯退化，也不以单篇证明通用局部网络优于全局。强替代解释是额外场景信息或普通spatial skip，仍需等容量对照。历史前序 PromptIR（全局条件）、MPerceiver（多尺度视觉提示）、DFPIR（条件特征扰动）均已有空间/条件化研究，不是首次空间恢复。
+
+**系统接口：** 离线退化RGB自重建VAE+分类对比→冻结先验编码器→paired clean监督恢复器；在线LQ→dense SDP与μ→luma/chroma feature modulation、频域gate、空间仿射→RGB；无Agent、外部任务标签或采集动作。行动：新增审计方法，不换现有执行器；固定输入/骨干/训练预算，比较global/coarse/aligned/shuffled+同容量普通spatial feature，并做2×2场景/退化交换，独立真实配对、clean identity、完整成本。尚缺真实跨相机、极端退化、训练种子与端侧证据。原文[提交记录](https://arxiv.org/abs/2509.17792)、[v3 HTML](https://arxiv.org/html/2509.17792v3)及v4 versioned全文提取；未独立复现。
 
 ## 完整方案
 
