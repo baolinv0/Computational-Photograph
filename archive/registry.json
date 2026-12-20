@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-19",
+  "updated_on": "2026-12-20",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.; 2026-12-20: repeated Dec18 five official categories, selective keyword/open and 28 name queries since Dec5, DAIR v4 material delta newly verified; no global watermark advance.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -13688,6 +13688,63 @@
         "alphaxiv_folder": "Restoration",
         "map": "verified_written_and_readback"
       }
+    },
+    {
+      "id": "arxiv-2509.17792",
+      "kind": "paper",
+      "title": "Spatially Resolved Priors for All-in-One Image Restoration",
+      "authors": "S M A Sharif; Abdur Rehman; Fayaz Ali Dharejo; Marcos V. Conde; Rizwan Ali Naqvi; Radu Timofte",
+      "aliases": [
+        "DAIR",
+        "Degradation-Aware All-in-One Image Restoration via Latent Prior Encoding",
+        "Dense-Prior AIR"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "representation",
+        "execution",
+        "training"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Supporting evidence"
+      ],
+      "source": "https://arxiv.org/abs/2509.17792",
+      "earliest_public_verified": "2025-09-22",
+      "earliest_source": "official arXiv v1 history; earlier sources not exhausted",
+      "arxiv_v1_first_submitted": "2025-09-22",
+      "source_version": "v4",
+      "version_date": "2026-12-17",
+      "first_candidate": "2026-12-19",
+      "first_covered": "2026-12-20",
+      "checked_on": "2026-12-20",
+      "verification_scope": "official arXiv history and v3 HTML; version-specific v3/v4 original extracted text selected sections/tables compared; direct v4 HTML/PDF failed; no visual diff",
+      "decision_key": "spatially-aligned-joint-scene-degradation-conditioning-vs-global-cues",
+      "decision_boundary": "Aligned dense prior vs global/shuffled; extra scene information/capacity and training variation not isolated; Table3 vs appendix C.1 normal numerical inconsistency; no independent mobile or cross-camera evidence.",
+      "verdict": "GO-E",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2509.17792.md",
+      "independent_replication": "not_performed",
+      "events": [
+        {
+          "type": "material_update",
+          "date": "2026-12-20",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-20_daily.md",
+          "note": "First formal coverage of v4 material experimental update, not new paper: Dec17 submission, Dec18 replacement, Dec19 pending candidate. v3 already reports 28.15 dB; v4 adds Table2 granularity and Table3 factorial swaps, and R2R comparison; selected text version diff. No new official listing batch today."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "ecffec301c92435dca9a4d0b9948b95ba2e7dc0f",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "map": "verified_written_and_readback"
+      }
     }
   ],
   "updated_at": "2026-12-18T10:24:00+08:00",
@@ -14426,6 +14483,15 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2026-12-19_daily.md",
       "note": "AffectEdit, Zero-Shot DIQA, HazeCDG cards and five existing main/cross surveys, map, alphaXiv readback. Partial coverage; DAIR v4 and PixelPrism backlog. No global successful-check watermark advance."
+    },
+    {
+      "date": "2026-12-20",
+      "type": "incremental",
+      "id": "paper-watch-2026-12-20",
+      "new_registry_objects": 1,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2026-12-20_daily.md",
+      "note": "DAIR v4 material update, not new paper. Card/main survey/map/index and alphaXiv membership confirmed. Prior official batch unchanged; candidate backlog, partial coverage."
     }
   ]
 }
