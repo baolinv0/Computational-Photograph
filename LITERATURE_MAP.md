@@ -53,6 +53,9 @@
 - [HazeCDG](papers/arxiv-2612.28660.md) PROBE / Bridge + Boundary refinement：复用退化生成器在同扩散状态的分支差，保持restorer冻结；真实配对PSNR下降，额外推理开销。主[高效生成恢复](surveys/efficient-generative-restoration.md)，连接[数据合成](surveys/imaging-training-data-synthesis.md)。
 - 旧→新：目标/保护验收、任务效用标签和模型内部控制信号均须独立核验；不替换现有采集/ISP。三篇12-17 arXiv v1，12-18公告，12-19首覆盖；[当日审计](archive/PAPER_WATCH_2026-12-19_daily.md)。
 
+### 2026-12-20｜T03：DAIR v4 实质更新（非新论文）
+- [DAIR](papers/arxiv-2509.17792.md) GO-E / Boundary refinement：同骨干重训的条件粒度梯级与2×2先验交换，表2 aligned26.90/global23.52/shuffled22.10；表3退化和场景交换均伤害PSNR。旧机制及六任务28.15在v3已有，v4新增归因对照及R2R强基线。空间条件非纯退化场，等容量普通空间特征与真实跨设备验证待补；主[统一恢复](surveys/universal-restoration-degradation-routing.md)。连接T05/X01；不改变IQA/Capture/私人方案。[审计](archive/PAPER_WATCH_2026-12-20_daily.md)。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
