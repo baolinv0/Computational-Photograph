@@ -375,6 +375,9 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 **2026-11-19｜判断失败的层次：质量表示 vs 输出读出（GO-E，New route + Boundary refinement）**。[Lost in Read-out](papers/arxiv-2611.22564.md) 用冻结 VLM 的多层 linear probe 检查单图质量信息是否存在，发现部分模型虽然 hidden states 含有 MOS 信息，最终 good-vs-poor 文本回答仍与人评不一致；对最后语言层单 neuron closed-form read-out 校准在部分数据改善相关性，但有 prompt/输出格式与文本语义副作用。与 Q-Align 训练式 IQA、EditJudge-Bench 指令事实审计、TrustUIQA metric hacking 是不同评价合同，**不是已证通用好 Judge**。离线 MOS→probe/readout 拟合与跨域审计；在线图像→VLM→已校准答案→独立图像事实与人类偏好验证，Agent 仅潜在使用者。**不变**：可达性、搜索发现性、可选择性独立，不能仅凭此论文改用某个 judge。详见[评价证据与可靠性 living survey](surveys/artifact-grounded-reward-and-verification.md)。
 
+**2026-12-21｜T04 H1/Q5/H2 历史补核**：[SightLine](papers/arxiv-2612.28565.md)（12-17 v1，非今日新作）将表示可读性进一步分离为迁移、因果使用和任务决策收益。低通等级可读与跨模糊/降采样迁移，不代表逐样本错误可预测；自然VQA latent verifier未展示等预算修复增益。图例因果干预不外推为自然图像质量轴的因果结论。旧MOS读出及文档效用路线继续保留，增加同条件内错误、输出证据强基线与选择/修复审计。主[IQA Map](surveys/artifact-grounded-reward-and-verification.md)，PROBE / Counter-evidence + Boundary refinement；不改变采集策略或编辑执行器。
+
+
 
 **2026-11-18｜2024→2026实质扩展而非新数据。** [HDR-VDC观看条件评价](papers/arxiv-2611.20226.md) 的 QoMEX 2024 原作已经公开 HDR/AV1 两视距两亮度人评，2026 arXiv 扩展 35 指标、显示光度模型+PU21+PPS 适配及跨条件消融，标 **material_update** / GO-E / Supporting evidence，不能冒充 2026 首创 HDR-VDC。与 TrustUIQA 的 *是否刷分/跨偏好一致* 是不同评价维度；见 [显示观看条件专题](surveys/display-viewing-conditioned-visual-quality.md)。同像素失真在不同观看条件下的**可见度**不同，但物理内容真实度不由亮度改善。
 
@@ -619,6 +622,8 @@ Topic ID / 稳定问题：
 - Private project implementation/experiment status was not asserted; this run updated public literature only.
 
 ## 变更记录
+
+- 2026-12-21：T04 SightLine 历史补核；[当日审计](archive/PAPER_WATCH_2026-12-21_daily.md)，非新研究通知。
 
 - 2026-12-08：CAPTA/PairFlow 两个 v1 新公告证据；更新 T01/T05 与相关专题/IQA 属性索引。详见 [daily log](archive/PAPER_WATCH_2026-12-08_daily.md)。
 
