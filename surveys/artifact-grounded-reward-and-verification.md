@@ -40,6 +40,7 @@
 | EditJudge-Bench | Q3 | 源图、指令、候选；离线反事实GT | 事实审计 | Benchmark |
 | PreserveReward | Q3/Q1 | 源图、指令、候选 | 双视野教师蒸馏 | Reward |
 | Lost in Read-out | H1，Q2 | 图像 | 中间表征、语言读出；离线MOS | 校准 |
+| SightLine | H1/Q5/H2；因果与误差审计 | NR单图+问题、pre-answer/connector或输出可观察证据；离线受控图例标签、低通等级、VQA/程序真值 | 分组probe、certified activation intervention、同容量verifier比较 | 可读性≠使用/纠错收益；非MOS或通用Judge |
 | R²LR | H1 | 编辑评价输入；离线人工锚点与自动标签 | EM校准 | Reward训练 |
 | TrustUIQA | H1，Q2/Q4 | 依受测指标；离线多来源人评 | 跨来源与刷分审计 | Benchmark |
 | LiveSeed | H2 | 生成中间状态 | attention entropy | 剪枝 |
@@ -231,6 +232,10 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 
 **新判断**：诊断“Judge 不会判断”时应先测 hidden representation probe 的容量上界，再决定是否改读出、增加标注、换模型；**保持**既有可达性/可发现性/可选择性分离，不以此推断所有修图 VLM 打分都可被单 neuron 修好。**系统**离线 MOS+heldout prompts→probe→closed-form calibration→跨域、人评及副作用；在线源图/候选→评分读出→独立保真证据→选择（Agent 控制非本文结果）。**行动**：暂不替换任何 Judge，等预算固定候选集比较 answer/probe/readout 与人工 winner/ROI 泄漏/跨场景稳定性。
 
+### 可读、可迁移、可使用、可决策是四个不同层次：SightLine（2026-12-21 历史补核）
+
+[SightLine](../papers/arxiv-2612.28565.md)（12-17 v1，12-20候选；PROBE/Counter-evidence）不是通用IQA新模型。受控图例中替代标签写入后被独立probe确认，但答案路径仍读取打印值；自然图像中仅有预测证据而无合法质量轴干预。Appendix F.3/Table27 四模型五任务的低通等级R² .76–.98，blur↔downscale 37/40迁移胜匹配像素probe；Gaussian noise跨算子失败。去除条件均值后逐样本任务损失最佳connector R²=.031、CI跨零。F.4等容量与视觉访问对照中自然路径latent verifier grounding AUROC差-.1011，BoN近似，typed repair无显著增量且效能不足。**修正判断：**先检查表征信息有无与读出，再用同源条件内任务真值审计是否能预测错误、可干预时做独立写入检查、最后做固定候选/预算控制；不可用等级或MOS相关性替代单样本任务可靠性。Lost in Read-out是MOS读出校准，DIQA是当前读者文字效用，此处是VQA错误；标签不同，不构成直接反驳。H2强基线：图像、问题、输出与概率特征相同，额外hidden states是否改善实际选优/修复；离线分组配对，在线独立校准，Agent动作价值仍未证。相邻[resolution escalation](https://arxiv.org/abs/2612.25938)仅摘要，待补错误与可修复性分离。无独立复现。原文 https://arxiv.org/html/2612.28565v1 。
+
 ### 监督标签可靠性：R²LR
 
 > 原记录：2026-12-01｜标注噪声修复与证据获取是两条独立路径。
@@ -332,6 +337,8 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 新增DIGS Q2/H1及属性索引；原有光谱条目保留。
 
 ## References
+
+- [SightLine v1（历史补核）](https://arxiv.org/abs/2612.28565)
 - [ArtiVidRM v1](https://arxiv.org/html/2611.07301v1)
 - [VideoScore (2024)](https://arxiv.org/abs/2406.15252)
 - [NightIQA + CIE/GT 既有综合](low-light-iqa-and-gt-validity.md)
