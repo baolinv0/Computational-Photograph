@@ -97,6 +97,8 @@
 
 ## 专题
 
+- 2026-12-21 历史补核：[IQA Map](artifact-grounded-reward-and-verification.md) H1/Q5/H2 增加 [SightLine](../papers/arxiv-2612.28565.md) 的表征可读性、因果使用及任务误差分离；[日志](../archive/PAPER_WATCH_2026-12-21_daily.md)，非新作。
+
 ### 2026-12-03 补充｜同场景参考可靠性与候选早退
 - [非配准导引恢复](unaligned-guided-restoration.md)：CoRest（T03/T01）训练期几何指导、在线匹配，GO-E；生成历史复用有指标权衡。
 - [评价与候选验证](artifact-grounded-reward-and-verification.md)：LiveSeed（T04/T06）早期attention熵与同prompt校准，PROBE；首次公开日期未闭环，backfill非新增通知。
