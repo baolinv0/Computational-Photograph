@@ -28,6 +28,7 @@
 | 工作 | 主目标/角色 | 推理时信息依据 | 机制 | 用途 |
 |---|---|---|---|---|
 | Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线光谱模拟与独立色卡审计 | 归一化rg色度、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
+| FaceRoute | Q3/H1；参考身份审计 | refs+candidate+prompt；离线未输入同身份照片、位置/匹配审计 | sim_ref / sim_GT / CP与逐人统计；等sim_ref强度扫描 | 路由评估，非新Reward；无GT线上选择未验 |
 | AffectEdit | Q3/H1/H2；评价审计 | 源图+候选+目标；离线人评与swap/identity探针 | 情感变化×DINO全局场景软门；标量 | 批量筛选；无闭环训练证据 |
 | Zero-Shot DIQA | Q5/H1；任务效用 | 单图NR、转录token和白盒内部信号；离线人工文字GT+三独立现代OCR | 低置信分位、attention/logit-lens/DoLa，标量 | 当前读者可读性，非通用质量 |
 | DIGS | Q2/H1；NR评价 | 单张RGB、无源参考；离线MOS/合成severity与KonIQ-Dev选步 | 冻结SDXL反演latent统计；标量/patch探针 | 感知评价，候选选优未验 |
@@ -132,6 +133,9 @@ VideoScore (2024)、VideoAlign/VideoScore2 (2025) 与 VisionReward (2026) 是该
 NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity.md)、CheckDistill 的结构清单是**不同任务的共同抽象机制**。它们对视频偏好和对真实修图的结论条件不同，不是假定已能无缝迁移的成熟系统。
 
 ## Q3 目标一致性
+
+**参考身份与复制的反证（2026-12-22）**：[FaceRoute](../papers/arxiv-2612.30379.md) 在两冻结editor中增强参考权重改善跨照片身份，同时增加CP、轻降美学。按sim_ref匹配简单强度扫描后，37个in-range身份和36个CP比较校正后均无可分辨额外收益（非等效）。推理可观察ref，留出同身份照片仅作离线审计；应分别测身份位置、逐人最差值、复制倾向和目标语义。主综合见[多参考控制](multi-reference-executable-scene-control.md)。H1：同参考指标可能偏向复制，不把FR参照误作新场景真实GT；H2候选选择独立收益未验。
+
 是否完成目标操作，且未修改不该修改的区域？与审美偏好分离。
 
 ### 定量空间目标与测量下限：RulerBench
