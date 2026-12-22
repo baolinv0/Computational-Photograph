@@ -450,6 +450,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T06｜Agent、动作与闭环控制
 
+**2026-12-22：控制对象的两种扩展。** [AutoIR](papers/arxiv-2612.30322.md) 将离线退化模拟器和专用执行器纳入研发闭环（5对目标域support；固定Swin诊断增益占主，非盲自主发现）；[主AgenticIR survey](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)。[FaceRoute](papers/arxiv-2612.30379.md) 在冻结编辑器内部强化参考key访问，匹配简单强度后复杂路由无可靠增量（不证明等效）；[多参考survey](surveys/multi-reference-executable-scene-control.md)、[IQA Q3/H1](surveys/artifact-grounded-reward-and-verification.md) 分开跨照片身份、复制、位置绑定。两者均 GO-E，非联合系统；固定简单基线/完整预算，不改当前项目。T05标定合成与X01开发成本交叉。
+
 **2026-12-05｜相对空间目标可度量（Bridge）**：[RulerEdit](papers/arxiv-2612.06292.md)将相对长度和方向转为3D可渲染控制，区分Agent构造、执行器跟随、测量误差；强2D条件已贡献大部分收益。主[可执行空间控制](surveys/multi-reference-executable-scene-control.md)，连接T04 Q3；非AUTOREF多参考身份绑定突破。
 
 **2026-11-27：几何作为历史证据地址，而非仅目标布局。** [LayoutRecall](papers/arxiv-2611.33885.md) 为 T06/T02/T05/X01 的 Bridge + Boundary refinement，给定框与相机，以object-local表面记忆检索此前可见的appearance token。Table5 synthetic十轮 Back=23.75/19.18/15.71 dB (full/last2/no memory)，支持历史可用性；训练GT历史、推理生成历史；真实序列仅10条，原始历史同预算检索尚欠。与MAGPIE几何目标验证、[AutoRef](papers/arxiv-2609.35530.md)冻结harness搜索互补，非直接继承或同任务。详见[主专题](surveys/multi-reference-executable-scene-control.md)。AutoRef v1 Table4/Appendix I 本轮历史回填：等采样数去定向修订7.37→6.99；Qwen五参考1.89→1.87，不把作者hard-failure判定等同绝对不可达。无独立复现。
