@@ -225,6 +225,9 @@ RAW → 曝光序列 → MEF/NR-IQA 选优得到目标；训练 MES-Net、MEF-Ne
 ### 退化模型的生命周期（2026-12-19）
 [HazeCDG](../papers/arxiv-2612.28660.md) 主归属[高效生成恢复](efficient-generative-restoration.md)：LHD离线学习的HazeGen不再只是数据生产工具，推理时读分支差得到退化方向；原restorer冻结。真实配对PSNR下降是直接边界，适配HazeGen需新paired监督，不能宣称数据生成模型已成为物理可逆观测算子。数据阶段学到的退化知识是否可复用，需单独评估同扩散状态可比性与执行成本。
 
+### 2026-12-22｜少量配对标定闭环：AutoIR（交叉连接）
+[Canonical](../papers/arxiv-2612.30322.md)，[主AgenticIR综述](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)。5对目标域HQ/LQ标定可执行退化链→对其他clean合成配对→训练专用restorer→验证反馈修订。固定Swin的DC贡献大于换架构（Table3 27.16→27.20 dB）；合成库内证据，SIDD不胜强基线；不是无配对PGT。需等预算比较程序化退化拟合和LLM，以及跨相机数据分布/真实GT，不更换已有合成协议。
+
 ## 证据与瓶颈
 
 ### 当前可以维持的判断
