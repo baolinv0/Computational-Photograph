@@ -1,5 +1,7 @@
 # 持续专题综述索引
 
+> 2026-12-22：T06 [AgenticIR主综述](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 新增离线专用恢复器研发（AutoIR）；[多参考控制](multi-reference-executable-scene-control.md) 新增FaceRoute等强度归因，交叉[IQA Map](artifact-grounded-reward-and-verification.md)、[成像训练数据](imaging-training-data-synthesis.md)。两新canonical；不复制技术正文。[日志](../archive/PAPER_WATCH_2026-12-22_daily.md)。
+
 > 2026-12-20：[统一恢复](universal-restoration-degradation-routing.md) DAIR v4实质版本差分：条件粒度、空间配准、场景/退化交换；非新论文。[日更审计](../archive/PAPER_WATCH_2026-12-20_daily.md)。
 > 2026-12-18 日更（独立于W51）：[端侧部署](mobile-isp-and-event-hdr-efficiency.md) AKQ+UWE；[文字事实保真](scene-text-faithfulness-and-reasoning.md) DMRD；[多轮保真](multi-turn-editing-preservation.md) MIRAGE v2真实图和人工泄漏审计，交叉[IQA](artifact-grounded-reward-and-verification.md)及[多参考](multi-reference-executable-scene-control.md)。[日志](../archive/PAPER_WATCH_2026-12-18_daily.md)。
 
