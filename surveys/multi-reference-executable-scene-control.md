@@ -15,6 +15,8 @@ T06 主 / T02,T04,T05,X01 | 2026-11-26 初建。与 [CameraPaper AgenticIR](http
 
 | [DreamLite2](../papers/arxiv-2612.12225.md) (2026-12-08) | 1–4 refs+指令→紧凑DiT内部来源RoPE和混合attention→4步端侧编辑 | 执行器而非harness；参考数增加导致平台特异成本，详见[端侧部署](mobile-isp-and-event-hdr-efficiency.md) |
 
+| [FaceRoute](../papers/arxiv-2612.30379.md) (2026-12-18) | refs+prompt→冻结editor内参考key强度控制 | training-free；跨照片身份与复制倾向分测；同强度复杂路由未获可靠增量 |
+
 ## 证据与判断更新
 DreamLite2增加执行器/部署维度：AUTOREF优化输入组织和候选搜索，DreamLite2压缩实际执行器，二者互补但未被联合验证。Table6 1024²四步 iPhone 1→4 refs 2.782→5.333s，Xiaomi 6.866→44.975s；因此harness的参考选择不能只看语义相关性，需实测参考数和完整调用预算、边际目标达成率。长文本/高精度保真仍待验证；不能据速度断言多参考冲突消解已成熟。
 
@@ -39,9 +41,15 @@ RulerEdit PROBE：文本数字不必由生成器直接解释；规划层先构�
 ### 2026-12-18｜交叉边界：同图相似对象与跨图参考绑定
 [MIRAGE v2](../papers/arxiv-2604.05180.md) 研究同一源图的多实例编辑，不是多参考生成，也不是AutoRef继承。其早期ROI分支→全局细化、背景轨迹约束可作为可执行空间控制候选；200真实图人工泄漏审计支持局部执行价值，但全图伪影和跨参考身份、布局冲突尚待验证。主专题：[多轮编辑保真](multi-turn-editing-preservation.md)。不以单图结果改变多参考策略或新增重复正文。
 
+### 2026-12-22｜参考强度与身份绑定必须分开（FaceRoute）
+
+[FaceRoute](../papers/arxiv-2612.30379.md) T06/T02/T04，GO-E / Counter-evidence + Boundary refinement。冻结Qwen/FLUX，目标query到参考key加log(alpha)，全参考或脸部key；无需训练。MultiID-Bench P2 Qwen W1.5 sim_GT .3892→.4214，同时sim_ref .5466→.6056、CP .1848→.2289（Table1 IQR汇总）。1125个3–5人MultiHuman，FLUX Multi-ID27.9→34.3，人数85.0→84.9%。§8：43比较中37/36落入face-local强度扫描的身份/复制插值范围，校正后无可靠额外收益；非等效证明，P3小、回顾性匹配、有限seed。复杂路由可改变参考访问强度，但不能据此归因绑定、内容解耦。既有MultiID-Bench跨照片GT审计为直接前序；AutoRef在外层组织/选候选、MAGPIE显式几何与此互补（分析推断）。
+旧判断：更精细的参考路由可能改善绑定；新判断：必须在匹配参考强度或sim_ref下证明跨照片身份、复制倾向和逐人绑定的增量。不变：可达、发现、选择分测。在线refs+prompt→可选logit强度控制→固定editor→独立绑定/质量验收；离线用未输入同人照片、逐人最差值与位置标注审计；无GT在线强度自动选择尚未验证。固定seed/预算、先简单alpha sweep，再复杂路由；不盲目加入Agent。IQA Map Q3/H1交叉；原文 https://arxiv.org/html/2612.30379v1 。
+
 ## 完整系统与行动
 目标由指令/引用关系定义；在线 parse→结构控制→候选→独立评价；离线从数据筛选/结构监督训练 adapter 或独立 harness 搜索；Agent 控制层独立记录 proxy 失败和 final output 失败。成本分别统计构造/校验/生成/人工，不能只报 generator。最小测试 fixed refs/target/seed/train budget，先无 proxy vs frozen proxy，再与适配、2D及等预算 sampling对照。若目标只涉及 texture/color，不使用几何 proxy。GO-E for structural composition only.
 ## 缺口
+FaceRoute：自动选择强度、独立位置绑定、人评自然度、预注册等强度多seed检验仍待补；不能将参考相似度当跨照片身份真值。
 MAGPIE 代码/权重实可用性、正式人评 final fidelity、开放多参考冲突、与 AutoRef 同数据同预算匹配、ContextGen/ConsistCompose/SeeThrough3D 原文及 NVIDIA 3D-guided blueprint 实现；这些是 backlog，不是独立复现或新作。历史锚点不占新增名额。
 ## References
 - https://arxiv.org/html/2611.33885v1 (LayoutRecall)
