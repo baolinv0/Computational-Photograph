@@ -219,3 +219,8 @@
 
 
 - [高效生成式图像恢复](efficient-generative-restoration.md)：FADIR（T03/X01，推理期双误差控制与保真—感知工作点）。
+
+### 2026-12-23｜验收合同、多参考评估与Live重选帧
+- [IQA Map](artifact-grounded-reward-and-verification.md)：Agentic Verification Q3/H1/H2，工具证据与选择收益分开。
+- [多参考可执行控制](multi-reference-executable-scene-control.md)：AutoRef v2跨评价器支持及单目标边界。
+- [Live/Reframe主专题（CameraPaper）](https://github.com/baolinv0/CameraPaper/blob/main/trend_analysis/Reframe_3D_Live_Research_2026-09-20.md)：LiveMoRe真实数据与几何/光度分离；[Capture Map](task-conditioned-capture-selection.md) C4/CH1连接。 [审计](../archive/PAPER_WATCH_2026-12-23_daily.md)
