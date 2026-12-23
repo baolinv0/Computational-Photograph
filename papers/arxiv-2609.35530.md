@@ -14,3 +14,6 @@ Appendix I Qwen-Image-Edit-2511 3/4/5 refs：5.06→6.95 / 4.44→5.69 / 1.89→
 - https://arxiv.org/abs/2609.35530 ; https://arxiv.org/html/2609.35530v1 (Table4, §7, Appendix I)
 - https://github.com/KuOnoda/AutoRef (原作者给出代码链接；未复现)
 - [主专题](../surveys/multi-reference-executable-scene-control.md)
+
+## 2026-12-23 material update: arXiv v2 (2026-12-21)
+原v1保留；v2 Appendix H.8/Table18新增跨评价器审计（v1无此小节、无Table18及HPSv3）。同一搜索后harness、133 held-out四参考任务：原搜索评价器5.72→7.37；GPT-5 5.23→6.99，配对差95% CI[1.51,2.01]；Gemini 2.5 Flash 3.47→4.92 [1.09,1.83]。DINO人物 .530→.515，差CI[-.044,.015]；对象 .585→.611 [-.015,.069]；背景 .420→.486 [.012,.120]；HPSv3 10.24→10.14，CI跨零。Table17 paired Best-of-3增益1.36 [0.92,1.77]；IPR +.35 p=.049、OmniContext best-of-3 +.21 p=.084、Nano Banana Pro +.17 p=.41，不能宣称全面胜过。v1已有人工评估，不能算新实验。判断：综合质量增益不只依赖一个评价器，仍未证人物身份或审美改善；作者新增审计非独立复现，单次harness搜索种子与更广域泛化未隔离。GO-E Update; T06/T04 H1/H2, Supporting evidence + Boundary refinement。原有Agent收藏不重加。原文 https://arxiv.org/html/2609.35530v2 。
