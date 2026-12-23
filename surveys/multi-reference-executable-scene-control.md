@@ -46,6 +46,10 @@ RulerEdit PROBE：文本数字不必由生成器直接解释；规划层先构�
 [FaceRoute](../papers/arxiv-2612.30379.md) T06/T02/T04，GO-E / Counter-evidence + Boundary refinement。冻结Qwen/FLUX，目标query到参考key加log(alpha)，全参考或脸部key；无需训练。MultiID-Bench P2 Qwen W1.5 sim_GT .3892→.4214，同时sim_ref .5466→.6056、CP .1848→.2289（Table1 IQR汇总）。1125个3–5人MultiHuman，FLUX Multi-ID27.9→34.3，人数85.0→84.9%。§8：43比较中37/36落入face-local强度扫描的身份/复制插值范围，校正后无可靠额外收益；非等效证明，P3小、回顾性匹配、有限seed。复杂路由可改变参考访问强度，但不能据此归因绑定、内容解耦。既有MultiID-Bench跨照片GT审计为直接前序；AutoRef在外层组织/选候选、MAGPIE显式几何与此互补（分析推断）。
 旧判断：更精细的参考路由可能改善绑定；新判断：必须在匹配参考强度或sim_ref下证明跨照片身份、复制倾向和逐人绑定的增量。不变：可达、发现、选择分测。在线refs+prompt→可选logit强度控制→固定editor→独立绑定/质量验收；离线用未输入同人照片、逐人最差值与位置标注审计；无GT在线强度自动选择尚未验证。固定seed/预算、先简单alpha sweep，再复杂路由；不盲目加入Agent。IQA Map Q3/H1交叉；原文 https://arxiv.org/html/2612.30379v1 。
 
+### 2026-12-23｜AutoRef v2: 跨评价器审计与分目标边界
+[原卡更新](../papers/arxiv-2609.35530.md)，v2 Dec21；Appendix H.8/Table18对同133留出四参考任务复评，GPT-5 5.23→6.99、Gemini2.5 Flash 3.47→4.92，配对差区间均正；DINO人物和HPSv3无可靠改善，背景DINO改善。Table17对Best-of-3有可靠增量，但对Nano Banana Pro未证优势。旧→新：优化单评价器有过拟合疑虑→跨两模型评分改善支持综合任务收益→不变：单次搜索及单目标身份/美学、工具成本和失败边界未解决。v1人评不是v2新证据。
+[Agentic Verification](../papers/arxiv-2612.32764.md)为互补检查路线：先冻结任务合同，再执行候选验收；未证明与AutoRef联合收益。在线保持独立验收与预算，离线固定生成器/任务拆分搜索harness，再换独立评价器与逐参考真值审计；不因分数提升替换身份绑定执行器。
+
 ## 完整系统与行动
 目标由指令/引用关系定义；在线 parse→结构控制→候选→独立评价；离线从数据筛选/结构监督训练 adapter 或独立 harness 搜索；Agent 控制层独立记录 proxy 失败和 final output 失败。成本分别统计构造/校验/生成/人工，不能只报 generator。最小测试 fixed refs/target/seed/train budget，先无 proxy vs frozen proxy，再与适配、2D及等预算 sampling对照。若目标只涉及 texture/color，不使用几何 proxy。GO-E for structural composition only.
 ## 缺口
