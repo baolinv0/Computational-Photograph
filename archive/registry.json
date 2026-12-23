@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-22",
+  "updated_on": "2026-12-23",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.; 2026-12-20: repeated Dec18 five official categories, selective keyword/open and 28 name queries since Dec5, DAIR v4 material delta newly verified; no global watermark advance.; 2026-12-21: Dec18 official batch unchanged; selected keyword/open and 28 author index queries; SightLine historical backfill, no complete coverage watermark advance.",
@@ -6108,20 +6108,21 @@
         "selection"
       ],
       "map_change": [
+        "Supporting evidence",
         "Boundary refinement"
       ],
       "decision_key": "frozen_generator_harness_search_and_diagnosis_correction_boundary",
-      "decision_boundary": "Known covered by 2026-11-17, exact first coverage unknown; same-count revision ablation exists but targeted error-level correction not isolated.",
+      "decision_boundary": "Known covered by 2026-11-17, exact first coverage unknown; same-count revision ablation exists but targeted error-level correction not isolated. v2 independent-evaluator models support aggregate scores on same 133 held-out examples; DINO person and HPSv3 improvements not established.",
       "kind": "paper",
       "topic": "Agent",
       "main_theme": "T06",
       "verdict": "GO-E",
-      "source": "https://arxiv.org/abs/2609.35530v1",
-      "source_version": "v1",
+      "source": "https://arxiv.org/html/2609.35530v2",
+      "source_version": "v2",
       "earliest_source": "arxiv_v1; earlier public evidence not exhaustive",
       "arxiv_v1_first_submitted": "2026-09-28",
-      "checked_on": "2026-11-27",
-      "verification_scope": "v1_original_selected_methods_tables_and_appendix",
+      "checked_on": "2026-12-23",
+      "verification_scope": "v1 original and v2 H.8/Table18, Table17 checked; human study already v1; no independent replication",
       "independent_replication": "not_performed",
       "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2609.35530.md",
       "canonical_survey": "surveys/multi-reference-executable-scene-control.md",
@@ -6132,13 +6133,21 @@
           "new_alert": false,
           "brief": "archive/PAPER_WATCH_2026-11-27_daily.md",
           "note": "Known covered by 2026-11-17, exact first coverage unknown; same-count revision ablation exists but targeted error-level correction not isolated."
+        },
+        {
+          "type": "material_update",
+          "date": "2026-12-23",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-23_daily.md",
+          "note": "v2 submitted Dec21 adds cross-evaluator audit absent in v1; existing Agent membership preserved and verified."
         }
       ],
       "sync": {
-        "github": "verified_written",
-        "github_content_commit": "125e2214c442f90dac8e0ddd0a2b5ba7a84707bd",
+        "github": "verified_written_and_readback",
+        "github_content_commit": "60a3bad559a6b3daad1b1cd34ee9504afc83908a",
         "alphaxiv": "verified_saved",
-        "alphaxiv_folder": "Agent"
+        "alphaxiv_folder": "Agent",
+        "map": "verified_written_and_readback"
       }
     },
     {
@@ -13910,6 +13919,121 @@
         "alphaxiv_folder": "Agent",
         "map": "verified_written_and_readback"
       }
+    },
+    {
+      "kind": "paper",
+      "verdict": "GO-E",
+      "first_public_new_listing_verified": "2026-12-22",
+      "first_covered": "2026-12-23",
+      "checked_on": "2026-12-23",
+      "source_version": "v1",
+      "independent_replication": "not_performed",
+      "id": "arxiv-2612.32764",
+      "title": "Agentic Verification for Faithful Image Editing",
+      "authors": "Silong Yong; Yu Duan; Yilin Wang; Mang Tik Chiu; Ayush Shrivastava; Zhixin Shu; Yuqian Zhou; Xu Ma; Ding Liu; Lingzhi Zhang; Eli Shechtman; Sohrab Amirghodsi; Yaqi Xie; Katia Sycara; Xiaohang Zhan",
+      "aliases": [
+        "Agentic Verification"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T06",
+        "T05",
+        "T02"
+      ],
+      "system_roles": [
+        "evaluation",
+        "data",
+        "selection",
+        "training"
+      ],
+      "map_change": [
+        "Bridge",
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "earliest_public_verified": "2026-12-22",
+      "arxiv_v1_first_submitted": "2026-12-17",
+      "earliest_source": "official new listing; submission metadata Dec17; earlier distinct public source not established",
+      "source": "https://arxiv.org/html/2612.32764v1",
+      "canonical_survey": "surveys/artifact-grounded-reward-and-verification.md",
+      "decision_key": "precommitted_task_verification_recipe_and_specialist_tools",
+      "decision_boundary": "Tools main contributor; fixed checks strong; matched filtering precision does not guarantee selection; global tone overconstraint; no universal advantage.",
+      "verification_scope": "official v1 selected methods, tables and limitations",
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "2063a5c2e7eaaf2caa3754514944c2201ff54d54",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "map": "verified_written_and_readback"
+      },
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.32764.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-23",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-23_daily.md",
+          "note": "Dec22 official listing; checked original and archived; map and membership readback confirmed."
+        }
+      ]
+    },
+    {
+      "kind": "paper",
+      "verdict": "GO-E",
+      "first_public_new_listing_verified": "2026-12-22",
+      "first_covered": "2026-12-23",
+      "checked_on": "2026-12-23",
+      "source_version": "v1",
+      "independent_replication": "not_performed",
+      "id": "arxiv-2612.35101",
+      "title": "Beyond the Cover: Motion Alignment Meets Reference-Guided Refinement for Live Photo Enhancement",
+      "authors": "Wenrui Li; Zitong Hu; Boyun Li; Yeyu Chai; Jiantao Zhou; Xiaopeng Fan",
+      "aliases": [
+        "LiveMoRe",
+        "LiveSpectrum-1.6K"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T01",
+        "T02",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "data"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "earliest_public_verified": "2026-12-22",
+      "arxiv_v1_first_submitted": "2026-12-21",
+      "earliest_source": "official Dec22 new listing; v1 dated Dec21; earlier distinct source not established",
+      "source": "https://arxiv.org/abs/2612.35101",
+      "canonical_survey": "https://github.com/baolinv0/CameraPaper/blob/main/trend_analysis/Reframe_3D_Live_Research_2026-09-20.md",
+      "decision_key": "live_reselection_temporal_reference_geometry_photometry_split",
+      "decision_boundary": "Nearest-cover pseudo-GT not arbitrary timestamp truth; no GT for random target frames; LiveMoments not compared; no mobile runtime.",
+      "verification_scope": "arXiv listing and alphaXiv extracted original v1 sections III–VII Tables I–V; official direct fulltext failed",
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "8a692e988f387286d2cd8d3adbd938dfd45ee7df",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "map": "verified_written_and_readback"
+      },
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.35101.md",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-23",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-23_daily.md",
+          "note": "Dec22 official listing; checked original and archived; map and membership readback confirmed."
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-18T10:24:00+08:00",
@@ -14675,6 +14799,16 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2026-12-22_daily.md",
       "note": "Two T06 papers; four canonical surveys across two repositories; map/index and alphaXiv memberships read back. Five category listings 1151 records including replacements/cross-lists; selective screening, broad discovery and 28 researcher queries; no global coverage watermark advanced."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "incremental_and_material_update",
+      "id": "paper-watch-2026-12-23",
+      "new_registry_objects": 2,
+      "material_updates": 1,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2026-12-23_daily.md",
+      "note": "Dec22 five official category listings selective screening (2605 entries incl cross-lists/replacements); broad discovery plus 20 researcher queries, partial; 2 cards, 1 updated card, 4 surveys and map/index read back; no global success watermark advanced."
     }
   ]
 }
