@@ -28,6 +28,7 @@
 | 工作 | 主目标/角色 | 推理时信息依据 | 机制 | 用途 |
 |---|---|---|---|---|
 | Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线光谱模拟与独立色卡审计 | 归一化rg色度、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
+| Agentic Verification | Q3/H1/H2；合同生成/过滤/选择 | 源图+指令先冻结recipe；候选+工具；离线人工可接受标签 | 区域/属性专项工具、VLM、门控聚合 | 固定候选池选优、数据筛选、训练；不是单一通用IQA |
 | FaceRoute | Q3/H1；参考身份审计 | refs+candidate+prompt；离线未输入同身份照片、位置/匹配审计 | sim_ref / sim_GT / CP与逐人统计；等sim_ref强度扫描 | 路由评估，非新Reward；无GT线上选择未验 |
 | AffectEdit | Q3/H1/H2；评价审计 | 源图+候选+目标；离线人评与swap/identity探针 | 情感变化×DINO全局场景软门；标量 | 批量筛选；无闭环训练证据 |
 | Zero-Shot DIQA | Q5/H1；任务效用 | 单图NR、转录token和白盒内部信号；离线人工文字GT+三独立现代OCR | 低置信分位、attention/logit-lens/DoLa，标量 | 当前读者可读性，非通用质量 |
@@ -197,6 +198,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ### 情感目标的方向与场景保留门：AffectEdit（2026-12-19，Q3/H1/H2）
 [AffectEdit](../papers/arxiv-2612.28798.md) 把情绪达成与场景保留的可补偿加和改为软乘法门：源图/编辑图/目标情绪→DA方向、ES类别概率变化及DINO CLS场景相似C→PAEF=(DA+ES)/2*C。离线1,406编辑人评、62 swap与200 identity控制；Table2无门接受34% swap，乘门0%，top fifth失败4.3→2.1%，全体tau-b .203→.219。Table4滤镜100例PAEF .248 vs Qwen3-VL-32B .050，但总体VLM更强。门并非精细保真或硬否决，情感模型可能被加火/颜色捷径欺骗；留出后CLIP变体不得冒充预先固定。EmoEditor/ESMI是直接审计对象；ReSwap授权交换是互补反事实。旧判断“提高总体排序相关性”→先检查两个极端失败、再排序，必要时独立局部保护/伪影检查。未证候选决策或RL收益。
 
+### 2026-12-23｜预先定义验收合同：Agentic Verification（Q3/H1/H2）
+[原文卡](../papers/arxiv-2612.32764.md)。ReSwap固定图像对交换授权，AffectEdit审计保护门；本次把这些评价问题桥接到可执行工具合同（综合关系，非直接继承）。输入源图+指令先冻结recipe，再对每个候选调用几何/颜色/OCR/身份等专项检查及VLM；离线人工审计真值，输出逐项与聚合得分、门控。1000人审对，同保留437对，直接VLM .71/.49、EditReward .75/.52、合同 .84/.58 precision/recall；Table5无工具precision .702、固定检查 .817、完整 .838；主要增量是工具，任务适配并非处处必要。全局影调合法变化可能被拒，必须独立审计。
+
 ## Q4 美学与偏好
 复用[个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)作为详细专题。区分无缺陷、自然度、群体审美与个人偏好；本页仅维护跨专题索引，不重复正文。
 
@@ -300,6 +304,10 @@ MorEdit中定位、mask、执行三类失败分别触发ReGround/ReMask/ReEdit�
 | C2C | 缺陷token对两张图attention | patch负credit | 注意力确实定位缺陷；空间credit与动作因果相关性待验 |
 作者表1同骨干Flow-GRPO→C2C ImgEdit FLUX 4.01→4.05、Qwen4.37→4.38；表2中文两骨干均下降，Qwen EN也下降；表3固定ρ0/0.25/0.5/1为4.37/4.33/4.35/4.28，后40%启用0.5为4.38；反序Gemini pairwise多数平局（66.2–76.9%）。不是人评。**旧→新**：空间定位可能提供低标注训练信号，但更强局部惩罚可能恶化整体编辑；须独立审计定位、授权、训练收益。注意力不等于因果归因，未有密集定位GT及同预算随机/显式框/oracle对比。PROBE，不替换judge或现有Agent。在线候选选择与训练credit不同；部署时不需要训练judge。最小判别：固定候选、评分与预算，比随机热图、框、attention和人工oracle，分别测定位正确率、独立人评及训练结果。训练额外成本待核验。
 - [SpatialReward](https://arxiv.org/abs/2602.07458) · [SpatialFlow-GRPO](https://arxiv.org/abs/2606.26872) · [RC-GRPO-Editing](https://arxiv.org/abs/2604.09386) · [C2C v1](https://arxiv.org/html/2612.18134v1)
+
+### 2026-12-23｜H2：选择收益不能由过滤precision替代
+Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑收益；K16对随机人评胜率约.52。区分可达/发现/选择；离线筛数据、在线排序与RL奖励三种用途各自验收。全部候选失败时输出最高分仍不代表合同通过。固定候选、预算、人工授权真值，比较直接VLM/固定工具/任务合同；报告选择regret、合法全局调色误拒及成本。
+[AutoRef v2](../papers/arxiv-2609.35530.md)跨评价器复评为H1支持：GPT-5与Gemini整体分数改善，但DINO人物/HPSv3无可靠改善；不是独立人评复现，具体目标仍分账。
 
 ## 完整方案
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
