@@ -736,3 +736,9 @@ v0.1 建立时直接访问上述几篇 arXiv 页面未取得内容，当时没�
 
 See [weekly snapshot](Recent_Papers_2026-12-11.md).
 
+
+### 2026-12-23｜Topic Update
+- T04/T06/T05： [Agentic Verification](papers/arxiv-2612.32764.md) GO-E，先定义合同再执行专项测量；工具贡献大于复杂合同，过滤precision≠候选选择收益。[IQA Map](surveys/artifact-grounded-reward-and-verification.md) Q3/H1/H2。
+- T06/T04：[AutoRef v2](papers/arxiv-2609.35530.md) material update：跨评价器综合分数改善，人物/审美未证增量；[多参考控制](surveys/multi-reference-executable-scene-control.md)。
+- T03/T01/T02/T05/X01：[LiveMoRe](papers/arxiv-2612.35101.md) GO-E，真实多录制参考与局部几何/光度分离；[Live主专题](https://github.com/baolinv0/CameraPaper/blob/main/trend_analysis/Reframe_3D_Live_Research_2026-09-20.md)，[Capture Map](surveys/task-conditioned-capture-selection.md) C4/CH1交叉；最接近封面GT不等于任意时刻真值。
+- [发现与回执](archive/PAPER_WATCH_2026-12-23_daily.md)；均未独立复现；不推进全局覆盖水位。
