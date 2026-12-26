@@ -31,6 +31,9 @@
 ### 目标验收的非补偿约束（2026-12-19）
 [AffectEdit / IQA Map Q3](artifact-grounded-reward-and-verification.md) 在情感编辑中证明加权和可能偏好identity或场景替换；全局语义软门保留了光照颜色改变的自由度，但不能代替局部结构保真。主证据见[canonical](../papers/arxiv-2612.28798.md)，与ATune属性目标互补，未验证摄影属性控制或审美偏好。系统接口：目标属性方向、授权保护、视觉伪影分别验收，确定性算子依旧作为强基线。
 
+### 摄影建议与编辑器可达集（2026-12-26）
+[ShotPath](../papers/arxiv-2612.38876.md)学习专家前后图支持的动作方向，在线输出文字而非滑杆或已执行结果。与ATune的属性目标→确定性执行器互补；前后对支持一个合理目标，不等于唯一审美或实际执行可达。主[摄影指导专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)，不复制技术正文。
+
 ## 证据与判断
 **ATune（新，2026-11-12 arXiv v1）**的贡献分为两层：
 - 离线：从非配对优质图像的合成退化中学到13维属性目标，减少人工pair的依赖；目标性质偏向**平均质量改善**，不是个体偏好或B图精准模仿。
