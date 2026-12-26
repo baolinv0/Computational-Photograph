@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-23",
+  "updated_on": "2026-12-26",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.; 2026-12-20: repeated Dec18 five official categories, selective keyword/open and 28 name queries since Dec5, DAIR v4 material delta newly verified; no global watermark advance.; 2026-12-21: Dec18 official batch unchanged; selected keyword/open and 28 author index queries; SightLine historical backfill, no complete coverage watermark advance.",
@@ -14034,6 +14034,120 @@
           "note": "Dec22 official listing; checked original and archived; map and membership readback confirmed."
         }
       ]
+    },
+    {
+      "id": "arxiv-2612.38876",
+      "title": "ShotPath: Evaluating and Improving Photographic Guidance with Before-After Image Pairs",
+      "authors": "Tian Qiu; Hui Liu; Kecheng Chen; Haoliang Li",
+      "aliases": [
+        "ShotPath",
+        "ShotPilot"
+      ],
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T02",
+        "T04",
+        "T05",
+        "T01"
+      ],
+      "system_roles": [
+        "target",
+        "data",
+        "policy",
+        "evaluation",
+        "training"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "canonical_survey": "https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md",
+      "decision_key": "photographic_guidance_after_pair_supervision",
+      "decision_boundary": "After is one demonstrated outcome, not causal capture log or exhaustive target; no actual re-shoot or mobile deployment.",
+      "verification_scope": "arXiv v1 HTML selected sections 3–5, Tables 1–3, E10/E11, Appendix B",
+      "kind": "paper",
+      "topic": "Agent",
+      "verdict": "GO-E",
+      "earliest_public_verified": "2026-12-23",
+      "arxiv_v1_first_submitted": "2026-12-23",
+      "earliest_source": "arXiv v1 record; earlier distinct source not established; actual initial announcement date not individually resolved",
+      "first_covered": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "source_version": "v1",
+      "source": "https://arxiv.org/abs/2612.38876",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.38876.md",
+      "independent_replication": "not_performed",
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "d3029193e1e5da99c4103a517cf028142091bdcd",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "map": "verified_written_and_readback"
+      },
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-26",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-26_daily.md",
+          "note": "Original HTML selected evidence checked; new v1 after Dec22 previously scanned official listing; canonical card, surveys, map and alphaXiv membership verified."
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612.39266",
+      "title": "Rethinking Inference Acceleration for Instruction-Based Image Editing: Disentangling Quality, Fidelity, and Computational Cost",
+      "authors": "Aman Mussa; Yuan Gao; Jiawen Wu; Pengfei Zhang; Bo Xin; Madina Mansurova; Yanwei Fu",
+      "aliases": [
+        "EditPace"
+      ],
+      "main_theme": "X01",
+      "secondary_themes": [
+        "T04",
+        "T02",
+        "T06"
+      ],
+      "system_roles": [
+        "execution",
+        "evaluation",
+        "deployment"
+      ],
+      "map_change": [
+        "Counter-evidence",
+        "Engineering maturity"
+      ],
+      "canonical_survey": "https://github.com/baolinv0/Computational-Photograph/blob/main/surveys/diffusion-inference-caching-forecasting.md",
+      "decision_key": "editing_acceleration_matched_latency_step_baseline",
+      "decision_boundary": "Full-step output is reference model fidelity, not scene truth. Combined stack no speed-matched fewer-step comparison; A800 not mobile.",
+      "verification_scope": "arXiv v1 HTML selected sections 2–4, 7, 9.6, 20 and conclusions",
+      "kind": "paper",
+      "topic": "Agent",
+      "verdict": "GO-E",
+      "earliest_public_verified": "2026-12-23",
+      "arxiv_v1_first_submitted": "2026-12-23",
+      "earliest_source": "arXiv v1 record; earlier distinct source not established; actual initial announcement date not individually resolved",
+      "first_covered": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "source_version": "v1",
+      "source": "https://arxiv.org/abs/2612.39266",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.39266.md",
+      "independent_replication": "not_performed",
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "4b04688d048dd1f10662ddb669cdcecd58d0444f",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "map": "verified_written_and_readback"
+      },
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2026-12-26",
+          "new_alert": true,
+          "brief": "archive/PAPER_WATCH_2026-12-26_daily.md",
+          "note": "Original HTML selected evidence checked; new v1 after Dec22 previously scanned official listing; canonical card, surveys, map and alphaXiv membership verified."
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-18T10:24:00+08:00",
@@ -14809,6 +14923,15 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2026-12-23_daily.md",
       "note": "Dec22 five official category listings selective screening (2605 entries incl cross-lists/replacements); broad discovery plus 20 researcher queries, partial; 2 cards, 1 updated card, 4 surveys and map/index read back; no global success watermark advanced."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "incremental",
+      "id": "paper-watch-2026-12-26",
+      "new_registry_objects": 2,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2026-12-26_daily.md",
+      "note": "Partial Dec23–25 open and arXiv category discovery, alphaXiv broad retrieval, eight author-name queries with poor recall; no global watermark advance. Two canonical cards, five affected survey pages, index and collection read back."
     }
   ]
 }
