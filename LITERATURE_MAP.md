@@ -1,5 +1,10 @@
 # 影像研究文献地图：从单篇论文到系统认识
 
+## 2026-12-26｜摄影建议证据与等时延加速审计
+- T06/T02/T04/T05/T01 [ShotPath](papers/arxiv-2612.38876.md) GO-E / Bridge：专家 before/after 提供离线动作方向监督，在线仍仅输入待改善图+query，输出建议。不是实际采集闭环或唯一摄影GT；主[摄影指导](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)，交叉[IQA](surveys/artifact-grounded-reward-and-verification.md)、[Capture](surveys/task-conditioned-capture-selection.md)、[摄影目标](surveys/photo-attribute-targets-and-editor-control.md)。
+- X01/T04/T02/T06 [EditPace](papers/arxiv-2612.39266.md) GO-E / Counter-evidence：复杂免训练加速首先应胜等真实时延减步；原完整输出一致性与真实保真、编辑成功分开。组合加速未测同速减步，不外推手机。主[缓存与预测](surveys/diffusion-inference-caching-forecasting.md)，交叉[IQA](surveys/artifact-grounded-reward-and-verification.md)。
+- 两篇12-23 arXiv v1，12-26首次覆盖；不是独立复现。
+
 版本：v1.0｜结构建立/最近实质修订：2026-11-27（RAW共享融合、参考可靠性与结构化评价）
 
 目录：[使用方法](#使用方法) · [系统总图](#系统总图) · [长期主题](#长期主题) · [三个连接示例](#三个连接示例) · [主题更新卡](#主题更新卡) · [回忆与维护](#回忆与维护) · [变更记录](#变更记录) · [来源与覆盖](#来源与覆盖)
