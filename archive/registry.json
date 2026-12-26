@@ -14068,9 +14068,9 @@
       "kind": "paper",
       "topic": "Agent",
       "verdict": "GO-E",
-      "earliest_public_verified": "2026-12-23",
+      "earliest_public_verified": "2026-12-24",
       "arxiv_v1_first_submitted": "2026-12-23",
-      "earliest_source": "arXiv v1 record; earlier distinct source not established; actual initial announcement date not individually resolved",
+      "earliest_source": "official Dec24 cs.CV recent listing and arXiv v1 metadata (submitted Dec23); earlier distinct public source not found by exact-title search",
       "first_covered": "2026-12-26",
       "checked_on": "2026-12-26",
       "source_version": "v1",
@@ -14079,7 +14079,7 @@
       "independent_replication": "not_performed",
       "sync": {
         "github": "verified_written_and_readback",
-        "github_content_commit": "d3029193e1e5da99c4103a517cf028142091bdcd",
+        "github_content_commit": "60049008d6bce580eee3ed7beca1679c8e84ab15",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
         "map": "verified_written_and_readback"
@@ -14092,7 +14092,8 @@
           "brief": "archive/PAPER_WATCH_2026-12-26_daily.md",
           "note": "Original HTML selected evidence checked; new v1 after Dec22 previously scanned official listing; canonical card, surveys, map and alphaXiv membership verified."
         }
-      ]
+      ],
+      "first_public_new_listing_verified": "2026-12-24"
     },
     {
       "id": "arxiv-2612.39266",
@@ -14123,9 +14124,9 @@
       "kind": "paper",
       "topic": "Agent",
       "verdict": "GO-E",
-      "earliest_public_verified": "2026-12-23",
+      "earliest_public_verified": "2026-12-24",
       "arxiv_v1_first_submitted": "2026-12-23",
-      "earliest_source": "arXiv v1 record; earlier distinct source not established; actual initial announcement date not individually resolved",
+      "earliest_source": "official Dec24 cs.CV recent listing and arXiv v1 metadata (submitted Dec23); earlier distinct public source not found by exact-title search",
       "first_covered": "2026-12-26",
       "checked_on": "2026-12-26",
       "source_version": "v1",
@@ -14134,7 +14135,7 @@
       "independent_replication": "not_performed",
       "sync": {
         "github": "verified_written_and_readback",
-        "github_content_commit": "4b04688d048dd1f10662ddb669cdcecd58d0444f",
+        "github_content_commit": "35b0246d09a12f7b9b9e71d16abc4f40f77f218d",
         "alphaxiv": "verified_saved",
         "alphaxiv_folder": "Agent",
         "map": "verified_written_and_readback"
@@ -14147,7 +14148,8 @@
           "brief": "archive/PAPER_WATCH_2026-12-26_daily.md",
           "note": "Original HTML selected evidence checked; new v1 after Dec22 previously scanned official listing; canonical card, surveys, map and alphaXiv membership verified."
         }
-      ]
+      ],
+      "first_public_new_listing_verified": "2026-12-24"
     }
   ],
   "updated_at": "2026-12-18T10:24:00+08:00",
