@@ -1,5 +1,10 @@
 # 持续专题综述索引
 
+## 2026-12-26｜两个证据增量
+- [摄影指导主专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)：ShotPath真实前后对监督与建议执行边界；交叉Capture、摄影目标及IQA。
+- [缓存与预测](diffusion-inference-caching-forecasting.md)：EditPace 等时延减步强基线、输出一致性与质量分账；交叉IQA。
+- [当日审计](../archive/PAPER_WATCH_2026-12-26_daily.md)。
+
 > 2026-12-22：T06 [AgenticIR主综述](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 新增离线专用恢复器研发（AutoIR）；[多参考控制](multi-reference-executable-scene-control.md) 新增FaceRoute等强度归因，交叉[IQA Map](artifact-grounded-reward-and-verification.md)、[成像训练数据](imaging-training-data-synthesis.md)。两新canonical；不复制技术正文。[日志](../archive/PAPER_WATCH_2026-12-22_daily.md)。
 
 > 2026-12-20：[统一恢复](universal-restoration-degradation-routing.md) DAIR v4实质版本差分：条件粒度、空间配准、场景/退化交换；非新论文。[日更审计](../archive/PAPER_WATCH_2026-12-20_daily.md)。
