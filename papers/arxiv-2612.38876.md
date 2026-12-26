@@ -2,7 +2,7 @@
 目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据边界](#证据边界) · [References](#references)
 
 - ID: arxiv-2612.38876; Tian Qiu, Hui Liu, Kecheng Chen, Haoliang Li; City University of Hong Kong (alphaXiv institution index).
-- arXiv v1 submitted 2026-12-23; earliest verified public material v1, earlier distinct publication not established by exact-title search; first covered/checked 2026-12-26.
+- arXiv v1 submitted 2026-12-23; official cs.CV announcement 2026-12-24 (earliest verified public date); earlier distinct publication not established by exact-title search; first covered/checked 2026-12-26.
 - GO-E; T06 primary, T02/T04/T05/T01 links; target, data, policy, evaluation, training; Bridge + Boundary refinement. decision_key: photographic_guidance_after_pair_supervision.
 - Verification: original HTML v1 selected sections 3–5, Tables 1–3, E10–E11, Appendix B; not independently replicated.
 
