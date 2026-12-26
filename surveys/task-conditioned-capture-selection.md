@@ -107,6 +107,9 @@ flowchart TD
 ### 2026-12-23｜C4/CH1 交叉：封面+视频的多观测后端，不是采集策略
 [LiveMoRe](../papers/arxiv-2612.35101.md)及[Live主专题](https://github.com/baolinv0/CameraPaper/blob/main/trend_analysis/Reframe_3D_Live_Research_2026-09-20.md)。用户指定重选帧，状态为已有短视频邻帧和高清封面，后端局部对齐与光度控制；采集动作/生效时序未改变，不能归C3。离线同组三录制分割防直接泄漏，SIFT选最接近封面时刻、homography GT，非任意瞬间真实测量；在线9帧与封面，双源较单源小幅改善；无同步真值的100组仅NR。CH2无手机完整时延；无oracle采集动作价值或选择遗憾实验。不改变任务采集策略，独立后端收益不等于采集效用。
 
+### 2026-12-26｜C1/C3/CH1 交叉：摄影动作建议的离线监督
+[ShotPath](../papers/arxiv-2612.38876.md)从教程前后图学习动作方向（构图/站位/主体/对焦/曝光），用户/专家定义目标；在线单RGB+query输出建议，不读取after，不控制传感器。离线图像对与专家审计并非受控曝光参数或生效时序，不能推出AE动作价值、oracle上限、选择regret或完整成本。主[摄影指导](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)；不改变机器任务采集策略。待验证真实重拍与多个有效动作。
+
 ### 联动规则
 Paper Watch 广覆盖发现→批判评审→canonical card→本专题对应类别的路线、证据、判断与方案更新→LITERATURE_MAP/registry事件及读回回执。凡实质贡献涉及采集目标、状态表示、动作控制、任务相关反馈、多观测协同、数据审计或部署，均检查是否影响本专题；不以AE关键词或作者为唯一条件，也不收录仅把相机作为固定输入的论文。
 每项记录：主类别/交叉类别、稳定子问题、任务目标及定义者、状态与可用信息、可控动作及生效时序、训练监督/在线反馈、策略与执行方式、候选及预算、强基线、实质增量、原文证据与核验级别、成立条件及失败边界、旧判断→新判断、canonical链接。区分可达性/可发现性/可选择性，oracle不等于部署策略，当前质量不等于动作价值，机器任务效用不等于摄影偏好。
