@@ -2,7 +2,7 @@
 目录：[快速回忆](#快速回忆) · [精读记录](#精读记录) · [证据边界](#证据边界) · [References](#references)
 
 - ID arxiv-2612.39266; Aman Mussa, Yuan Gao, Jiawen Wu, Pengfei Zhang, Bo Xin, Madina Mansurova, Yanwei Fu.
-- arXiv v1 submitted 2026-12-23; earliest verified public source v1 (earlier distinct publication not established by exact title search); first covered/checked 2026-12-26.
+- arXiv v1 submitted 2026-12-23; official cs.CV announcement 2026-12-24 (earliest verified public date; earlier distinct publication not established by exact-title search); first covered/checked 2026-12-26.
 - GO-E / Counter-evidence + Engineering maturity; X01 primary, T04/T02/T06; execution, evaluation, deployment. decision_key: editing_acceleration_matched_latency_step_baseline.
 - Verification: original HTML v1 selected sections 2–4, 7, 9.6, 20 and conclusions, Tables 12/24 as described; no independent replication.
 
