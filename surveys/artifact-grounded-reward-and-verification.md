@@ -272,6 +272,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ### 多实例泄漏与全图伪影必须分别验收（2026-12-18，H1/Q3/Q2）
 [MIRAGE v2](../papers/arxiv-2604.05180.md) 主贡献是执行，IQA Map仅交叉收录实际新增审计：源图、指令、候选及GT目标mask用于自动评价；离线12人盲评额外记录跨实例泄漏和图像级伪影。v2 Table5三骨干人工执行70.8→93.1%、泄漏24.9→5.6%，但Qwen major artifacts 6.2→16.7%；§5.5自动PQ与人工伪影rho=-.012，pairwise agreement39.6%，而执行rho=.552/AUROC=.874。同一评测中各维度可靠性不同；不能以综合偏好或目标执行成功替代画质验收。属性：Q3/H1主交叉、Q2；FR/RR源图和mask+请求条件的自动评分，人审不依赖唯一目标图；输出实例/整图及pairwise，诊断性benchmark非新Reward训练。与ReSwap授权反事实、MorEdit端点联合成功互补，不是相同试验或独立重复。行动：保留独立伪影验收，新增跨实例泄漏审计；没有固定候选池的选优收益证据。原文 https://arxiv.org/html/2604.05180v2。
 
+### 等时延编辑加速的评价反例（2026-12-26，H1/Q3/Q1）
+[EditPace](../papers/arxiv-2612.39266.md)将 edit judge、full-step output 一致性、源图保护与真实延迟分离；两种自动Judge漏掉个别明显失败，full-step PSNR只是参考模型复现（非场景真值）。主[推理缓存与预测](diffusion-inference-caching-forecasting.md)。候选同seed同wall-time，并单报保护区域色差、指令达成和人工评价，不将总体等效理解为逐图等效。
+
 ## H2 评价使用与候选控制
 何时判断、是否继续生成、是否接受输出？这是评价信号的使用层，不等于评价本身。
 
