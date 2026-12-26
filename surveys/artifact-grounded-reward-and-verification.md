@@ -27,6 +27,8 @@
 
 | 工作 | 主目标/角色 | 推理时信息依据 | 机制 | 用途 |
 |---|---|---|---|---|
+| ShotPath | Q3/H1；摄影建议评价 | 在线before+query；离线before/after+建议、专家审计 | 方向/具体/动作性评分；DPO | 指导训练/评价，未执行重拍 |
+| EditPace | H1/Q3/Q1；加速审计 | 源图+指令+输出；离线full-step参考/自动Judge | 配对等时延，保护区和参考模型一致性 | 加速评估，非真实GT |
 | Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线光谱模拟与独立色卡审计 | 归一化rg色度、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
 | Agentic Verification | Q3/H1/H2；合同生成/过滤/选择 | 源图+指令先冻结recipe；候选+工具；离线人工可接受标签 | 区域/属性专项工具、VLM、门控聚合 | 固定候选池选优、数据筛选、训练；不是单一通用IQA |
 | FaceRoute | Q3/H1；参考身份审计 | refs+candidate+prompt；离线未输入同身份照片、位置/匹配审计 | sim_ref / sim_GT / CP与逐人统计；等sim_ref强度扫描 | 路由评估，非新Reward；无GT线上选择未验 |
