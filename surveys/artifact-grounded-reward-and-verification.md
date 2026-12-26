@@ -201,6 +201,10 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 ### 2026-12-23｜预先定义验收合同：Agentic Verification（Q3/H1/H2）
 [原文卡](../papers/arxiv-2612.32764.md)。ReSwap固定图像对交换授权，AffectEdit审计保护门；本次把这些评价问题桥接到可执行工具合同（综合关系，非直接继承）。输入源图+指令先冻结recipe，再对每个候选调用几何/颜色/OCR/身份等专项检查及VLM；离线人工审计真值，输出逐项与聚合得分、门控。1000人审对，同保留437对，直接VLM .71/.49、EditReward .75/.52、合同 .84/.58 precision/recall；Table5无工具precision .702、固定检查 .817、完整 .838；主要增量是工具，任务适配并非处处必要。全局影调合法变化可能被拒，必须独立审计。
 
+### 摄影建议的离线证据：ShotPath（2026-12-26，Q3/H1/H2）
+
+[ShotPath](../papers/arxiv-2612.38876.md)：评估对象是动作建议而不是生成图像。推理模型只看 before+query；离线评审见专家 before/after+建议，三个维度方向/具体性/可执行性。Table E10 Stage1 Direction 1.06，before-only DPO 0.68，pair DPO 1.38。专家审计只覆盖选定100对；after不是所有合法目标或真实执行因果证据。增加同候选文字参照/图像对参照/多解真实重拍对照；不要当作 NR-IQA 或在线选优已经成立。主[摄影指导专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)。
+
 ## Q4 美学与偏好
 复用[个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)作为详细专题。区分无缺陷、自然度、群体审美与个人偏好；本页仅维护跨专题索引，不重复正文。
 
