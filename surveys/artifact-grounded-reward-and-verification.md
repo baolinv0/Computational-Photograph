@@ -44,6 +44,7 @@
 | EditJudge-Bench | Q3 | 源图、指令、候选；离线反事实GT | 事实审计 | Benchmark |
 | PreserveReward | Q3/Q1 | 源图、指令、候选 | 双视野教师蒸馏 | Reward |
 | Lost in Read-out | H1，Q2 | 图像 | 中间表征、语言读出；离线MOS | 校准 |
+| [Quality Cue Transmission](../papers/arxiv-2612.39597.md) | H1/Q2；视觉编码器迁移 | NR单图；离线KonIQ MOS及六外部数据集、识别GT | 固定头反事实权重交换、残差子空间保护、relay | 感知排序/识别保留；非事实保真或选优验证 |
 | SightLine | H1/Q5/H2；因果与误差审计 | NR单图+问题、pre-answer/connector或输出可观察证据；离线受控图例标签、低通等级、VQA/程序真值 | 分组probe、certified activation intervention、同容量verifier比较 | 可读性≠使用/纠错收益；非MOS或通用Judge |
 | R²LR | H1 | 编辑评价输入；离线人工锚点与自动标签 | EM校准 | Reward训练 |
 | TrustUIQA | H1，Q2/Q4 | 依受测指标；离线多来源人评 | 跨来源与刷分审计 | Benchmark |
@@ -227,6 +228,10 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 [Zero-Shot DIQA](../papers/arxiv-2612.27669.md) 输入单张手机文档，直接转录而非评分，读取前128 token置信尾部等。SmartDoc-QA 30文档，按6/24文档切分；人工文字GT不变，label为三独立现代OCR字符准确率中位。旧OCR为零的910图中67.8%新标签≥50%。同4B直接评级SRCC .446、连续期望 .399、全页转录置信 .775、四信号 .857（CI与单项重叠），长度 .681，控制长度后置信 .693。首行读出仅 .378，说明任务和读出均须设计。Q-Doc（2511.11410）是直接协议前序；不是所有IQA问题都应变成OCR。旧→新：静态标签与文字评分不足→读者/版本条件效用、白盒任务读出、按源分组；不变：置信并非真实正确性、非人类MOS、无动作价值/重拍实验。与Capture Map Q5/C5相关但此处无新采集策略。
 
 ## H1 评价可靠性与校准
+
+### 视觉编码器内部传递与适配的非加性（2026-12-27 backfill）
+[Quality Cue Transmission](../papers/arxiv-2612.39597.md)（12-23 v1提交，PROBE）补充H1中不同于语言read-out的故障位置。RALI是直接被审计模型；固定头下21个重叠四层更新的外部平均SRCC边际效应均随骨干上下文反转，KonIQ仅1个；非独立证据。权重插值.6→1外部.7745→.7549，源域.8957→.9174，故先检验简单插值、冻结中层ridge，再评估源域选层rank-8残差保护；Qwen relay对同预算LoRA增益依数据集，未证通用收益。旧判断→新判断：不仅检查信息有无与最终读出，还应检查骨干内部传递和联合更新的跨域交互。离线MOS和识别标签独立审计；在线NR单图→冻结/受限适配编码→质量标量。若用作Judge须固定候选池另测选择收益；不改变Q1/Q5/H2结论。与Lost in Read-out为互补故障位置，非方法继承。原文 https://arxiv.org/html/2612.39597v1；更广骨干、跨相机及端侧成本待核验。非新增通知。
+
 评价失败来自视觉表征、读出、监督标签还是奖励可刷分？这是横向校准层，不是新的质量维度。
 
 ### 视觉表征与语言读出：Lost in Read-out
