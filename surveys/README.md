@@ -1,5 +1,7 @@
 # 持续专题综述索引
 
+> 2026-12-27 历史补核：[IQA Map](artifact-grounded-reward-and-verification.md) H1/Q2补视觉编码器传递、适配非加性反证及强简单基线；[日志](../archive/PAPER_WATCH_2026-12-27_daily.md)。非新增通知。
+
 ## 2026-12-26｜两个证据增量
 - [摄影指导主专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)：ShotPath真实前后对监督与建议执行边界；交叉Capture、摄影目标及IQA。
 - [缓存与预测](diffusion-inference-caching-forecasting.md)：EditPace 等时延减步强基线、输出一致性与质量分账；交叉IQA。
