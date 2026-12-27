@@ -1,5 +1,8 @@
 # 影像研究文献地图：从单篇论文到系统认识
 
+## 2026-12-27｜T04 H1/Q2 历史补核（非通知）
+[Quality Cue Transmission](papers/arxiv-2612.39597.md) PROBE / Counter-evidence + Boundary refinement：视觉骨干内的质量信号传递、局部更新在联合适配中的跨域反转；与语言最终read-out为不同故障位置。保留简单权重插值/中层probe强基线，源域选层保护子空间为候选，未证真实保真及选优。主[IQA Map](surveys/artifact-grounded-reward-and-verification.md)；[日更审计](archive/PAPER_WATCH_2026-12-27_daily.md)。
+
 ## 2026-12-26｜摄影建议证据与等时延加速审计
 - T06/T02/T04/T05/T01 [ShotPath](papers/arxiv-2612.38876.md) GO-E / Bridge：专家 before/after 提供离线动作方向监督，在线仍仅输入待改善图+query，输出建议。不是实际采集闭环或唯一摄影GT；主[摄影指导](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)，交叉[IQA](surveys/artifact-grounded-reward-and-verification.md)、[Capture](surveys/task-conditioned-capture-selection.md)、[摄影目标](surveys/photo-attribute-targets-and-editor-control.md)。
 - X01/T04/T02/T06 [EditPace](papers/arxiv-2612.39266.md) GO-E / Counter-evidence：复杂免训练加速首先应胜等真实时延减步；原完整输出一致性与真实保真、编辑成功分开。组合加速未测同速减步，不外推手机。主[缓存与预测](surveys/diffusion-inference-caching-forecasting.md)，交叉[IQA](surveys/artifact-grounded-reward-and-verification.md)。
