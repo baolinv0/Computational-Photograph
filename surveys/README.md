@@ -1,5 +1,7 @@
 # 持续专题综述索引
 
+> 2026-12-28 历史补核：[高分辨率恢复](high-resolution-restoration-generation-editing.md) 增加因果视频缓存写入、递归保真反例与完整延迟成本；[DeCache](../papers/arxiv-2612.40488.md)，非新论文通知。[日志](../archive/PAPER_WATCH_2026-12-28_daily.md)。
+
 > 2026-12-27 历史补核：[IQA Map](artifact-grounded-reward-and-verification.md) H1/Q2补视觉编码器传递、适配非加性反证及强简单基线；[日志](../archive/PAPER_WATCH_2026-12-27_daily.md)。非新增通知。
 
 ## 2026-12-26｜两个证据增量
