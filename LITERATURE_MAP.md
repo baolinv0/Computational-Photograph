@@ -300,6 +300,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T03｜可信恢复、生成式 SR 与高分辨率
 
+**2026-12-28 历史补核：因果视频记忆写入（非新增通知）。** [DeCache](papers/arxiv-2612.40488.md) PROBE / Boundary refinement + Counter-evidence，主[高分辨率恢复](surveys/high-resolution-restoration-generation-editing.md)，连接X01。FlashVSR原始LR同时用于输出/写缓存；DeCache拆成真实LR渲染、固定draft伪干净条件写历史并混合V。仅一次修订，收敛不是目标；更多轮次FR下降。TAPE与BSCV的PSNR未普遍改善，真实老影片NR不能证明真细节；相同incremental FlashVSR吞吐约0.44倍，非移动加速。保留原始观测、优先受控损坏后恢复及等预算对照。属于缓存内容/状态可靠性而非多步去噪特征跳算；与[缓存/预测](surveys/diffusion-inference-caching-forecasting.md)有接口区别。
+
 **2026-12-05｜任务表征而非先恢复RGB（Counter-evidence）**：[4Sight](papers/arxiv-2612.04715.md)的真实低光4D pose中RGB预增强不如原输入，任务特征适配有效，但简单LoRA的ATE优于完整方案。不是照片恢复结果。主[选择性任务恢复](surveys/selective-task-aware-restoration.md)，连接T04 Q5。
 
 #### 2026-12-04｜T03/T06/T04：空间提交信号与事后验收分离
@@ -502,6 +504,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 [主 canonical survey：CameraPaper Agentic Image Restoration](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 的经验/条件规则路线已增补本轮证据，未新建冗余 survey。
 
 ### X01｜效率与训练部署
+
+流式视频KV写入的质量–代价边界：[DeCache](papers/arxiv-2612.40488.md) 的一次修订增加三次总前向及两次解码（对照一次各自），历史状态有界不等于更快或整链内存恒定；见T03[主专题](surveys/high-resolution-restoration-generation-editing.md)。
 
 **2026-12-02｜4K完整成本的边界补充（backfill / Engineering maturity）。** [主survey成本表](surveys/high-resolution-restoration-generation-editing.md#成果与成本)并列Mobile AI 720p→UHD的NPU模型测量、OP4KSR 1024²→4096²、Kandinsky编译与分块、FlashVSR+的CPU KV搬运和移动编辑全链。旧“少步即高效”的简化进一步收窄：caption、VAE、传输、候选和质量约束可能成为主项；不同硬件、4K画幅与计时范围不作统一速度排名。v0.2进一步把主干/全系统/可训练参数、文件、显存、时间分列：MagnifiQ 3.61B/18GB不含captioner但393秒含caption；BluePixel论文质量与Turbo/INT8发布包不混配；OP4KSR显存回到原表G单位；SANA 1.6B计时图表冲突留空。继续链接[高效生成恢复](surveys/efficient-generative-restoration.md)，无私人项目或未公开实测写入。
 
