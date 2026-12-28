@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-27",
+  "updated_on": "2026-12-28",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.; 2026-12-20: repeated Dec18 five official categories, selective keyword/open and 28 name queries since Dec5, DAIR v4 material delta newly verified; no global watermark advance.; 2026-12-21: Dec18 official batch unchanged; selected keyword/open and 28 author index queries; SightLine historical backfill, no complete coverage watermark advance.",
@@ -14200,6 +14200,58 @@
           "note": "Already within Dec23–25 partially checked window; no new alert. Card, map, survey and membership readback verified."
         }
       ]
+    },
+    {
+      "id": "arxiv-2612.40488",
+      "title": "DeCache: Decoupled and Damped Memory Purification for Robust Streaming Video Enhancement",
+      "authors": "Rongpeng Zhu; Weimin Bai; Yixuan Jia; Kai Zhao; He Sun",
+      "aliases": [
+        "DeCache"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "deployment"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Counter-evidence"
+      ],
+      "canonical_survey": "https://github.com/baolinv0/Computational-Photograph/blob/main/surveys/high-resolution-restoration-generation-editing.md",
+      "decision_key": "causal_video_memory_separate_write_from_measurement_and_stop_before_fixed_point",
+      "decision_boundary": "Only managed streaming KV with persistent LQ conditioning, one tested backbone; iterative convergence lowers FR fidelity, NR improvement is not scene truth, additional compute; not mobile.",
+      "verdict": "PROBE",
+      "earliest_public_verified": "2026-12-24",
+      "arxiv_v1_first_submitted": "2026-12-24",
+      "earliest_source": "arXiv v1 metadata and dated preprint; no distinct earlier public source found",
+      "first_covered": "2026-12-28",
+      "checked_on": "2026-12-28",
+      "source_version": "v1",
+      "source": "https://arxiv.org/abs/2612.40488",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.40488.md",
+      "verification_scope": "original HTML selected Sec.3–4, Tables1/3, Fig3, Appendix A/B/F; historical comparison abstracts",
+      "independent_replication": "not_performed",
+      "sync": {
+        "github": "verified_written_and_readback",
+        "github_content_commit": "5cb1930bb965c65c9ce197a2c30ea3ed708fc5a9",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "map": "verified_written_and_readback"
+      },
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2026-12-28",
+          "new_alert": false,
+          "brief": "archive/PAPER_WATCH_2026-12-28_daily.md",
+          "note": "Previously queued Dec26; selected original evidence checked Dec28. Canonical, survey, map, index and membership verified. Not new notification."
+        }
+      ]
     }
   ],
   "updated_at": "2026-12-18T10:24:00+08:00",
@@ -14993,6 +15045,15 @@
       "new_alert": false,
       "source": "archive/PAPER_WATCH_2026-12-27_daily.md",
       "note": "Same Dec25 latest official batch; broad discovery and 17 researcher-name checks partial. No watermark advance. IQA encoder signal transmission backfill."
+    },
+    {
+      "date": "2026-12-28",
+      "type": "backfill",
+      "id": "paper-watch-2026-12-28",
+      "new_registry_objects": 1,
+      "new_alert": false,
+      "source": "archive/PAPER_WATCH_2026-12-28_daily.md",
+      "note": "Same Dec25 official latest batch; partial topic and 17 researcher checks, no watermark advance. DeCache historical evidence and topic update; Stream-STVSR selected version comparison no material delta."
     }
   ]
 }
