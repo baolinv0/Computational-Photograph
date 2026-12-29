@@ -503,6 +503,10 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 [主 canonical survey：CameraPaper Agentic Image Restoration](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 的经验/条件规则路线已增补本轮证据，未新建冗余 survey。
 
+### 2026-12-29｜T04 Q2/H1/H2 × X01/T06（历史补核，非New）
+
+[PercepTune](papers/arxiv-2612.40376.md) 将固定感知评价、应用人评校准、结构/参数搜索和真机计时分开。旧判断是显示条件评价需要正确校准；增量是离线程序质量—成本前沿的实际应用证据与反例：两个 VR 渲染任务的人评有收益，而传统显示器 Quake 2 RTX 未见显著额外收益。固定 CVVDP 与同预算简单 HPO 是必要对照，不能把人评校准收益与搜索效率混为一谈；非手机 ISP 质量或实时部署证明。主 [显示观看条件](surveys/display-viewing-conditioned-visual-quality.md)，交叉 [IQA Map](surveys/artifact-grounded-reward-and-verification.md)。保持现有在线/离线边界，未改变私人项目。
+
 ### X01｜效率与训练部署
 
 流式视频KV写入的质量–代价边界：[DeCache](papers/arxiv-2612.40488.md) 的一次修订增加三次总前向及两次解码（对照一次各自），历史状态有界不等于更快或整链内存恒定；见T03[主专题](surveys/high-resolution-restoration-generation-editing.md)。
