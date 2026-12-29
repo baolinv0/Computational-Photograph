@@ -106,6 +106,8 @@
 | T03/T05/X01：训练退化模型能否在线复用？ | [高效生成恢复](efficient-generative-restoration.md) | HazeCDG，NR/FR分账，连接成像数据合成 |
 [本轮审计](../archive/PAPER_WATCH_2026-12-19_daily.md)；三篇v1，12-17提交/12-18公告。非独立复现。
 
+- 2026-12-29 历史补核：[显示与观看条件](display-viewing-conditioned-visual-quality.md) 加入 PercepTune 的应用感知校准/同预算程序搜索前沿和无显著增益反例，[IQA Map](artifact-grounded-reward-and-verification.md) Q2/H1/H2 交叉登记；[日志](../archive/PAPER_WATCH_2026-12-29_daily.md)。非新增通知。
+
 ## 专题
 
 - 2026-12-21 历史补核：[IQA Map](artifact-grounded-reward-and-verification.md) H1/Q5/H2 增加 [SightLine](../papers/arxiv-2612.28565.md) 的表征可读性、因果使用及任务误差分离；[日志](../archive/PAPER_WATCH_2026-12-21_daily.md)，非新作。
