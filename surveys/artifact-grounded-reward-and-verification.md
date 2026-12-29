@@ -61,6 +61,7 @@
 | HDR-VLM | Q4/Q2 | NR HDR视频，HLG域 | 域适配＋偏好RL；离线相对SDR anchor配对/JOD | 调色偏好分；无候选控制证明 |
 | HDR-Q / Beyond8Bits | Q2/H1 | NR HDR视频 | HDR-aware encoder/HAPO；离线UGC MOS与对比监督 | UGC质量分；非radiance GT |
 | NEF / task-oriented TM | Q5 | 多曝光特征或HDR RAW及任务模型 | 任务损失；离线检测标签 | 任务前端/检测效果，不是摄影偏好 |
+| [PercepTune](../papers/arxiv-2612.40376.md) | Q2/H1/H2；程序研发质量/成本 | FR 完整参考渲染、显示条件；离线 2-IFC 人类选择与目标设备真实计时 | 亮色时空及偏心度对比误差、11 参数 JOD、EHVI 搜索；分数及 Pareto | 应用适配非通用 NR/事实保真；两 VR 应用有收益、常规显示器任务未证收益 |
 
 信息依据须分开记录推理输入和离线监督/审计真值；FR/RR/NR仅用于适合的IQA协议，不把指令、参考风格、人类标签和GT混为一谈。另记录输出粒度（scalar/pairwise/listwise/ROI/map/checklist）、训练与推理成本、证据等级、失败边界。上述索引是综合分类而非新增论文核验。
 
@@ -75,8 +76,6 @@ flowchart TD
  Q1 & Q2 & Q3 & Q4 & Q5 --> H2["H2 Benchmark / Reward / 选优 / 闭环"]
 ```
 综合接口图，非已验证统一系统。
-
-| [PercepTune](../papers/arxiv-2612.40376.md) | Q2/H1/H2；程序研发质量/成本 | FR 完整参考渲染、显示条件；离线 2-IFC 人类选择与目标设备真实计时 | 亮色时空及偏心度对比误差、11 参数 JOD、EHVI 搜索；分数及 Pareto | 应用适配非通用 NR/事实保真；两 VR 应用有收益、常规显示器任务未证收益 |
 
 ## Q1 保真性
 
