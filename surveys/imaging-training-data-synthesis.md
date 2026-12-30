@@ -228,6 +228,9 @@ RAW → 曝光序列 → MEF/NR-IQA 选优得到目标；训练 MES-Net、MEF-Ne
 ### 2026-12-22｜少量配对标定闭环：AutoIR（交叉连接）
 [Canonical](../papers/arxiv-2612.30322.md)，[主AgenticIR综述](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)。5对目标域HQ/LQ标定可执行退化链→对其他clean合成配对→训练专用restorer→验证反馈修订。固定Swin的DC贡献大于换架构（Table3 27.16→27.20 dB）；合成库内证据，SIDD不胜强基线；不是无配对PGT。需等预算比较程序化退化拟合和LLM，以及跨相机数据分布/真实GT，不更换已有合成协议。
 
+### 2026-12-30｜可控参数反事实与偏好监督（T04主、T05交叉）
+[Code2Pref](../papers/arxiv-2612.45136.md) 将SVG谓词用于正负偏好对构造而非恢复器pixel GT。与真实RAW正向渲染的共同抽象机制是用可执行变量产生已知干预；不同的是标签为指令/属性相对正确性，不是物理清晰图或偏好唯一真值。主[IQA Map Q3/H1/H2](artifact-grounded-reward-and-verification.md) 维护监督比较与证据。迁移假设：真实照片+固定ISP参数扰动→局部影调/颜色等受控对→独立视觉审计→专项Judge训练；需要真实跨场景人评，不能将参数大小预设为审美优劣。旧数据路线保留，程序化偏好是旁路，不替换RAW/PGT。
+ 
 ## 证据与瓶颈
 
 ### 当前可以维持的判断
