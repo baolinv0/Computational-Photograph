@@ -27,6 +27,8 @@
 
 | 工作 | 主目标/角色 | 推理时信息依据 | 机制 | 用途 |
 |---|---|---|---|---|
+| [Pair-IQA](../papers/arxiv-2612.44806.md) | Q2/H1/H2；两候选相对感知 | 同内容对齐A/B，无独立干净GT；离线MOS排序、DiffIQA人评 | 同位放大、亮色归一补充视图、GRPO；二元偏好 | 按不确定性取证，不是事实保真或已证多候选选优 |
+| [Code2Pref](../papers/arxiv-2612.45136.md) | Q3/H1/H2；训练数据/Reward | 在线指令+A/B；离线SVG谓词、受控差异记录、视觉审计 | 程序反事实+GRPO判决/理由监督 | 构造偏好与训练生成器，不是自然照片美学GT |
 | ShotPath | Q3/H1；摄影建议评价 | 在线before+query；离线before/after+建议、专家审计 | 方向/具体/动作性评分；DPO | 指导训练/评价，未执行重拍 |
 | EditPace | H1/Q3/Q1；加速审计 | 源图+指令+输出；离线full-step参考/自动Judge | 配对等时延，保护区和参考模型一致性 | 加速评估，非真实GT |
 | Calibrated spectral rendering | Q1/H1；benchmark | 真实色卡FR局部；RGBD可选；离线光谱模拟与独立色卡审计 | 归一化rg色度、Holm校正、WB对照 | 物理颜色校准，非NR或偏好 |
@@ -92,6 +94,16 @@ HDR必须区分场景线性radiance、已融合/调色参考及无GT生成区。
 
 ## Q2 感知质量
 
+### 2026-12-30｜不完美参考与按需取证
+[Pair-IQA](../papers/arxiv-2612.44806.md) GO-E（T04 Q2/H1/H2）。区分三条路线：传统FR以干净参考度量距离；[A-FINE](https://arxiv.org/abs/2503.11221) 自适应保真/自然度而放松完美参考；[Tool-IQA](https://arxiv.org/abs/2606.16082) 单图工具视察；Pair-IQA直接比较同内容A/B并按需请求两图同位局部或共同亮度分布视图。前两篇相关同组研究，不能作为独立共识。[Zoom-IQA](https://ethanliang99.github.io/ZOOMIQA-Projectpage/) 为相邻局部取证路线。
+| 证据与条件 | 判断 |
+|---|---|
+| DiffIQA 30514严格偏好对，Pair-IQA加权83.6 vs A-FINE79.9 | 相对感知优劣，不是测量真值 |
+| KADID ACC-only84.7→完整91.6；88.1%不调用工具的子集也改善7.1pp | 训练/提示/策略共同收益，不全归因工具 |
+| 1650实际调用对，FT56.38/FT+证据58.35/完整62.24 | 证据和使用方式均有作用，但选择条件和训练未隔离 |
+| 附录E最佳固定视图90.6 vs adaptive91.6，GPU h少53.1%；相对直接推理P95 3.13→6.45s | 固定强基线接近，动态检查是质量/成本折中 |
+旧判断→新判断：静态参考距离不足以覆盖相对感知；新增“原图判决→明确疑问→补充观察→复判”接口，仍需保护原始曝光、色彩差异；亮色等化只能帮助观察纹理，不能替代原图目标。训练仅49源内容、42875有序对，16 A800×36h；不外推真实跨相机、个人偏好或高分辨率手机性能。候选可达性、发现性不变，二元判别改善不等同固定多候选池独立选优。Backlog：匹配训练、prompt、GPU预算的固定工具/动态对照，位置反序与曝光合法变化专项真值。
+
 ### 应用感知校准与研发搜索分离（2026-12-29 backfill，Q2/H1/H2）
 [PercepTune](../papers/arxiv-2612.40376.md) 的 FR 指标由参考渲染与显示条件定义，离线用 1000 对人类偏好拟合 11 个参数，而非通用审美/NR 评分。两 VR 应用相对固定 CVVDP 有人评增益，Quake 2 RTX 常规显示条件无显著优势。指标适配并非必需；冻结评价器的等预算搜索与固定候选池的独立人评分别审计可发现性和可选择性。真实设备延迟是第二目标，不等同完整研发成本。主综合见[显示与观看条件](display-viewing-conditioned-visual-quality.md)。
 
@@ -142,6 +154,9 @@ VideoScore (2024)、VideoAlign/VideoScore2 (2025) 与 VisionReward (2026) 是该
 NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity.md)、CheckDistill 的结构清单是**不同任务的共同抽象机制**。它们对视频偏好和对真实修图的结论条件不同，不是假定已能无缝迁移的成熟系统。
 
 ## Q3 目标一致性
+
+### 2026-12-30｜用可执行程序构造偏好真值
+[Code2Pref](../papers/arxiv-2612.45136.md) GO-E，T04 Q3/H1/H2、连接T05/T06。与 [Auto-Rubric as Reward](https://openenvision.github.io/AutoRubric-as-Reward/) 的文本评价标准不同：将可表达的目标写为SVG谓词，构造受控违规(Edit)或独立程序违规数排序(Resample)，代码及视觉筛查后记录差异，辅助理由监督；线上只看指令和A/B。与EditJudge-Bench的受控合成审计属于共同抽象机制（后者原文此次重取失败，未继承旧数字）。Table3 8B五组macro Edit71.8/Resample73.3，去代码69.1/70.3，去辅助reward各−0.6pp；Table1 9B Edit MMRB2 69.2 vs base66.2、HPDv3训练65.4，但HPDv3测试65.6低于同骨干人评训练67.8。Table2 GenEval 78.6 vs同骨干直接Reward74.4，其他指标非全面占优。旧判断→新判断：除构造验收合同、人工偏好外，可通过程序干预提供可审计的目标违例监督；代码构造亦改变图像分布，不能视为严格单因素因果。SVG不提供真实摄影光照、材质、自然度、审美监督；对称自然化需再做视觉核验。H1分别审计程序真值/渲染可见性/跨真实域；H2独立评价固定池选择、训练收益及完整成本。不将程序控制标签冒充自然图像真实GT。交叉[成像数据合成](imaging-training-data-synthesis.md)。
 
 **参考身份与复制的反证（2026-12-22）**：[FaceRoute](../papers/arxiv-2612.30379.md) 在两冻结editor中增强参考权重改善跨照片身份，同时增加CP、轻降美学。按sim_ref匹配简单强度扫描后，37个in-range身份和36个CP比较校正后均无可分辨额外收益（非等效）。推理可观察ref，留出同身份照片仅作离线审计；应分别测身份位置、逐人最差值、复制倾向和目标语义。主综合见[多参考控制](multi-reference-executable-scene-control.md)。H1：同参考指标可能偏向复制，不把FR参照误作新场景真实GT；H2候选选择独立收益未验。
 
@@ -329,6 +344,8 @@ Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑
 [AutoRef v2](../papers/arxiv-2609.35530.md)跨评价器复评为H1支持：GPT-5与Gemini整体分数改善，但DINO人物/HPSv3无可靠改善；不是独立人评复现，具体目标仍分账。
 
 ## 完整方案
+
+**2026-12-30 接口增量（综合设计，非已验证联合系统）**：离线：显式目标/受控参数→构造正负对→程序与视觉独立审计→训练偏好及理由；在线：原始候选与目标→初判→按疑问获取匹配局部或变换视图→原始+补充证据复判；Agent仅决定检查/预算/回退，固定池独立审计最终regret。Q2相对感知与Q3授权目标不可合成一个未校准分数；Q1真实保真另需源测量。强简单基线分别为同位固定crop与同规模人工/规则标签。保持原执行器，未证好候选可达性改善。
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
 **在线**：视频/原始prompt → artifact list→score→候选选择或提示修正；可训练生成器，但论文图像/视频推理与训练费用需分别统计。
 **Agent层（假设）**：原始用户目标→固定K候选→artifact judgement与物理检查→拒绝/选择/回原图重做，不是原论文在手机影像中已验证的闭环。
@@ -356,6 +373,7 @@ Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑
 每轮 Paper Watch 遇到与评价、Reward、GT有效性、偏好、任务效用或候选控制直接相关的合格新论文/实质更新/反证，先读取本Map及相关canonical survey，再按Q1–Q5/H1–H2定位；注明主目标和交叉链接、推理信息与离线监督、机制、输出粒度、用途、证据与边界。更新对应类别的竞争路线、比较表、判断、系统接口或反例，不按日期追加论文堆；仅支持旧判断则追加证据并注明条件。保留唯一canonical card/主survey，跨主题链接，不将全部图像论文强塞进Map。新机制确实无法归类时先说明分类缺口。遵循ARCHIVE_PROTOCOL与Paper Watch v3.2，使用当前SHA写入后读回；失败记pending，不改变原通知门槛或全主题覆盖。
 
 ### 变更记录
+- 2026-12-30：新增Pair-IQA的相对感知按需取证与Code2Pref可执行偏好构造；补Q2/Q3/H1/H2属性、竞争条件、成本及完整接口；主技术卡各一，非独立复现。
 - 2026-12-15：H2加入C2C空间负credit与固定权重反证；属性索引加入信息依据与无密集GT边界。
 - 2026-12-10：Q1/H1新增校准光谱渲染与强WB基线反例，补属性索引和离线真值/在线信息区分。
 - 2026-12-06：HDR历史调研补齐Q1/Q2/Q4/Q5及H1/H2接口；推理信息与离线真值分列，显示条件主survey保留技术综合，非新增论文通知。
@@ -368,6 +386,8 @@ Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑
 新增DIGS Q2/H1及属性索引；原有光谱条目保留。
 
 ## References
+- [Pair-IQA v1](https://arxiv.org/html/2612.44806v1) · [A-FINE](https://arxiv.org/abs/2503.11221) · [Tool-IQA](https://arxiv.org/abs/2606.16082) · [Zoom-IQA](https://ethanliang99.github.io/ZOOMIQA-Projectpage/)
+- [Code2Pref v1](https://arxiv.org/html/2612.45136v1) · [Auto-Rubric as Reward](https://openenvision.github.io/AutoRubric-as-Reward/)
 
 - [SightLine v1（历史补核）](https://arxiv.org/abs/2612.28565)
 - [ArtiVidRM v1](https://arxiv.org/html/2611.07301v1)
