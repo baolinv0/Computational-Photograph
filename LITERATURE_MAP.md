@@ -1,5 +1,10 @@
 # 影像研究文献地图：从单篇论文到系统认识
 
+## 2026-12-30｜T04感知取证与T05可执行偏好监督
+- T04 Q2/H1/H2 [Pair-IQA](papers/arxiv-2612.44806.md) GO-E / Bridge + Boundary refinement：同内容A/B不假定完美参考、按需同位放大和光度补充视图；等化可能遮蔽原始曝光错误，训练和工具增益分离。主[IQA Map](surveys/artifact-grounded-reward-and-verification.md)，连接T06控制/X01成本。二元排序不证真实细节保真或多候选选优。
+- T04 Q3/H1/H2、T05/T06 [Code2Pref](papers/arxiv-2612.45136.md) GO-E / Bridge + Boundary refinement：可执行谓词构造并审计偏好差异，线上无需代码；不监督真实摄影光照与美学。主[IQA Map](surveys/artifact-grounded-reward-and-verification.md)，交叉[成像数据合成](surveys/imaging-training-data-synthesis.md)。旧RAW数据及真实GT路线保留。
+- 两篇12-28 arXiv v1，12-30首次覆盖，局部作者证据；不自动改执行器或替换Judge。详见[日更](archive/PAPER_WATCH_2026-12-30_daily.md)。
+
 ## 2026-12-27｜T04 H1/Q2 历史补核（非通知）
 [Quality Cue Transmission](papers/arxiv-2612.39597.md) PROBE / Counter-evidence + Boundary refinement：视觉骨干内的质量信号传递、局部更新在联合适配中的跨域反转；与语言最终read-out为不同故障位置。保留简单权重插值/中层probe强基线，源域选层保护子空间为候选，未证真实保真及选优。主[IQA Map](surveys/artifact-grounded-reward-and-verification.md)；[日更审计](archive/PAPER_WATCH_2026-12-27_daily.md)。
 
