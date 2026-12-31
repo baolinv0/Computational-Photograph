@@ -228,6 +228,10 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 
 [ShotPath](../papers/arxiv-2612.38876.md)：评估对象是动作建议而不是生成图像。推理模型只看 before+query；离线评审见专家 before/after+建议，三个维度方向/具体性/可执行性。Table E10 Stage1 Direction 1.06，before-only DPO 0.68，pair DPO 1.38。专家审计只覆盖选定100对；after不是所有合法目标或真实执行因果证据。增加同候选文字参照/图像对参照/多解真实重拍对照；不要当作 NR-IQA 或在线选优已经成立。主[摄影指导专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)。
 
+### 2026-12-31｜Q3/H1/H2：目标是否已知与目标是否实现是不同验收
+[ClarA主卡](../papers/arxiv-2612.46362.md)，主[摄影目标](photo-attribute-targets-and-editor-control.md)：在线询问依据源图+请求（source/instruction conditioned，无目标HQ）；离线问句监督来自多编辑器分歧，模拟用户及judge用参考目标/具体意图，输出问句集与逐意图达成率；Table3增强LoRA81.8% vs ClarA82.7%，未澄清56.8%，gold92.6%（973含歧义任务），人工排序一致79%、单意图差仅60%（Table2）。不把问题F1当真实人偏好/选优，不把参考目标图直接当唯一正确像素；先明确授权与目标，再固定用户目标审计执行和评价。
+[PreciseGen主卡](../papers/arxiv-2612.47191.md)，主[可执行空间控制](multi-reference-executable-scene-control.md)：在线框+描述条件，离线标注/合成框，自动检测匹配框输出几何误差（Q3，非Q1真实保真）。匹配框MAE排除漏检/额外实例，必须和完整实例成功率及保护区联合报告。两项均非通用IQA训练；交叉作为目标/评价接口边界证据。
+
 ## Q4 美学与偏好
 复用[个人审美与摄影渲染评价](personalized-aesthetic-preference-and-rendering.md)作为详细专题。区分无缺陷、自然度、群体审美与个人偏好；本页仅维护跨专题索引，不重复正文。
 
@@ -345,6 +349,8 @@ Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑
 
 ## 完整方案
 
+**2026-12-31 接口增量（综合设计）**：不完整用户目标→必要澄清→固定目标/授权合同→独立执行与验收。未知目标不得作为确定性Reward；已有目标下布局匹配、漏检/重复、源内容保真和审美分别验收，不把匹配子集误差当总体成功。真实用户同预算实验待验。
+
 **2026-12-30 接口增量（综合设计，非已验证联合系统）**：离线：显式目标/受控参数→构造正负对→程序与视觉独立审计→训练偏好及理由；在线：原始候选与目标→初判→按疑问获取匹配局部或变换视图→原始+补充证据复判；Agent仅决定检查/预算/回退，固定池独立审计最终regret。Q2相对感知与Q3授权目标不可合成一个未校准分数；Q1真实保真另需源测量。强简单基线分别为同位固定crop与同规模人工/规则标签。保持原执行器，未证好候选可达性改善。
 **离线数据/训练**：真实视频候选+人类偏好/MOS+多来源伪影标注 → 筛选/验证证据 → SFT artifact list → reward GRPO → held-out split上的伪影recall、pairwise winner、排序和鲁棒性。
 **在线**：视频/原始prompt → artifact list→score→候选选择或提示修正；可训练生成器，但论文图像/视频推理与训练费用需分别统计。
@@ -373,6 +379,7 @@ Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑
 每轮 Paper Watch 遇到与评价、Reward、GT有效性、偏好、任务效用或候选控制直接相关的合格新论文/实质更新/反证，先读取本Map及相关canonical survey，再按Q1–Q5/H1–H2定位；注明主目标和交叉链接、推理信息与离线监督、机制、输出粒度、用途、证据与边界。更新对应类别的竞争路线、比较表、判断、系统接口或反例，不按日期追加论文堆；仅支持旧判断则追加证据并注明条件。保留唯一canonical card/主survey，跨主题链接，不将全部图像论文强塞进Map。新机制确实无法归类时先说明分类缺口。遵循ARCHIVE_PROTOCOL与Paper Watch v3.2，使用当前SHA写入后读回；失败记pending，不改变原通知门槛或全主题覆盖。
 
 ### 变更记录
+- 2026-12-31：Q3/H1/H2交叉链接ClarA目标获取与PreciseGen空间验收，分离目标缺失、执行与自动检测误差；主专题各自维护。
 - 2026-12-30：新增Pair-IQA的相对感知按需取证与Code2Pref可执行偏好构造；补Q2/Q3/H1/H2属性、竞争条件、成本及完整接口；主技术卡各一，非独立复现。
 - 2026-12-15：H2加入C2C空间负credit与固定权重反证；属性索引加入信息依据与无密集GT边界。
 - 2026-12-10：Q1/H1新增校准光谱渲染与强WB基线反例，补属性索引和离线真值/在线信息区分。
@@ -386,6 +393,7 @@ Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑
 新增DIGS Q2/H1及属性索引；原有光谱条目保留。
 
 ## References
+- [ClarA](https://arxiv.org/html/2612.46362v1) · [PreciseGen](https://arxiv.org/html/2612.47191v1)
 - [Pair-IQA v1](https://arxiv.org/html/2612.44806v1) · [A-FINE](https://arxiv.org/abs/2503.11221) · [Tool-IQA](https://arxiv.org/abs/2606.16082) · [Zoom-IQA](https://ethanliang99.github.io/ZOOMIQA-Projectpage/)
 - [Code2Pref v1](https://arxiv.org/html/2612.45136v1) · [Auto-Rubric as Reward](https://openenvision.github.io/AutoRubric-as-Reward/)
 
