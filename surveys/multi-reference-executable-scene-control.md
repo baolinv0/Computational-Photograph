@@ -7,6 +7,7 @@ T06 主 / T02,T04,T05,X01 | 2026-11-26 初建。与 [CameraPaper AgenticIR](http
 |---|---|---|
 | Scone (2025-12-14, CVPR 2026) | refs+instruction→understanding expert→generation expert | 训练语义对齐/attention mask；SconeEval distinction 与 composition；不是外部几何执行 |
 | [AutoRef](../papers/arxiv-2609.35530.md) (2026-09-28) | refs+instruction→优化后 harness→冻模型生成及诊断选择 | 离线 coding agent 搜索 harness、proposal/selection split；无 adapter 训练；不同 benchmark 与 MAGPIE 不可横比 |
+| [PreciseGen](../papers/arxiv-2612.47191.md) (2026-12-29) | 指令/源图→对象框与描述→生成塔硬区域路由+边界RoPE→图像 | 360K数据适配；同计划硬路由与亚token边界增量；非多参考身份GT或3D几何闭环 |
 | 文本/2D layout | refs+instruction→实体文字或 bbox→生成 | 表达遮挡、接触、姿势受限；MAGPIE Table4 分别适配对照 |
 | MAGPIE (2026-11-24) | refs+instruction→Blender proxy program→几何+视觉检查/修订→render+refs→适配后 generator | target-assisted 3187对训练，LoRA；Table3/8 支持条件适配和场景修订；外观-only排除 |
 | [LayoutRecall](../papers/arxiv-2611.33885.md) (2026-11-25) | current image + calibrated layouts/camera + history → box-local appearance tokens → adapted editor | historical observed appearance, not unseen geometry; per-op LoRA; returning objects and views, not arbitrary reference binding |
@@ -50,12 +51,18 @@ RulerEdit PROBE：文本数字不必由生成器直接解释；规划层先构�
 [原卡更新](../papers/arxiv-2609.35530.md)，v2 Dec21；Appendix H.8/Table18对同133留出四参考任务复评，GPT-5 5.23→6.99、Gemini2.5 Flash 3.47→4.92，配对差区间均正；DINO人物和HPSv3无可靠改善，背景DINO改善。Table17对Best-of-3有可靠增量，但对Nano Banana Pro未证优势。旧→新：优化单评价器有过拟合疑虑→跨两模型评分改善支持综合任务收益→不变：单次搜索及单目标身份/美学、工具成本和失败边界未解决。v1人评不是v2新证据。
 [Agentic Verification](../papers/arxiv-2612.32764.md)为互补检查路线：先冻结任务合同，再执行候选验收；未证明与AutoRef联合收益。在线保持独立验收与预算，离线固定生成器/任务拆分搜索harness，再换独立评价器与逐参考真值审计；不因分数提升替换身份绑定执行器。
 
+### 2026-12-31｜从正确框到精确生成执行：PreciseGen
+[PreciseGen](../papers/arxiv-2612.47191.md) GO-E / Bridge + Boundary refinement，T06主、T02/T04/T05/X01交叉。明确引用[MetaPoint](https://arxiv.org/abs/2606.05031)的坐标token机制及[SpatialEdit](https://arxiv.org/abs/2604.04911)的几何benchmark；与AutoRef外层组织、MAGPIE可执行3D代理是竞争/互补控制位置，不是直接继承。相同计划的Table6，COCO-MIG mIoU / 匹配框MAE：文本62.50%/125.46px、特殊token69.82%/113.32px、硬区域路由74.99%/28.71px、路由+边界RoPE82.48%/6.69px；SpatialEdit IoU .182/.309/.713/.826（分别对应四行）。测量1024²，只计算GPT检测后匹配实例，遗漏与重复另验收；SpatialEdit-16B .804、MetaPoint为同底座重实现。Table8合成编辑数据仍贡献IoU .809→.826。无需新增参数但优化生成塔需32 A100、3000步，非冻结harness或训练免费。计划错误、原位残影、细纹理/文字损伤仍存在。旧判断：可执行表示与执行器适配独立；新证据：二维布局目标还须跨越patch量化误差，硬区域绑定与边界位置编码在该实验有独立方向的增量；不证明真实3D或多参考身份绑定。Q3验收交叉[IQA Map](artifact-grounded-reward-and-verification.md)。
+
 ## 完整系统与行动
 目标由指令/引用关系定义；在线 parse→结构控制→候选→独立评价；离线从数据筛选/结构监督训练 adapter 或独立 harness 搜索；Agent 控制层独立记录 proxy 失败和 final output 失败。成本分别统计构造/校验/生成/人工，不能只报 generator。最小测试 fixed refs/target/seed/train budget，先无 proxy vs frozen proxy，再与适配、2D及等预算 sampling对照。若目标只涉及 texture/color，不使用几何 proxy。GO-E for structural composition only.
+**2026-12-31 接口细化：** 用户确认的目标与对象引用→规划框/代理/文本→匹配执行器可读条件（文本、硬路由、边界位置或3D render）→生成→布局、身份、非目标变化与伪影分账验收。离线适配与harness搜索分别计成本；Agent可选择控制表示，但不能把计划正确当执行正确。固定oracle计划、数据和采样预算先测跟随，之后换预测计划测规划误差。多参考联合接口未验证。
 ## 缺口
 FaceRoute：自动选择强度、独立位置绑定、人评自然度、预注册等强度多seed检验仍待补；不能将参考相似度当跨照片身份真值。
 MAGPIE 代码/权重实可用性、正式人评 final fidelity、开放多参考冲突、与 AutoRef 同数据同预算匹配、ContextGen/ConsistCompose/SeeThrough3D 原文及 NVIDIA 3D-guided blueprint 实现；这些是 backlog，不是独立复现或新作。历史锚点不占新增名额。
 ## References
+- https://arxiv.org/html/2612.47191v1 (PreciseGen) · https://luo0207.github.io/PreciseGen/
+- https://arxiv.org/abs/2606.05031 (MetaPoint) · https://arxiv.org/abs/2604.04911 (SpatialEdit)
 - https://arxiv.org/html/2611.33885v1 (LayoutRecall)
 - https://arxiv.org/abs/2606.23270 (BoxCtrl, abstract)
 - https://arxiv.org/abs/2606.20556 (Thinking in Boxes, abstract)
