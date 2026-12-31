@@ -1,5 +1,7 @@
 # 持续专题综述索引
 
+> 2026-12-31：[摄影属性目标](photo-attribute-targets-and-editor-control.md) 新增ClarA目标澄清；[多参考可执行空间控制](multi-reference-executable-scene-control.md) 新增PreciseGen区域与边界控制；交叉[IQA Map](artifact-grounded-reward-and-verification.md) Q3/H1/H2。两项新v1；[日更审计](../archive/PAPER_WATCH_2026-12-31_daily.md)。
+
 > 2026-12-30：[IQA Map](artifact-grounded-reward-and-verification.md) Q2/H1/H2加入Pair-IQA相对感知取证，Q3/H1/H2加入Code2Pref可执行偏好监督；交叉[成像训练数据](imaging-training-data-synthesis.md)保留程序干预与真实GT的区别。[日更](../archive/PAPER_WATCH_2026-12-30_daily.md)。
 
 > 2026-12-28 历史补核：[高分辨率恢复](high-resolution-restoration-generation-editing.md) 增加因果视频缓存写入、递归保真反例与完整延迟成本；[DeCache](../papers/arxiv-2612.40488.md)，非新论文通知。[日志](../archive/PAPER_WATCH_2026-12-28_daily.md)。
