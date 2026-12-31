@@ -1,5 +1,10 @@
 # 影像研究文献地图：从单篇论文到系统认识
 
+## 2026-12-31｜T02/T06：目标澄清与空间条件执行
+- T02主/T06/T04/T05 [ClarA](papers/arxiv-2612.46362.md) GO-E / Bridge + Boundary refinement：多编辑器有效结果分歧构造询问，在线从用户补缺失目标而非盲目推断；模拟用户结果不等于真实交互收益。主[摄影属性目标](surveys/photo-attribute-targets-and-editor-control.md)，交叉[IQA Map](surveys/artifact-grounded-reward-and-verification.md) Q3/H1/H2。
+- T06主/T02/T04/T05/X01 [PreciseGen](papers/arxiv-2612.47191.md) GO-E / Bridge + Boundary refinement：对象计划→区域硬路由→亚token边界RoPE；需生成塔适配，不是冻结harness，不证多参考身份或真实保真。主[可执行空间控制](surveys/multi-reference-executable-scene-control.md)。
+- 两项12-29 v1、12-30官方公告、12-31首次覆盖；共同系统判断：目标获取、规划正确、执行跟随、独立验收分开。现有物理采集/恢复路线与私人课题不改。[本轮审计](archive/PAPER_WATCH_2026-12-31_daily.md)。
+
 ## 2026-12-30｜T04感知取证与T05可执行偏好监督
 - T04 Q2/H1/H2 [Pair-IQA](papers/arxiv-2612.44806.md) GO-E / Bridge + Boundary refinement：同内容A/B不假定完美参考、按需同位放大和光度补充视图；等化可能遮蔽原始曝光错误，训练和工具增益分离。主[IQA Map](surveys/artifact-grounded-reward-and-verification.md)，连接T06控制/X01成本。二元排序不证真实细节保真或多候选选优。
 - T04 Q3/H1/H2、T05/T06 [Code2Pref](papers/arxiv-2612.45136.md) GO-E / Bridge + Boundary refinement：可执行谓词构造并审计偏好差异，线上无需代码；不监督真实摄影光照与美学。主[IQA Map](surveys/artifact-grounded-reward-and-verification.md)，交叉[成像数据合成](surveys/imaging-training-data-synthesis.md)。旧RAW数据及真实GT路线保留。
@@ -258,6 +263,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 
 ### T02｜影调、颜色、意图与参考
 
+**目标获取分支（2026-12-31）：** [ClarA](papers/arxiv-2612.46362.md) 将目标本身的缺失与属性预测、渲染执行区分，允许向用户询问而非默认所有缺失值可推断。主[摄影属性目标](surveys/photo-attribute-targets-and-editor-control.md)，真实用户价值与交互成本待验。
+
 **HDR 目标与表示（2026-12-06，backfill/correction）：** [HDR图C/D路线](HDR/HDR_Papers_and_IQA.md#route-comparison)区分场景辐射、显示HDR、MEF观看图和任务渲染；MELD的生成教师→网格投影目标不是辐射GT。FastGaMer/DPRNet/MELD提供低分辨率决策与原生像素执行的不同实例。LumiVid当前v2为ACEScct/LTX-2.5，LogC3只对应v1；旧Dark Matters比较不外推到当前v2。具体表示保留[原canonical survey](surveys/vae-aware-hdr-representation.md)。
 
 **2026-11-21 新增**[AesDistill生成审美教师蒸馏](papers/arxiv-2611.25635.md)连接[摄影目标/属性/编辑器survey](surveys/photo-attribute-targets-and-editor-control.md)：目标来源由专家单一参考扩展到多教师外观分布；自动审美高分不能当真实偏好共识，需单独人评和结构保持。
@@ -464,6 +471,8 @@ RAW 成像与已有照片编辑的入口不同。只有 RGB 的编辑系统不�
 [RawMoment](papers/arxiv-2611.35700.md) / GO-E / Bridge：中心帧定义锐利GT、视频积分和显式传感模拟；实拍跨相机LPIPS改善但PSNR非全胜，Magic8 Pro无GT，不能称真实纹理恢复或部署。数据跨骨干收益与Qwen先验贡献应分离。[专题](surveys/imaging-training-data-synthesis.md)。
 
 ### T06｜Agent、动作与闭环控制
+
+**空间控制接口（2026-12-31）：** [PreciseGen](papers/arxiv-2612.47191.md) 进一步分离对象计划、token级区域控制和边界亚token精度；与AutoRef的harness、MAGPIE的3D代理互补/竞争，需适配。主[可执行空间控制](surveys/multi-reference-executable-scene-control.md)。
 
 **2026-12-22：控制对象的两种扩展。** [AutoIR](papers/arxiv-2612.30322.md) 将离线退化模拟器和专用执行器纳入研发闭环（5对目标域support；固定Swin诊断增益占主，非盲自主发现）；[主AgenticIR survey](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)。[FaceRoute](papers/arxiv-2612.30379.md) 在冻结编辑器内部强化参考key访问，匹配简单强度后复杂路由无可靠增量（不证明等效）；[多参考survey](surveys/multi-reference-executable-scene-control.md)、[IQA Q3/H1](surveys/artifact-grounded-reward-and-verification.md) 分开跨照片身份、复制、位置绑定。两者均 GO-E，非联合系统；固定简单基线/完整预算，不改当前项目。T05标定合成与X01开发成本交叉。
 
