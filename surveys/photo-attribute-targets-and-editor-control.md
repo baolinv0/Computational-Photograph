@@ -18,6 +18,8 @@
 | **多生成教师审美蒸馏（[AesDistill 2026-11-19](../papers/arxiv-2611.25635.md)）** | RGB→四大型生成式颜色目标→对齐/置信过滤→1.13M确定性学生颜色映射 | 64,644教师编辑、约3360 H100 GPU小时；颜色操作与场景结构分离 | 16个NR-IQA/审美模型评分并非人工总体口味；教师偏好与真实保真需分别验证 |
 | 用户偏好或多候选选择（[DEAR](https://arxiv.org/abs/2512.05209)、[个人偏好survey](personalized-aesthetic-preference-and-rendering.md)） | 同图多结果+用户评分→选优 | 真实偏好与候选可比 | 只解决选择，不赋予执行器新能力 |
 
+| **用户目标主动澄清（[ClarA](../papers/arxiv-2612.46362.md)）** | 源图+指令→缺失目标询问→用户回答→编辑器 | 多编辑器有效输出分歧构造问题，补足指令教会不问；用户须有偏好 | 模拟用户GT、共偏差、提问摩擦；不验证真实摄影参数控制 |
+
 这些是**综合比较**：PREEN与ATune的参数化目标相似，不等于直接学术继承。Distort-and-Recover是ATune作者明确引用的降质自监督前序。原文历史条目未全部重做完整独立实现核验。
 
 ## 2026-11-21｜新增目标路线：生成模型的审美不等于人类明确指定的风格
@@ -34,6 +36,9 @@
 ### 摄影建议与编辑器可达集（2026-12-26）
 [ShotPath](../papers/arxiv-2612.38876.md)学习专家前后图支持的动作方向，在线输出文字而非滑杆或已执行结果。与ATune的属性目标→确定性执行器互补；前后对支持一个合理目标，不等于唯一审美或实际执行可达。主[摄影指导专题](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/photography-intent-action-feedback.md)，不复制技术正文。
 
+### 2026-12-31｜目标不确定性与编辑执行误差分离
+[ClarA / ClearEdit](../papers/arxiv-2612.46362.md) GO-E：旧路线预测目标属性（ATune）或从参考获得风格（PREEN），默认输入足以定义目标；新增主动从用户获取缺失目标的路线。前序 [Hahn et al., ICML 2025](https://proceedings.mlr.press/v267/hahn25a.html) 已有主动生成询问和belief graph；作者明确引用，ClarA新增跨编辑器输出分歧挖掘问题及选择性不问监督。Table 1 完全指定指令的提问率，LoRA未增强100%→增强13%，完整14%；含歧义完整96%。Table 3 三编辑器模拟用户的目标达成56.8→增强LoRA81.8→完整82.7%，gold92.6%。离线构造题目与在线模拟用户目标不同：前者来自输出分歧，后者回答者见参考目标，实际用户不一定有相同意图。分歧不是偏好真值；高分不等于实际用户满意。先明确目标已知/缺失/授权自由三种状态，再决定澄清、直接执行或提供可逆候选。交叉[IQA Map Q3/H1/H2](artifact-grounded-reward-and-verification.md)，保持可达性、搜索、选择独立。当前不改变确定性编辑器或AE–TM范围。
+
 ## 证据与判断
 **ATune（新，2026-11-12 arXiv v1）**的贡献分为两层：
 - 离线：从非配对优质图像的合成退化中学到13维属性目标，减少人工pair的依赖；目标性质偏向**平均质量改善**，不是个体偏好或B图精准模仿。
@@ -47,6 +52,7 @@
 **目标/非目标：** 提高全局图像摄影质量；非逐像素恢复GT和跨品牌个人风格必然匹配。
 **离线：** 优质照片→合成退化+属性差→学习attribute target predictor→与强监督/规则baseline比较→有文化/场景分组的人评。
 **在线：** 输入RGB→预测13维目标（由群体质量分布定义）→不同编辑器滑杆域的约束优化→渲染图→检查属性达成及溢出→有预算/质量要求的停止。
+**目标接口（2026-12-31 综合建议）：** 源图与请求→已指定目标/允许自由决策/未确定且重要的属性→必要时向真实用户询问或展示少量候选→已确认目标→下游编辑器；离线多输出分歧可用于构造询问训练，线上不强制先生成五个候选。固定真实用户、编辑器和总预算比较不询问、固定简问、学习询问与预览；统计真实满意度、修改次数、摩擦和成本。未验证与ATune联合。
 **Agent（仅设计假设）：** 可在已验证不同候选后路由全局/局部工具；ATune论文没有实现个人Agent、动态候选Judge、拒绝策略。
 **评价：** 属性达成度、human winner、风格参考误差（如真有B）、ROI preservation、时延细项、搜索调用数、反事实参数稳定性。
 **强简单基线：** 单步全局曲线/LUT、固定13维规则、相同编辑器50次预算的参数网格/局部搜索、直接预设回归。
@@ -57,6 +63,7 @@
 **Backlog：** 单独核验NeurOP/AdaInt的参考输入协议、不同编辑器参数转译的颜色管理、10M训练集跨域与泄漏，新增区域可控目标是否可训练而不是Prompt拼接。
 
 ## References
+- [ClarA v1](https://arxiv.org/html/2612.46362v1) · [Proactive T2I (ICML 2025)](https://proceedings.mlr.press/v267/hahn25a.html)
 - [AesDistill v1](https://arxiv.org/abs/2611.25635v1) · [卡片](../papers/arxiv-2611.25635.md)
 - [ATune v1](https://arxiv.org/html/2611.16236v1) · [canonical card](../papers/arxiv-2611.16236.md)
 - [FiveK](https://people.csail.mit.edu/vrg/research/photoretouch/)
