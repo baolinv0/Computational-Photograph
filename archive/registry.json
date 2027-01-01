@@ -14695,6 +14695,115 @@
         "notion": "hub_indexed",
         "map": "verified_written"
       }
+    },
+    {
+      "id": "arxiv-2612.49100",
+      "title": "RestoreJev: Learning Agentic Image Restoration with System One Decisions",
+      "authors": "Song Fei; Tian Ye; Sicheng Yang; Wenxue Li; Lei Zhu",
+      "aliases": [
+        "RestoreJev"
+      ],
+      "kind": "paper",
+      "topic": "Agent",
+      "main_theme": "T06",
+      "secondary_themes": [
+        "T03",
+        "T04",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "strategy",
+        "training",
+        "execution",
+        "deployment"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.49100",
+      "earliest_public_verified": "2026-12-30",
+      "earliest_source": "Official arXiv v1; Dec31 announcement verified; earlier distinct source not established by limited search",
+      "arxiv_v1_first_submitted": "2026-12-30",
+      "first_covered": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "source_version": "v1",
+      "verification_scope": "selected_original_html_sections_and_official_metadata_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.49100.md",
+      "decision_key": "offline_best_descendant_action_and_stop_distillation",
+      "decision_boundary": "Synthetic paired training, fixed tool pool; online latency, not total search/training cost, no independent verification or real-world transfer established.",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2027-01-01",
+          "new_alert": true,
+          "source": "archive/PAPER_WATCH_2027-01-01_daily.md",
+          "note": "Dec30 v1, Dec31 official announcement, deduplicated against weekly snapshot."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Agent",
+        "map": "verified_written_and_readback"
+      }
+    },
+    {
+      "id": "arxiv-2612.48559",
+      "title": "AnyMEF: Unified Multi-Exposure Fusion with a Flexible Generative Model",
+      "authors": "Hanyue Lou; Miao Cao; Yibin Huang; Xiaotao Wang; Lei Lei; Guangnan Ye; Boxin Shi",
+      "aliases": [
+        "AnyMEF"
+      ],
+      "kind": "paper",
+      "topic": "HDR",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T02",
+        "T03",
+        "T05",
+        "X01"
+      ],
+      "system_roles": [
+        "data",
+        "execution",
+        "deployment"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.48559",
+      "earliest_public_verified": "2026-12-30",
+      "earliest_source": "Official arXiv v1; Dec31 announcement verified; earlier distinct source not established by limited search",
+      "arxiv_v1_first_submitted": "2026-12-30",
+      "first_covered": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "source_version": "v1",
+      "verification_scope": "selected_original_html_sections_and_official_metadata_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.48559.md",
+      "decision_key": "flexible_exposure_anchor_sparse_reference_structure_bypass",
+      "decision_boundary": "Viewing RGB not calibrated radiance; optical flow cost, color bias and occlusions; code release pending, no mobile deployment.",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2027-01-01",
+          "new_alert": true,
+          "source": "archive/PAPER_WATCH_2027-01-01_daily.md",
+          "note": "Dec30 v1, Dec31 official announcement, deduplicated against weekly snapshot."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "HDR",
+        "map": "verified_written_and_readback"
+      }
     }
   ],
   "updated_at": "2027-01-01T10:15:00+08:00",
@@ -15533,6 +15642,15 @@
       "new_alert": true,
       "source": "Recent_Papers_2027-01-01.md",
       "note": "Three new canonical cards; two papers first published in the current window, while RestoreSteer is a Dec18 paper/v2 update first archived this week. Daily findings from Dec18-31 deduplicated as supporting evidence; alphaXiv/Notion/GitHub verified."
+    },
+    {
+      "date": "2027-01-01",
+      "type": "incremental",
+      "id": "paper-watch-2027-01-01",
+      "new_registry_objects": 2,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2027-01-01_daily.md",
+      "note": "Dec31 five official category entry counts total 603; selective first-page checks, broad alphaXiv and 17 researcher queries partial; no global watermark advance. Two cards, four survey updates, map/index and memberships verified. Weekly entries deduplicated."
     }
   ]
 }
