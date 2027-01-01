@@ -1,5 +1,8 @@
 # 持续专题综述索引
 
+> 2027-01-01 日更（与当天周报去重）：[AgenticIR主综述](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 增加固定工具多步收益蒸馏；[HDR地图](../HDR/HDR_Papers_and_IQA.md) 增加任意anchor/结构旁路与对齐成本，[IQA Map](artifact-grounded-reward-and-verification.md) H2、[Capture Map](task-conditioned-capture-selection.md) C4/CH2交叉。两新canonical，[日志](../archive/PAPER_WATCH_2027-01-01_daily.md)。
+
+
 > 2026-12-31：[摄影属性目标](photo-attribute-targets-and-editor-control.md) 新增ClarA目标澄清；[多参考可执行空间控制](multi-reference-executable-scene-control.md) 新增PreciseGen区域与边界控制；交叉[IQA Map](artifact-grounded-reward-and-verification.md) Q3/H1/H2。两项新v1；[日更审计](../archive/PAPER_WATCH_2026-12-31_daily.md)。
 
 > 2026-12-30：[IQA Map](artifact-grounded-reward-and-verification.md) Q2/H1/H2加入Pair-IQA相对感知取证，Q3/H1/H2加入Code2Pref可执行偏好监督；交叉[成像训练数据](imaging-training-data-synthesis.md)保留程序干预与真实GT的区别。[日更](../archive/PAPER_WATCH_2026-12-30_daily.md)。
