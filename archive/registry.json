@@ -14626,11 +14626,11 @@
       "decision_boundary": "300 paired RGB examples and known/approximate forward degradations; no RAW, cross-camera or mobile E2E",
       "events": [
         {
-          "type": "new_public_paper",
+          "type": "first_archive",
           "date": "2027-01-01",
-          "new_alert": true,
+          "new_alert": false,
           "brief": "2026-W53 weekly brief",
-          "note": "v2/ICLR 2027 material version checked; selected methods and experiments reviewed."
+          "note": "Research was first public Dec18; v2/ICLR 2027 dated Dec22. First canonical archive this week; not relabeled as newly published research."
         }
       ],
       "sync": {
@@ -14639,7 +14639,8 @@
         "alphaxiv_folder": "Restoration",
         "notion": "hub_indexed",
         "map": "verified_written"
-      }
+      },
+      "first_public_new_listing_verified": "2026-12-18"
     },
     {
       "id": "arxiv-2612.36671",
@@ -15531,7 +15532,7 @@
       "new_registry_objects": 3,
       "new_alert": true,
       "source": "Recent_Papers_2027-01-01.md",
-      "note": "Three new canonical cards; daily findings from Dec18-31 deduplicated as supporting evidence; alphaXiv/Notion/GitHub targets pending staged verification."
+      "note": "Three new canonical cards; two papers first published in the current window, while RestoreSteer is a Dec18 paper/v2 update first archived this week. Daily findings from Dec18-31 deduplicated as supporting evidence; alphaXiv/Notion/GitHub verified."
     }
   ]
 }
