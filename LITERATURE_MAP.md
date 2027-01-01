@@ -74,6 +74,15 @@
 ### 2026-12-20｜T03：DAIR v4 实质更新（非新论文）
 - [DAIR](papers/arxiv-2509.17792.md) GO-E / Boundary refinement：同骨干重训的条件粒度梯级与2×2先验交换，表2 aligned26.90/global23.52/shuffled22.10；表3退化和场景交换均伤害PSNR。旧机制及六任务28.15在v3已有，v4新增归因对照及R2R强基线。空间条件非纯退化场，等容量普通空间特征与真实跨设备验证待补；主[统一恢复](surveys/universal-restoration-degradation-routing.md)。连接T05/X01；不改变IQA/Capture/私人方案。[审计](archive/PAPER_WATCH_2026-12-20_daily.md)。
 
+
+### 2027-01-01｜T03/T04/T01：恢复控制、评测抗偏与 RAWtoRGB 安全边界
+
+[RestoreSteer](papers/arxiv-2612.30822.md)（arXiv v2 / ICLR 2027；GO-E）把 observation consistency 按采样阶段分为早期 RouteCal、中期 StructAlign、后期 ObsRefine；300 对、六任务、冻结 Qwen-Image-Edit 与 FLUX.2，作者报告各任务—backbone 组合均优于 native sampling。仍是 RGB paired benchmark，无手机 RAW/端侧成本。
+
+[Judge the Image, Not the Words](papers/arxiv-2612.49023.md)（arXiv v1，2026-12-30；GO-E）发现五个 VLM 质量裁判会被 prompt、图内文字和错配描述显著改分；CSD 用无文字视觉评分和 pixel teacher 分离 score、claim verification 与 alignment。地图变化：Negative evidence + evaluator hardening；不能把去偏等同于人评一致。
+
+[Co-Optimizing Watermarking and RAWtoRGB Rendering](papers/arxiv-2612.36671.md)（arXiv v1，2026-12-22；PROBE）把 compact ISP 与 watermark 模型组合，报告最高 +1.82dB PSNR、+9.3 MUSIQ、−0.95 CIEDE2000；但实验仍为仿真/串联 pipeline，pseudo-GT、攻击集合和端侧成本限制了产业结论。
+
 ## 使用方法
 
 遇到新论文，先问：它回答哪个长期问题、改变哪项假设、在系统中改了哪一个接口？再阅读标题和模块名称。
