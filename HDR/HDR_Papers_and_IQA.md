@@ -117,6 +117,9 @@ MELD 的重要结构是：**离线大模型选择外观 → 将教师结果投�
 机器任务是另一条路线：Neural Exposure Fusion 直接融合多曝光语义特征；NeurIPS 2025 task-oriented TM 用检测损失训练 RAW 光度归一化与局部 TM。它们改变的是任务前端，不是摄影审美。仅使用 MLLM 条件的 [MLLM-ITM](https://ijcai.org/proceedings/2026/169) 不自动成为 Agent；其跨域与强生成基线尚需补审。
 
 <a id="truth-and-evaluation"></a>
+### B/D 交叉：任意曝光anchor与结构旁路（2027-01-01）
+[AnyMEF](../papers/arxiv-2612.48559.md) GO-E；输出增强观看RGB而非线性辐射。与[UltraFusion](../papers/arxiv-2501.11515.md)的固定OE anchor生成inpainting、[FreeMEF](https://arxiv.org/abs/2606.27905)的可变帧递归融合竞争，非直接继承。离线随机anchor/区域遮挡+发光标牌合成→FLUX单步LoRA→冻结骨干训练结构decoder旁路（颜色统计匹配目标）；在线anchor+多曝光→RAFT配准与遮挡排除→最小覆盖参考token（保留全anchor）→生成外观→归一结构attention融合注入decoder。Table4 RealHDRV 2-OE TMQI_S 全0.8435/无refiner0.8215/均匀融合0.8412，强证据更偏向结构旁路非复杂attention。Table5 8帧含RAFT总323.60→126.97 TFLOPs；Table2另计RAFT，2-OE 约2.13s、8帧稀疏约4.05s（H20-3e，分项相加）；不能以1.66s宣称端到端或移动实时。旧判断固定协议生成融合有价值；新判断帧数/anchor/局部输入协议可灵活化，但更多观测不保证更低完整延迟，所有参考遮挡、颜色偏差及真实细节未解决。保持物理HDR路线，先比较同观测/同目标下结构旁路与均匀权重，分测量覆盖与生成补全；代码待批准。原文[§3–4](https://arxiv.org/html/2612.48559v1)，前序原摘要已查；无独立复现。交叉[Capture Map](../surveys/task-conditioned-capture-selection.md) C4/CH2；无传感器动作学习。
+
 ## 数据与评价：什么可以作为真值
 
 | 数据/监督来源 | 可支持什么 | 典型反例或条件 | 对应文献 |
