@@ -1,10 +1,10 @@
 # Recent Papers — 2027-01-01
 
-本周新增三项经官方 arXiv 元数据与原论文选定章节核验的 canonical cards；另纳入 12 月 18–31 日日更已通知证据作为方向支撑，不重标为 weekly 新发现。
+本周新增三张 canonical cards：其中 Judge the Image（12 月 30 日）与 RAWtoRGB Watermarking（12 月 22 日）是当前窗口首次公开研究，RestoreSteer（首发 12 月 18 日、v2 12 月 22 日）是本周首次归档的版本更新；另纳入 12 月 18–31 日日更已通知证据作为方向支撑，不重标为 weekly 新发现。
 
 ## New canonical cards
 - [Judge the Image, Not the Words](papers/arxiv-2612.49023.md) — VLM 质量裁判的文本偏置与无标签 consistency self-distillation。
-- [RestoreSteer](papers/arxiv-2612.30822.md) — 按采样阶段改变 observation correction 目标与幅度的训练自由恢复控制。
+- [RestoreSteer](papers/arxiv-2612.30822.md) — **Update / first archive**；按采样阶段改变 observation correction 目标与幅度的训练自由恢复控制。
 - [Co-Optimizing Watermarking and RAWtoRGB Rendering](papers/arxiv-2612.36671.md) — 将水印约束放入 RAW→RGB 渲染自由度；产业结论仍为 PROBE。
 
 ## Already notified / supporting evidence
