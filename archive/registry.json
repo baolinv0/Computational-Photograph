@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-31",
+  "updated_on": "2027-01-01",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
   "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.; 2026-12-20: repeated Dec18 five official categories, selective keyword/open and 28 name queries since Dec5, DAIR v4 material delta newly verified; no global watermark advance.; 2026-12-21: Dec18 official batch unchanged; selected keyword/open and 28 author index queries; SightLine historical backfill, no complete coverage watermark advance.",
@@ -14534,9 +14534,169 @@
           "note": "Dec29 v1 in Dec30 official announcement since prior partial batch; selected primary evidence checked; main survey and membership verified."
         }
       ]
+    },
+    {
+      "id": "arxiv-2612.49023",
+      "title": "Judge the Image, Not the Words: Label-Free Self-Distillation against Text Bias in VLM Quality Judges",
+      "authors": "Zhuangzi Li; Shilv Cai; Haihong Xiao; Zhiyi Pan; Jian Jin; Weisi Lin",
+      "aliases": [
+        "CSD quality judge"
+      ],
+      "kind": "paper",
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T06",
+        "X01"
+      ],
+      "system_roles": [
+        "evaluation",
+        "reward",
+        "verification"
+      ],
+      "map_change": [
+        "Negative evidence",
+        "Evaluator hardening"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.49023",
+      "earliest_public_verified": "2026-12-30",
+      "earliest_source": "official arXiv v1; earlier public evidence not established",
+      "arxiv_v1_first_submitted": "2026-12-30",
+      "first_covered": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "source_version": "v1",
+      "verification_scope": "official_arxiv_metadata_and_original_pdf_pages_1_2_4_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.49023.md",
+      "decision_key": "separate_quality_score_from_text_claim_verification_in_vlm_judges",
+      "decision_boundary": "VLM judge stress tests and public IQA; no RAW/HDR/video temporal or independent human replication; CSD depends on self-teacher",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2027-01-01",
+          "new_alert": true,
+          "brief": "2026-W53 weekly brief",
+          "note": "ArXiv v1 Dec30; selected original pages and counterfactual bias evidence checked."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
+    },
+    {
+      "id": "arxiv-2612.30822",
+      "title": "RestoreSteer: Adaptive Flow Control for Faithful Image Restoration",
+      "authors": "Jinwen Liang; Jie Liu; Jie Tang",
+      "aliases": [
+        "RestoreSteer"
+      ],
+      "kind": "paper",
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "restoration",
+        "inference-time control",
+        "evaluation"
+      ],
+      "map_change": [
+        "New route",
+        "Boundary refinement"
+      ],
+      "verdict": "GO-E",
+      "source": "https://arxiv.org/abs/2612.30822",
+      "earliest_public_verified": "2026-12-18",
+      "earliest_source": "official arXiv v1; v2 dated Dec22 and ICLR 2027 page checked",
+      "arxiv_v1_first_submitted": "2026-12-18",
+      "first_covered": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "source_version": "v2",
+      "verification_scope": "official_arxiv_metadata_and_original_v2_selected_method_experiment_pages_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.30822.md",
+      "decision_key": "phase_adaptive_observation_control_for_faithful_flow_restoration",
+      "decision_boundary": "300 paired RGB examples and known/approximate forward degradations; no RAW, cross-camera or mobile E2E",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2027-01-01",
+          "new_alert": true,
+          "brief": "2026-W53 weekly brief",
+          "note": "v2/ICLR 2027 material version checked; selected methods and experiments reviewed."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
+    },
+    {
+      "id": "arxiv-2612.36671",
+      "title": "Co-Optimizing Watermarking and RAWtoRGB Rendering",
+      "authors": "Pierre Helas; William Guicquero; William Puech",
+      "aliases": [
+        "RAWtoRGB watermarking"
+      ],
+      "kind": "paper",
+      "topic": "ISP",
+      "main_theme": "T01",
+      "secondary_themes": [
+        "T02",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "rendering",
+        "security",
+        "evaluation"
+      ],
+      "map_change": [
+        "Boundary refinement",
+        "Industry/patent adjacency"
+      ],
+      "verdict": "PROBE",
+      "source": "https://arxiv.org/abs/2612.36671",
+      "earliest_public_verified": "2026-12-22",
+      "earliest_source": "official arXiv v1; earlier public evidence not established",
+      "arxiv_v1_first_submitted": "2026-12-22",
+      "first_covered": "2027-01-01",
+      "checked_on": "2027-01-01",
+      "source_version": "v1",
+      "verification_scope": "official_arxiv_metadata_and_original_pdf_pages_1_3_checked",
+      "independent_replication": "not_performed",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.36671.md",
+      "decision_key": "embed_security_constraint_inside_raw_to_rgb_rendering_freedom",
+      "decision_boundary": "Simulation with compact ISP/watermark models and limited attacks; pseudo-GT and no mobile E2E/production evidence",
+      "events": [
+        {
+          "type": "new_public_paper",
+          "date": "2027-01-01",
+          "new_alert": true,
+          "brief": "2026-W53 weekly brief",
+          "note": "arXiv v1 Dec22; selected original sections checked; classified PROBE."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "ISP",
+        "notion": "hub_indexed",
+        "map": "verified_written"
+      }
     }
   ],
-  "updated_at": "2026-12-18T10:24:00+08:00",
+  "updated_at": "2027-01-01T10:15:00+08:00",
   "records": [
     {
       "id": "arxiv-2611.24805",
@@ -15363,6 +15523,15 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2026-12-31_daily.md",
       "note": "Dec30 five category official listings 596 entries incl cross-lists/replacements; partial topic screening and 17 researcher-index entries, three ambiguous. Two new canonical cards, 3 surveys, map/index and Agent membership verified. No global watermark advanced."
+    },
+    {
+      "date": "2027-01-01",
+      "type": "weekly_incremental",
+      "id": "weekly-maintenance-2026-W53",
+      "new_registry_objects": 3,
+      "new_alert": true,
+      "source": "Recent_Papers_2027-01-01.md",
+      "note": "Three new canonical cards; daily findings from Dec18-31 deduplicated as supporting evidence; alphaXiv/Notion/GitHub targets pending staged verification."
     }
   ]
 }
