@@ -1,5 +1,11 @@
 # 影像研究文献地图：从单篇论文到系统认识
 
+## 2027-01-01｜T06策略摊销与T01多曝光协议
+- T06主/T03/T04/T05/X01 [RestoreJev](papers/arxiv-2612.49100.md) GO-E / Engineering maturity + Boundary refinement：有限离线树的未来收益蒸馏为工具/停止联合概率，固定工具、同停止规则支持多步监督；同池在线时延明显下降，离线成本、未知退化和独立验收仍未证。主[AgenticIR](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)，交叉[IQA H2](surveys/artifact-grounded-reward-and-verification.md)。
+- T01主/T02/T03/T05/X01 [AnyMEF](papers/arxiv-2612.48559.md) GO-E / Bridge + Boundary refinement：可变曝光anchor、参考覆盖与结构旁路，输出观看RGB非标定radiance。8帧稀疏计算下降不保证完整时延小于2帧；主[HDR地图](HDR/HDR_Papers_and_IQA.md)，交叉[Capture C4/CH2](surveys/task-conditioned-capture-selection.md)。非采集控制。
+- 两篇12-30 v1、12-31公告，本轮首次覆盖；与当天周报三个canonical去重。[本轮日志](archive/PAPER_WATCH_2027-01-01_daily.md)。不改私人方案。
+
+
 ## 2026-12-31｜T02/T06：目标澄清与空间条件执行
 - T02主/T06/T04/T05 [ClarA](papers/arxiv-2612.46362.md) GO-E / Bridge + Boundary refinement：多编辑器有效结果分歧构造询问，在线从用户补缺失目标而非盲目推断；模拟用户结果不等于真实交互收益。主[摄影属性目标](surveys/photo-attribute-targets-and-editor-control.md)，交叉[IQA Map](surveys/artifact-grounded-reward-and-verification.md) Q3/H1/H2。
 - T06主/T02/T04/T05/X01 [PreciseGen](papers/arxiv-2612.47191.md) GO-E / Bridge + Boundary refinement：对象计划→区域硬路由→亚token边界RoPE；需生成塔适配，不是冻结harness，不证多参考身份或真实保真。主[可执行空间控制](surveys/multi-reference-executable-scene-control.md)。
