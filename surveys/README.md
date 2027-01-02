@@ -1,5 +1,7 @@
 # 持续专题综述索引
 
+> 2027-01-02：[IQA Map](artifact-grounded-reward-and-verification.md) 加入AccIQA类型框诊断、受控行动收益和缺陷召回边界；[高分辨率恢复](high-resolution-restoration-generation-editing.md) 增加SparkVSR扩展版的锚点控制、回滚成本与VAE蒸馏。1 New + 1 Update；[审计](../archive/PAPER_WATCH_2027-01-02_daily.md)。
+
 > 2027-01-01 日更（与当天周报去重）：[AgenticIR主综述](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md) 增加固定工具多步收益蒸馏；[HDR地图](../HDR/HDR_Papers_and_IQA.md) 增加任意anchor/结构旁路与对齐成本，[IQA Map](artifact-grounded-reward-and-verification.md) H2、[Capture Map](task-conditioned-capture-selection.md) C4/CH2交叉。两新canonical，[日志](../archive/PAPER_WATCH_2027-01-01_daily.md)。
 
 
