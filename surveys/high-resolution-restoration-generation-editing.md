@@ -24,6 +24,17 @@
 
 ## 代表系统与性能
 
+### 2027-01-02｜SparkVSR++：关键帧从给定条件变成控制动作（Update）
+[Canonical](../papers/arxiv-2603.16864.md)：旧版2026-03-17已公开，扩展版2026-12-31，旧版与新版共用身份。对比旧版稀疏锚传播、StreamST长期参考/近期状态、DeCache写入可靠性（后两者为综合关联，非继承）：新版改变的是锚点位置选择、质量反馈与AE成本，而非首次引入锚点。Pro扩大像素时窗及flow warp训练；Agent选锚→ISR→一致性重绘→VSR→人评校准NR critic→补锚/回滚。Flash蒸馏tiny AE及DiT适配。
+
+| 对照 | 作者数据 | 判断 |
+|---|---|---|
+| 同9锚 uniform / MLLM | DOVER .739/.753，warp×1e3 .492/.523 | 感知提高、时序代价，需强确定性选择器 |
+| 17 uniform / Agent+rollback | 17/10.3保留锚，297/980处理帧 | 少锚非低总成本，估计API $2.51/$1.63 |
+| Pro→Flash 单H200 BF16无参考 | 1K 3.34→26.3 FPS；2K .719→3.09；4K .257→.706 | VAE 1K占比89→15%，非手机/Agent E2E，感知和tLPIPS退化 |
+
+**判断变更：**锚点内容、跟随强度、选择位置、回滚与执行成本必须分账；已知错误锚仍可能跨帧扩散。在线LR+可编辑锚→受控传播→独立审计；离线配对训练及AE蒸馏；Agent可选、非必需。测试相同生成+传播总预算下uniform/运动模糊规则/MLLM并注入错误锚；同一候选可达性与评价控制分开。旧图仍是旧快照；交叉[IQA Map H2](artifact-grounded-reward-and-verification.md)。原文 https://arxiv.org/html/2612.49794v1 Tables V,VIII,IX,S3；历史 https://arxiv.org/abs/2603.16864 。
+
 ### 2026-12-03｜像素整图路线：对齐训练尺度而非压缩空间
 
 [ScaleSR](../papers/arxiv-2612.01466.md)（2026-12-01 v1；GO-E，New route / Boundary refinement）为昨天的空间计算图增加一个竞争分支：**无VAE的patchified pixel DiT＋逐token内移滑窗＋窗口匹配噪声尺度条件**。不是将独立tile输出拼起来，也不要求以4K全图微调。
