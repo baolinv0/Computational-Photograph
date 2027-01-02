@@ -1,5 +1,10 @@
 # 影像研究文献地图：从单篇论文到系统认识
 
+## 2027-01-02｜空间诊断与参考动作（1 New + 1 Update）
+- T04/T03/T05/T06 [AccIQA](papers/arxiv-2612.49799.md) GO-E / Bridge + Boundary refinement：类型框训练与LDD选代表证据；合成局部GT实验支持类型+ROI指导，真实输出框precision不是recall；主[IQA Map Q2/H1/H2](surveys/artifact-grounded-reward-and-verification.md)。
+- T03/T06/T04/X01 [SparkVSR++](papers/arxiv-2603.16864.md) GO-E / material_update：同旧SparkVSR身份，扩展版加选锚/回滚、长窗口、AE蒸馏；同锚数非等预算，时序与感知分账；主[高分辨率恢复](surveys/high-resolution-restoration-generation-editing.md)，交叉IQA H2。
+- 两项新公开版本12-31，历史SparkVSR 03-17。未独立复现；[审计](archive/PAPER_WATCH_2027-01-02_daily.md)。
+
 ## 2027-01-01｜T06策略摊销与T01多曝光协议
 - T06主/T03/T04/T05/X01 [RestoreJev](papers/arxiv-2612.49100.md) GO-E / Engineering maturity + Boundary refinement：有限离线树的未来收益蒸馏为工具/停止联合概率，固定工具、同停止规则支持多步监督；同池在线时延明显下降，离线成本、未知退化和独立验收仍未证。主[AgenticIR](https://github.com/baolinv0/CameraPaper/blob/main/knowledge/imaging-agent/agentic-image-restoration-survey.md)，交叉[IQA H2](surveys/artifact-grounded-reward-and-verification.md)。
 - T01主/T02/T03/T05/X01 [AnyMEF](papers/arxiv-2612.48559.md) GO-E / Bridge + Boundary refinement：可变曝光anchor、参考覆盖与结构旁路，输出观看RGB非标定radiance。8帧稀疏计算下降不保证完整时延小于2帧；主[HDR地图](HDR/HDR_Papers_and_IQA.md)，交叉[Capture C4/CH2](surveys/task-conditioned-capture-selection.md)。非采集控制。
