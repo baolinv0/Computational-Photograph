@@ -27,6 +27,8 @@
 
 | 工作 | 主目标/角色 | 推理时信息依据 | 机制 | 用途 |
 |---|---|---|---|---|
+| [AccIQA](../papers/arxiv-2612.49799.md) | Q2/H1/H2；区域诊断/指导 | 单/双候选；LDD用对齐LQ，FR可选HQ；离线受控类型框、人审及局部恢复GT | GCP类型/框监督、PID重叠crop筛选；框/比较 | 诊断与局部工具指导，非全图召回或真实保真证明 |
+| [SparkVSR++](../papers/arxiv-2603.16864.md) | H2/Q2/H1；参考控制 | LR/初稿/候选视频及NR分数；离线人评校准与有GT基准 | 镜头级critic、补锚与回滚 | 候选控制；同锚预算非等总成本 |
 | [RestoreJev](../papers/arxiv-2612.49100.md) | H2/Q1/Q2；动作/停止 | 在线当前图+目标；离线clean GT、FR/NR与搜索树 | 未来分支收益软标签，24项概率 | 策略蒸馏，非独立Judge |
 | [ClarA](../papers/arxiv-2612.46362.md) | Q3/H1/H2；目标获取与审计 | 在线源图+指令+用户补充；离线多编辑器差异问题、目标参考与模拟用户，人评审计 | 选择性问句/逐意图达成率 | 目标确认，非真实用户闭环或独立候选选优 |
 | [PreciseGen](../papers/arxiv-2612.47191.md) | Q3/H1；空间目标审计 | 指令/框/源图与候选；离线实例框和合成数据 | 检测匹配框IoU/MAE、实例成功率 | 执行跟随；匹配子集误差不覆盖漏检、非目标保真 |
@@ -96,6 +98,9 @@ HDR必须区分场景线性radiance、已融合/调色参考及无GT生成区。
 [Canonical card](../papers/arxiv-2612.12336.md)；技术综合见[选择性恢复](selective-task-aware-restoration.md)。推理无HQ：LQ与实际初稿差异输出risk map，之后用候选速度残差和观测一致性反馈控制幅度；离线才用配对HQ和误差区监督/审计。Table3 LQ-only IoU .17、AUPRC .50，加入初稿 .38/.70；语义单cue IoU .02。Table2/4 固定强度在ScreenSR PSNR 25.25 vs full25.20 dB；rollout改善PSNR却扩大非目标漂移，保留损失降低漂移并牺牲部分PSNR。DP是相对初稿的保留程度，不能证明初稿为真；VHA+是学习型FR幻觉评价。**H2更新：定位错误不是动作收益估计，动作收益不是最终验收**。固定候选/计算预算下必须比较固定幅度、仅risk门控和动作条件控制，不把训练期HQ当部署可见信息。无需将此项升格为独立IQA模型或改变Q2/Q4。
 
 ## Q2 感知质量
+
+### 2027-01-02｜从可比较到可定位、可行动
+[AccIQA](../papers/arxiv-2612.49799.md) GO-E。DepictQA-Wild已有FR/NR比较描述，Q-Ground已有局部质量mask，Pair-IQA已有同位观察；本次新增组合是GCP显式类型/框监督与LDD代表区域排序。离线FGIQA-Syn受控类型/区域/程度，在线overlap crop→类型/框→置信×熵×LQ残差惯性×可选GT偏差→合并/NMS/top3；FGIQA-Real是恢复器输出而非完整真实退化GT。Table1直接NR定位输出率仅.7%，80%为空；Table14筛选446框99.1%有缺陷但细类严格65.7%，不能作召回。Table5相对DepictQA-Wild NR平均排序仅+.3pp；收益核心是诊断及行动，非通用排序跃升。PID会弱化大改动区域，可能漏新伪影；低熵光度错误需单独审计。全图评价与局部证据并行，不以top3代替全图。
 
 ### 2026-12-30｜不完美参考与按需取证
 [Pair-IQA](../papers/arxiv-2612.44806.md) GO-E（T04 Q2/H1/H2）。区分三条路线：传统FR以干净参考度量距离；[A-FINE](https://arxiv.org/abs/2503.11221) 自适应保真/自然度而放松完美参考；[Tool-IQA](https://arxiv.org/abs/2606.16082) 单图工具视察；Pair-IQA直接比较同内容A/B并按需请求两图同位局部或共同亮度分布视图。前两篇相关同组研究，不能作为独立共识。[Zoom-IQA](https://ethanliang99.github.io/ZOOMIQA-Projectpage/) 为相邻局部取证路线。
@@ -310,6 +315,9 @@ NightIQA 的夜景失真定位、[CIE颜色评价](low-light-iqa-and-gt-validity
 [EditPace](../papers/arxiv-2612.39266.md)将 edit judge、full-step output 一致性、源图保护与真实延迟分离；两种自动Judge漏掉个别明显失败，full-step PSNR只是参考模型复现（非场景真值）。主[推理缓存与预测](diffusion-inference-caching-forecasting.md)。候选同seed同wall-time，并单报保护区域色差、指令达成和人工评价，不将总体等效理解为逐图等效。
 
 ## H2 评价使用与候选控制
+
+### 2027-01-02｜区域诊断与参考修订的行动审计
+AccIQA Table17 固定受控GoPro局部退化150例，输入34.37、全图33.39、随机ROI34.38、预测类型+区域37.41、GT39.71 dB；预测指导120/150改善，尚非真实复合退化或固定候选池选优证据。SparkVSR++（[主综述](high-resolution-restoration-generation-editing.md)）将人评校准的NR critic用于补锚和回滚；同9锚感知提高但warp变差，17→10.3保留锚同时传播帧297→980，不称等预算收益。系统接口更新：输出类型+ROI供可控工具；另行估计动作收益和独立验收，记录候选生成、诊断、重跑成本。最小测试固定工具/预算，比较确定性ROI和学习诊断，测真实缺陷召回、保护区变化、选择遗憾；不默认增加Agent复杂度。
 何时判断、是否继续生成、是否接受输出？这是评价信号的使用层，不等于评价本身。
 
 ### 生成过程早期筛选：LiveSeed
@@ -399,6 +407,8 @@ Agentic Verification的同池32候选专项PICA保留收益不等于通用编辑
 新增DIGS Q2/H1及属性索引；原有光谱条目保留。
 
 ## References
+
+- AccIQA: https://arxiv.org/html/2612.49799v1 ; DepictQA-Wild: https://arxiv.org/abs/2405.18842 ; Q-Ground: https://arxiv.org/abs/2407.17035 ; SparkVSR++: https://arxiv.org/html/2612.49794v1 (2027-01-02 selected sections).
 - [ClarA](https://arxiv.org/html/2612.46362v1) · [PreciseGen](https://arxiv.org/html/2612.47191v1)
 - [Pair-IQA v1](https://arxiv.org/html/2612.44806v1) · [A-FINE](https://arxiv.org/abs/2503.11221) · [Tool-IQA](https://arxiv.org/abs/2606.16082) · [Zoom-IQA](https://ethanliang99.github.io/ZOOMIQA-Projectpage/)
 - [Code2Pref v1](https://arxiv.org/html/2612.45136v1) · [Auto-Rubric as Reward](https://openenvision.github.io/AutoRubric-as-Reward/)
