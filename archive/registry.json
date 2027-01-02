@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_on": "2027-01-01",
+  "updated_on": "2027-01-02",
   "protocol": "../ARCHIVE_PROTOCOL.md",
   "legacy_coverage": "LEGACY.md",
-  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.; 2026-12-20: repeated Dec18 five official categories, selective keyword/open and 28 name queries since Dec5, DAIR v4 material delta newly verified; no global watermark advance.; 2026-12-21: Dec18 official batch unchanged; selected keyword/open and 28 author index queries; SightLine historical backfill, no complete coverage watermark advance.",
+  "scope": "Selected paper identities through 2026-11-18 arXiv v1 and 2026-11-19 announcement discovery; weekly 2026-W47 reconciles 2026-11-14 to 2026-11-19 Paper Watch plus five new 2026-11-18 v1 papers. OpenReview full sweep, all author preprints, patents and independent replication not exhausted.; 2026-11-25: 11-24 four official arXiv listings partial keyword review, two selected new v1; per-source coverage in daily log.; weekly 2026-W48 adds six source-verified 2026-11-24/25 v1 papers, reconciles 2026-11-21 to 2026-11-26 daily intake, no independent replication.; 2026-12-02: user-requested historical 4K SR/generation/editing synthesis, selected primary evidence index and seven canonical backfills, one identity correction; not daily discovery or exhaustive current-paper coverage.; 2026-12-03 supplemental four arXiv categories 12-02 announcement keyword partial scan, two cards (one new, one conservative backfill), author index partial; no full-success watermark advance. See archive/PAPER_WATCH_2026-12-03_supplement.md.; 2026-12-04 selected 12-03 new listing and 20 author index queries, partial coverage; two new records, see archive/PAPER_WATCH_2026-12-04_daily.md.; 2026-12-05: partial keyword screening of Dec 4 cs.CV/eess.IV/cs.LG/cs.AI official lists and 20 researcher-name index queries since Nov 26; three selected new v1; no global successful coverage watermark advance; see archive/PAPER_WATCH_2026-12-05_daily.md.; 2026-12-07: same Dec 4 official listing batch, partial open and author-index checks; PhotonJEPA historical source recovery, no global watermark advance.; 2026-12-08 partial keyword and author-index screening of Dec 7 official announcement; CAPTA and PairFlow new v1, source coverage not exhaustive; no global success watermark advance.; 2026-12-11 daily: Dec 10 four category listings keyword partial scan; two v1 independent of weekly archive; no global watermark advance.; 2026-12-17: PixRestore arXiv v2 (submitted 2026-12-15) full HTML selected sections checked; update first covered; broad discovery remains partial and not exhaustive.; 2026-12-19: selected Dec18 five classification listings and 20 researcher-name queries since Dec5; three new v1s; incomplete authors/index and title screening, no global watermark advance.; 2026-12-20: repeated Dec18 five official categories, selective keyword/open and 28 name queries since Dec5, DAIR v4 material delta newly verified; no global watermark advance.; 2026-12-21: Dec18 official batch unchanged; selected keyword/open and 28 author index queries; SightLine historical backfill, no complete coverage watermark advance.; 2027-01-02 partial Jan1 official listing, broad and author index; one new and one material extension, no global watermark advance.",
   "date_semantics": "earliest_public_verified means earliest source found, not an exhaustive first-publication claim",
   "sync_semantics": "github=write acknowledged and content reread; alphaxiv=saved and membership reread; notion=automatic hub section updated and reread, not a full note mirror",
   "privacy": "Private Notion URLs, folder IDs, credentials and personal reading states are intentionally not stored here.",
@@ -14804,6 +14804,127 @@
         "alphaxiv_folder": "HDR",
         "map": "verified_written_and_readback"
       }
+    },
+    {
+      "kind": "paper",
+      "checked_on": "2027-01-02",
+      "source_version": "v1",
+      "verification_scope": "selected_original_html_sections_and_official_metadata_checked",
+      "independent_replication": "not_performed",
+      "verdict": "GO-E",
+      "id": "arxiv-2612.49799",
+      "title": "Reconciling Comparability and Locality: Towards Accountable Fine-Grained Image Quality Comparison",
+      "authors": "Boyun Li; Zheyuan Li; Haiyu Zhao; Yuanbiao Gou; Xi Peng; Jiantao Zhou",
+      "aliases": [
+        "AccIQA"
+      ],
+      "topic": "IQA",
+      "main_theme": "T04",
+      "secondary_themes": [
+        "T03",
+        "T05",
+        "T06",
+        "X01"
+      ],
+      "system_roles": [
+        "data",
+        "evaluation",
+        "training",
+        "policy"
+      ],
+      "map_change": [
+        "Bridge",
+        "Boundary refinement"
+      ],
+      "source": "https://arxiv.org/abs/2612.49799",
+      "earliest_public_verified": "2026-12-31",
+      "arxiv_v1_first_submitted": "2026-12-31",
+      "first_covered": "2027-01-02",
+      "earliest_source": "arXiv v1; 2027-01-01 official announcement item 86; earlier separate source not established in limited search",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2612.49799.md",
+      "decision_key": "localized_diagnostic_evidence_actionable_but_not_complete",
+      "decision_boundary": "Selected ROI precision not full recall; controlled local GoPro action test not real mixed degradation; patch costs and hallucination/photometric misses need audit.",
+      "events": [
+        {
+          "type": "first_archive",
+          "date": "2027-01-02",
+          "new_alert": true,
+          "source": "archive/PAPER_WATCH_2027-01-02_daily.md"
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "IQA",
+        "map": "verified_written_and_readback"
+      }
+    },
+    {
+      "kind": "paper",
+      "checked_on": "2027-01-02",
+      "source_version": "extension arxiv-2612.49794v1 (2026-12-31)",
+      "verification_scope": "selected_original_html_sections_and_official_metadata_checked",
+      "independent_replication": "not_performed",
+      "verdict": "GO-E",
+      "id": "arxiv-2603.16864",
+      "title": "SparkVSR: Interactive Video Super-Resolution via Sparse Keyframe Propagation / SparkVSR++: Interactive Video Super-Resolution via Adaptive Keyframe Propagation",
+      "authors": "Jiongze Yu; Xiangbo Gao; Pooja Verlani; Akshay Gadde; Yilin Wang; Balu Adsumilli; Ming-Hsuan Yang (extended version); Zhengzhong Tu",
+      "aliases": [
+        "SparkVSR",
+        "SparkVSR++",
+        "arxiv-2612.49794",
+        "GOOGLE-G06"
+      ],
+      "topic": "Restoration",
+      "main_theme": "T03",
+      "secondary_themes": [
+        "T06",
+        "T04",
+        "X01"
+      ],
+      "system_roles": [
+        "execution",
+        "policy",
+        "evaluation",
+        "training",
+        "deployment"
+      ],
+      "map_change": [
+        "Engineering maturity",
+        "Boundary refinement"
+      ],
+      "source": "https://arxiv.org/abs/2612.49794",
+      "earliest_public_verified": "2026-03-17",
+      "arxiv_v1_first_submitted": "2026-03-17",
+      "first_covered": null,
+      "first_archived": "2027-01-02",
+      "earliest_source": "arXiv 2603.16864 v1; CameraPaper G06 historical index exists; first alert date unknown",
+      "canonical_url": "https://github.com/baolinv0/Computational-Photograph/blob/main/papers/arxiv-2603.16864.md",
+      "decision_key": "adaptive_reference_anchor_control_and_cost_accounting",
+      "decision_boundary": "Same anchor count not matched compute; perceptual/warp tradeoff, VAE model speed not full agent or mobile.",
+      "events": [
+        {
+          "type": "backfill",
+          "date": "2027-01-02",
+          "new_alert": false,
+          "source": "https://github.com/baolinv0/CameraPaper/blob/main/google/PAPER_LIST.md"
+        },
+        {
+          "type": "material_update",
+          "date": "2027-01-02",
+          "new_alert": true,
+          "source": "archive/PAPER_WATCH_2027-01-02_daily.md",
+          "note": "New Pro window/warp, Agent selection and rollback, Flash tiny AE; old mechanism unchanged."
+        }
+      ],
+      "sync": {
+        "github": "verified_written_and_readback",
+        "alphaxiv": "verified_saved",
+        "alphaxiv_folder": "Restoration",
+        "alphaxiv_paper_id": "2612.49794",
+        "map": "verified_written_and_readback",
+        "camera_paper": "pending brand cross-index existing GOOGLE-G06"
+      }
     }
   ],
   "updated_at": "2027-01-01T10:15:00+08:00",
@@ -15651,6 +15772,15 @@
       "new_alert": true,
       "source": "archive/PAPER_WATCH_2027-01-01_daily.md",
       "note": "Dec31 five official category entry counts total 603; selective first-page checks, broad alphaXiv and 17 researcher queries partial; no global watermark advance. Two cards, four survey updates, map/index and memberships verified. Weekly entries deduplicated."
+    },
+    {
+      "date": "2027-01-02",
+      "type": "incremental",
+      "id": "paper-watch-2027-01-02",
+      "new_registry_objects": 2,
+      "new_alert": true,
+      "source": "archive/PAPER_WATCH_2027-01-02_daily.md",
+      "note": "One new AccIQA and one material extension SparkVSR++; original identity backfilled, not two new papers; partial five-category and author discovery."
     }
   ]
 }
